@@ -1,0 +1,21 @@
+{
+  "source_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+  "source_branch": "experiment/panorama-stitching",
+  "includes_working_tree_changes": true,
+  "module_sha256": {
+    "app.py": "826d1ffdaa1bbed80fc0db40c60ab39d937eeb83058458c527559545197a753b",
+    "image_stitching.py": "f275d57961197245d6bab5d80d9ad948bd205b8e5e2ba736c007781261747f1a",
+    "panorama_stitching/__init__.py": "de7046e8aedfae11cea3d7972b081ac3a1fc6dbc2353abffef1a704042061d3f",
+    "panorama_stitching/blending.py": "910cb9142fb983f9a707a5df8408280416fe2a26b5fb88d0085dc9f279c679cd",
+    "panorama_stitching/cli.py": "36264cc9f9090a0295e84d01506f07dff32dd1bd55678d01fa6dc21d5e37bc9b",
+    "panorama_stitching/confidence.py": "9238eac65b77c70ebc4f58b8bfb682750139bfc3b5303539d60dff05fceac6dd",
+    "panorama_stitching/coverage.py": "600ee7518195b3d2a6a2c2ecc7dbd96556a063be5c06d4a764a95d73e6685fde",
+    "panorama_stitching/errors.py": "c9d5c46b238d9110c2b61bd81176cb843d5116a2d552011457ba0d207ef7c87c",
+    "panorama_stitching/features.py": "2bb2d952a68dfe3df44c90d8a28206cf3cf5eb3b68400e564de253d25b6b70ea",
+    "panorama_stitching/homography.py": "6015eb219ae965cd2f6ec556eaf058274a5b6802c8037b718c6ef3169e3b184f",
+    "panorama_stitching/matching.py": "6ba75b5da81277d588351af648fccc38b0a234789a1dd57bb2615a19d5a6d93a",
+    "panorama_stitching/pipeline.py": "af881d561034646e3caffca34adf8142b6b22362128b155294ef4d36cc2a78b7",
+    "panorama_stitching/projection.py": "d9aa15e88f6611bbd9580431a5aeda8d57626779c70111c3fda22bb587c8fdbc",
+    "web_jobs.py": "a7a2c6f877b6afdf843d578fffe7200fa160ac8cca5c65ea5aad16c63466a904"
+  }
+}

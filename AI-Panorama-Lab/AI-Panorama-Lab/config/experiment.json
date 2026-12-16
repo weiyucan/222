@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "algorithm": {
+    "default_scoring": "original",
+    "modes": {
+      "original": {"support": "N", "coverage": null, "tau_px": null},
+      "improved": {"support": "log1p(N)", "coverage": "full_image_grid", "grid_size": 4, "tau_px": 3.0},
+      "overlap_grid": {"support": "log1p(N)", "coverage": "overlap_polygon_area_grid", "grid_size": 4, "tau_px": 3.0},
+      "spatial_entropy": {"support": "log1p(N)", "coverage": "shannon_entropy_over_log_16", "grid_size": 4, "tau_px": 3.0}
+    },
+    "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+    "bilateral_coverage": "geometric_mean",
+    "sift": "OpenCV defaults",
+    "flann": {"algorithm": 1, "trees": 5, "checks": 50, "neighbors": 2},
+    "lowe_ratio": 0.7,
+    "ransac_threshold_px": 5.0,
+    "minimum_matches_and_inliers": 10,
+    "internal_opencv_seed": 0,
+    "maximum_canvas_area_factor": 8,
+    "projection_auto": "planar for two photos, cylindrical for three to six",
+    "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+  },
+  "run": {"shuffle_seed": 13, "max_side": 800, "opencv_threads": 1},
+  "quality": {"minimum_side_warning_px": 240, "blur_side_px": 800, "laplacian_variance_warning": 70.0},
+  "evaluation": {"geometry_tolerance_px": 5.0, "minimum_manual_points": 4}
+}

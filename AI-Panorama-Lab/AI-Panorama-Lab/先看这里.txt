@@ -1,0 +1,27 @@
+AI Panorama Lab · 智能全景图像拼接实验平台
+
+开始使用
+1. 将整个 ZIP 解压到电脑中，打开 AI-Panorama-Lab 文件夹。
+2. 首次使用需安装标准版 Windows x64 Python 3.13。安装时勾选 Add python.exe to PATH。
+   Python 下载页 https://www.python.org/downloads/windows/
+3. 双击 setup_windows.cmd。依赖已随包提供，已有 Python 时可以离线安装。
+4. 双击 start_web.cmd，保持窗口打开。在浏览器打开 http://127.0.0.1:8765/
+5. 点「体验示例」，或上传 2–6 张重叠照片。选择拼接流程，开始拼接后可查看大图并下载 JPG。
+
+三种拼接流程
+- 特征匹配与自动排序。选择评分和投影，查看恢复顺序与匹配证据。
+- OpenCV 全景与接缝优化。选择标准拼接或局部接缝优化，可并排对比两种方法。
+- 跨流程对比。对同一批图片运行两套流程，分别显示投影、耗时和结果。
+
+手机扫码
+手机和电脑连接同一个 Wi-Fi。双击 start_lan.cmd，保持窗口打开。电脑打开
+http://127.0.0.1:8000/lan ，用手机扫描页面上的二维码。排查步骤见 README_LAN.md。
+
+文件
+- README_WEB.md 和 README_EXPERIMENT.md 分别介绍网页/API 与正式实验工具。
+- scripts 和 tests 包含命令行实验脚本和测试。images 为仓库示例。
+- results 包含精选的演示图片和实验素材。启动后，本机任务会在项目目录下保存运行文件。
+- LICENSE 保留上游项目的许可信息。第三方依赖的许可证随各 wheel 文件提供。
+
+如果 8765 端口已占用，在该文件夹打开 PowerShell，运行 .\start_web.cmd 8793，
+再访问 http://127.0.0.1:8793/ 。程序需要在有写入权限的文件夹中运行。

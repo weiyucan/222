@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Panorama Lab · 智能全景图像拼接实验平台</title>
+    <link rel="stylesheet" href="static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-nav">
+        <a class="brand" href="./" aria-label="AI Panorama Lab">
+          <span class="brand-mark" aria-hidden="true">◈</span>
+          AI Panorama Lab
+        </a>
+        <div class="lang-toggle" role="group" data-i18n-aria-label="hero.langAriaLabel">
+          <button class="lang-btn" type="button" data-lang="zh">简中</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">计算机视觉课程实验</p>
+          <h1>AI Panorama Lab</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">智能全景图像拼接实验平台</p>
+          <p class="intro" data-i18n="hero.intro">
+            上传 2–6 张有重叠的照片，选择评分与投影方式。系统会恢复图像排列、生成全景，并保留匹配证据。
+          </p>
+        </div>
+        <span class="hero-credit" data-i18n="hero.credit">背景图来自仓库阳台示例</span>
+      </section>
+
+      <section class="workspace">
+        <aside class="controls">
+          <div class="panel-header">
+            <span class="dot"></span>
+            <h2 data-i18n="controls.heading">Input</h2>
+          </div>
+
+          <div class="mode-switch" role="group" data-i18n-aria-label="controls.modeAriaLabel">
+            <button class="mode active" type="button" aria-pressed="true" data-mode="upload" data-i18n="mode.upload">上传照片</button>
+            <button class="mode" type="button" aria-pressed="false" data-mode="example" data-i18n="mode.example">体验示例</button>
+          </div>
+
+          <div id="uploadPanel" class="control-section">
+            <label id="dropZone" class="drop-zone" for="photosInput">
+              <input id="photosInput" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.bmp,.heic,.heif,.hif" multiple />
+              <div class="drop-zone-preview">
+                <svg class="drop-zone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 16V4m0 0 4 4m-4-4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <strong data-i18n="upload.zoneCta">点击选择或拖入照片</strong>
+              <span class="drop-zone-format" data-i18n="upload.formats">JPG、PNG、WebP、BMP、HEIC</span>
+            </label>
+
+            <div class="photo-toolbar">
+              <span id="photoCounter" class="photo-counter"></span>
+              <button id="clearPhotos" class="text-button" type="button" data-i18n="upload.clear" hidden>清空</button>
+            </div>
+
+            <div id="photoGrid" class="photo-grid"></div>
+
+            <p class="hint" data-i18n="upload.hint">
+              Add 2 to 6 overlapping photos in any order; the arrangement is detected automatically.
+            </p>
+          </div>
+
+          <div id="examplePanel" class="control-section hidden">
+            <label for="exampleSelect" data-i18n="example.datasetLabel">Dataset</label>
+            <select id="exampleSelect"></select>
+            <div id="examplePreview" class="source-grid"></div>
+            <p class="hint" data-i18n="example.notice">图片来自开源仓库示例，仅用于演示。</p>
+          </div>
+
+          <section class="settings" aria-labelledby="settingsHeading">
+            <h3 id="settingsHeading" data-i18n="settings.heading">拼接设置</h3>
+            <label for="workflowSelect" data-i18n="settings.workflow">拼接流程</label>
+            <select id="workflowSelect" aria-describedby="workflowHelp">
+              <option value="matching" data-i18n="workflow.matching">特征匹配与自动排序</option>
+              <option value="opencv" data-i18n="workflow.opencv">OpenCV 全景与接缝优化</option>
+              <option value="both" data-i18n="workflow.both">跨流程对比</option>
+            </select>
+            <p class="hint setting-help" id="workflowHelp"></p>
+            <div class="workflow-settings" id="matchingSettings">
+              <label for="scoringSelect" data-i18n="settings.scoring">评分算法</label>
+              <select id="scoringSelect" aria-describedby="scoreHelp">
+                <option value="original" data-i18n="score.original">原始内点数排序</option>
+                <option value="improved" data-i18n="score.improved" selected>综合匹配置信度排序</option>
+                <option value="overlap_grid" data-i18n="score.overlap_grid">重叠区域网格评分</option>
+                <option value="spatial_entropy" data-i18n="score.spatial_entropy">空间熵评分</option>
+              </select>
+              <p class="hint setting-help" id="scoreHelp"></p>
+              <label for="projectionSelect" data-i18n="settings.projection">投影方式</label>
+              <select id="projectionSelect" aria-describedby="projectionHelp">
+                <option value="auto" data-i18n="projection.auto">自动选择</option>
+                <option value="planar" data-i18n="projection.planar">平面投影</option>
+                <option value="cylindrical" data-i18n="projection.cylindrical">柱面投影</option>
+              </select>
+              <p class="hint setting-help" id="projectionHelp"></p>
+              <details class="advanced">
+                <summary data-i18n="settings.advanced">高级实验模式</summary>
+                <dl>
+                  <dt data-i18n="score.original">原始内点数排序</dt><dd data-i18n="score.original.help"></dd>
+                  <dt data-i18n="score.improved">综合匹配置信度排序</dt><dd data-i18n="score.improved.help"></dd>
+                  <dt data-i18n="score.overlap_grid">重叠区域网格评分</dt><dd data-i18n="score.overlap_grid.help"></dd>
+                  <dt data-i18n="score.spatial_entropy">空间熵评分</dt><dd data-i18n="score.spatial_entropy.help"></dd>
+                </dl>
+              </details>
+            </div>
+            <div class="workflow-settings" id="opencvSettings" hidden>
+              <label for="opencvMethod" data-i18n="settings.opencvMethod">OpenCV 拼接方法</label>
+              <select id="opencvMethod" aria-describedby="opencvHelp">
+                <option value="baseline" data-i18n="opencv.baseline">OpenCV 标准拼接</option>
+                <option value="local-seam" data-i18n="opencv.local-seam" selected>局部接缝优化</option>
+              </select>
+              <p class="hint setting-help" id="opencvHelp"></p>
+            </div>
+          </section>
+
+          <div class="run-row">
+            <button id="runButton" class="run-button" type="button">
+              <span class="run-icon" aria-hidden="true">▶</span>
+              <span id="runButtonLabel">Create panorama</span>
+            </button>
+            <button id="cancelButton" class="cancel-button" type="button" hidden data-i18n="actions.cancel">Cancel</button>
+          </div>
+          <button id="compareButton" class="secondary-button" type="button" data-i18n="actions.compare" disabled>对比实验</button>
+
+          <p id="backendMode" class="hint backend-mode" hidden></p>
+          <div id="status" class="status" aria-live="polite">Ready</div>
+          <button id="retryButton" class="text-button" type="button" data-i18n="actions.retry" hidden>重新选择照片</button>
+          <progress id="progressBar" class="progress-bar" hidden></progress>
+        </aside>
+
+        <section class="results">
+          <div class="result-top">
+            <div>
+              <p class="eyebrow" data-i18n="results.eyebrow">Result</p>
+              <h2 data-i18n="results.heading">Stitched panorama</h2>
+            </div>
+            <div class="result-actions">
+              <button id="zoomButton" class="secondary-button" type="button" data-i18n="results.zoom" hidden>查看大图</button>
+              <a id="downloadButton" class="download" download="panorama.jpg" data-i18n="results.download" hidden>下载 JPG</a>
+            </div>
+          </div>
+
+          <div class="panorama-frame" id="singlePreview">
+            <div id="panoramaEmpty" class="empty-state">
+              <svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <rect x="4" y="8" width="40" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="16" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M6 34l10-10 8 8 6-6 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <p data-i18n="results.empty">Your panorama will appear here</p>
+              <small data-i18n="results.emptyHint">选择照片或仓库示例，然后开始拼接。</small>
+            </div>
+            <img id="panoramaImage" data-i18n-alt="results.panoramaAlt" alt="Stitched panorama result" hidden />
+          </div>
+          <div id="comparisonResults" class="comparison-grid" hidden></div>
+          <p id="resultConfig" class="result-config" hidden></p>
+          <p id="fallbackNotice" class="fallback-notice" hidden></p>
+          <div id="singleMetrics" class="metrics overview-metrics" aria-live="polite">
+            <div><span id="mKeypoints">—</span><small data-i18n="metrics.keypoints">特征点</small></div>
+            <div><span id="mMatches">—</span><small data-i18n="metrics.matches">有效匹配</small></div>
+            <div><span id="mInliers">—</span><small data-i18n="metrics.inliers">RANSAC 内点</small></div>
+            <div><span id="mOrder">—</span><small data-i18n="metrics.order">恢复顺序</small></div>
+          </div>
+
+          <div id="resultDetails" class="details" hidden>
+            <h3 class="details-heading" data-i18n="results.detailsHeading">Pipeline details</h3>
+            <p id="detailConfig" class="hint"></p>
+            <div id="detailTabs" class="tabs" role="tablist" data-i18n-aria-label="results.tabsAriaLabel"></div>
+            <div class="detail-frame">
+              <img id="detailImage" data-i18n-alt="results.detailAlt" alt="Intermediate pipeline image" hidden />
+            </div>
+          </div>
+          <p class="result-footnote" id="resultMethod" hidden></p>
+        </section>
+      </section>
+    </main>
+    <dialog id="imageDialog" class="image-dialog">
+      <form method="dialog">
+        <a id="openOriginal" class="secondary-button open-original" target="_blank" rel="noopener"
+           data-i18n="results.openOriginal">打开原始 JPG</a>
+        <button class="secondary-button" data-i18n="results.close">关闭大图</button>
+      </form>
+      <img id="zoomImage" data-i18n-alt="results.panoramaAlt" alt="全景图" />
+    </dialog>
+    <script src="static/app.js"></script>
+  </body>
+</html>

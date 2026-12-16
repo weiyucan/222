@@ -1,0 +1,7 @@
+﻿filename,dataset,camera_model,capture_order,resolution,estimated_overlap_pct,direction,scene,notes
+阳台 1.jpg,upstream_balcony,,1,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_1.jpg
+阳台 2.jpg,upstream_balcony,,2,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_2.jpg
+阳台 3.jpg,upstream_balcony,,3,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_3.jpg
+阳台 4.jpg,upstream_balcony,,4,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_4.jpg
+阳台 5.jpg,upstream_balcony,,5,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_5.jpg
+阳台 6.jpg,upstream_balcony,,6,,,left_to_right,wide_rotation_example,Validation fixture copied from images/BalconySweep/photo_6.jpg

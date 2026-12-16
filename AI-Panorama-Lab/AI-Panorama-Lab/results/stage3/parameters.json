@@ -1,0 +1,1434 @@
+{
+  "python": "3.13.7",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "opencv_threads": 1,
+  "opencv_rng_seed": 0,
+  "crop_seeds": [
+    7,
+    19,
+    41,
+    73,
+    101
+  ],
+  "permutation_seeds": [
+    13,
+    37,
+    61
+  ],
+  "overlaps": [
+    10,
+    15,
+    20,
+    30,
+    40,
+    50
+  ],
+  "texture_amplitudes": {
+    "natural": 0.0,
+    "low": 0.35,
+    "medium": 0.65,
+    "high": 0.92
+  },
+  "tau_px": [
+    1,
+    2,
+    3,
+    5,
+    8
+  ],
+  "max_side_factorial": 800,
+  "crop_size": [
+    400,
+    280
+  ],
+  "geometry_max_error_px": 5,
+  "permutations_by_count": {
+    "2": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "4": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    "6": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      [
+        3,
+        5,
+        1,
+        0,
+        4,
+        2
+      ],
+      [
+        4,
+        3,
+        0,
+        2,
+        1,
+        5
+      ]
+    ]
+  },
+  "inputs": {
+    "crop_10_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_10_natural_7/frame_1.png",
+        "sha256": "d23e9a24fe785a16bab218e118f1eb1e957388b1cf96f6e6c572d039cb28cf28"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_7/frame_2.png",
+        "sha256": "e6e5760a6f245720d80fd11edcd9b5373b586ada9410af2aef5bfbcef0b9922b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_7/frame_3.png",
+        "sha256": "0a13b57e729b7f15d2ac9877cf6f56d1e3380ad017c7c003361339bbb56e65e1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_7/frame_4.png",
+        "sha256": "ef00812718dd4018434a3f5968916873836ea32d724e7ddba487f24cae5a2caa"
+      }
+    ],
+    "crop_10_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_10_natural_19/frame_1.png",
+        "sha256": "7224af80d159c6c1df40354476e3035a0c6c39916242e68c4d920075095e8d75"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_19/frame_2.png",
+        "sha256": "22b5e5a7f5ece124d078171b101202d53e077b02010e1009a46369860b5f1342"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_19/frame_3.png",
+        "sha256": "d4c6585c16373398ed32c12af7e33aa9ee1b696cf45b415cc7c59dee797f459e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_19/frame_4.png",
+        "sha256": "a541c5b818fb540a828cee11c0392904f16e66f82c1f2b77cfedaae4166efe80"
+      }
+    ],
+    "crop_10_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_10_natural_41/frame_1.png",
+        "sha256": "ac28dd1c8c69cb8052bcff84115b1636d544dfaf0e20836fc42bb1ed23c1a6e1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_41/frame_2.png",
+        "sha256": "5007b4d878f71da6dc97a39814f5af822423923b16566e638ef6af65ba52b6f2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_41/frame_3.png",
+        "sha256": "d1d87ac552488cd61777b3debdacffdac7e57185883b8ad18bf4f09708e29352"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_41/frame_4.png",
+        "sha256": "79700d06f4a88347d48bebf25c4c9e3eb6ba593cee67146a56dde8d34bb496e9"
+      }
+    ],
+    "crop_10_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_10_natural_73/frame_1.png",
+        "sha256": "eb6c6821708aaadd30516f671c6ff7dd24897538942a6d79a587046ba15eaf09"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_73/frame_2.png",
+        "sha256": "6250ecd9e047a055532c380eb196fa95ee6d4ee2a530829a6d324f46e68ec513"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_73/frame_3.png",
+        "sha256": "7be069e8dbb771490aed672502a9c0b946f890944440925c3c1e69774c1b5a12"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_73/frame_4.png",
+        "sha256": "a498b9c9396cc288b12c2ad5508a9a5f814240c9a09f7c0ac03dea555f7ce215"
+      }
+    ],
+    "crop_10_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_10_natural_101/frame_1.png",
+        "sha256": "dbc1a4bc5aa5c2db6a858eef02d382e5e0aa1a40b662d0f721443761fa34f8a3"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_101/frame_2.png",
+        "sha256": "725cbad17ae5760d55fc1ac9db54c8d24cbb651fa5ee83949a3eabcf40015495"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_101/frame_3.png",
+        "sha256": "ec9a5ed3910be8dc3557e898cbf1d1378f77f300c619a59751e0ddc384be078f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_natural_101/frame_4.png",
+        "sha256": "f3e2ec4ac65a7b42953914b821335c6de35d438d4967d5f227a1f64800276aee"
+      }
+    ],
+    "crop_10_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_10_high_7/frame_1.png",
+        "sha256": "d1259807e0ff6bd0bff8216bde42a5d50ac002bdfd3b887b9da2d6789689e12b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_7/frame_2.png",
+        "sha256": "29dc5996db59227806e83f9bb4c918949f0e40a0922d6b1a70f16ccf66d266b0"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_7/frame_3.png",
+        "sha256": "21bb527098d87ba9fb40444846181b90e6463c5358233e071b4d56b4d9eee0eb"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_7/frame_4.png",
+        "sha256": "3d5e961a10a6937d688b8247b211117d1d10ed947ef8e7ae0243dc5d8078a6fe"
+      }
+    ],
+    "crop_10_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_10_high_19/frame_1.png",
+        "sha256": "ed9e42b08ffa0e3fd12257cbd75530d1c8dc0fb372afc49ec76eed362230eab6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_19/frame_2.png",
+        "sha256": "73fb6fad145415af5e84bb198e7ca6a99c6f0d1d4bbc20c4bde51239b72d40bb"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_19/frame_3.png",
+        "sha256": "509a76e3e65a38b1d4c2e85caadf66251e40fa13d261267c1fc1d6da5b5b5753"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_19/frame_4.png",
+        "sha256": "224425917be11c1a64b5bd9e7cc4ce9eeb8e91e18db33209916e393b54d7da2d"
+      }
+    ],
+    "crop_10_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_10_high_41/frame_1.png",
+        "sha256": "cafcde4547a7bc05ae76aad18fc603b7e569a1900f66ae5904f1dfa4f99c50f6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_41/frame_2.png",
+        "sha256": "3d160d4ecd3ffdf90b79c01bf1577e22fc9bf42bfb8839e30274ed250f8af361"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_41/frame_3.png",
+        "sha256": "9fae29dcce8b3556c00fdb1ad65a14cb8c4d797b9a85675825eca1b8c8d18f16"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_41/frame_4.png",
+        "sha256": "3e0cb2d46a97e58d98a28ac0ea93c858e7301dd22f6e915ecf40f450b7006453"
+      }
+    ],
+    "crop_10_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_10_high_73/frame_1.png",
+        "sha256": "a0214d4f3eac024deda238a921ca6d5167899d410f0f682cfaad93590921f507"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_73/frame_2.png",
+        "sha256": "829aa9833c6da758a81171d814ad5c0bcdb25998faa0ebb30cfc6627edcb717a"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_73/frame_3.png",
+        "sha256": "bef4e2fefd0811b0a388a1d6e1995002a28283d0cb43d7654005f703f08e863b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_73/frame_4.png",
+        "sha256": "c93376dfe08e328ab6be865d1ec52a05b9cc77ab6e4239f5ab97a1be42242155"
+      }
+    ],
+    "crop_10_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_10_high_101/frame_1.png",
+        "sha256": "a6e83047a13e2438b711ac8b5a3092d845ae396b2f40cb9a8c5a6f697e495b98"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_101/frame_2.png",
+        "sha256": "3163dcd6e4debfa43269fa8d73e9f404da0d6c3452236407ded69a47cdd49d42"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_101/frame_3.png",
+        "sha256": "6e45797452873f26a8693d5b5c2f81acd948cf4d161b8ecfee99dc6f3dc72524"
+      },
+      {
+        "file": "results/stage3/inputs/crop_10_high_101/frame_4.png",
+        "sha256": "acb2debafbe1f3a61556146946b110ba0ad4831f2e1df24ecd5619d2b2fdb660"
+      }
+    ],
+    "crop_15_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_15_natural_7/frame_1.png",
+        "sha256": "1ffb7402f3196823438e9c69e39a3c6d4d32fd5944d47f457b2a28716922a14b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_7/frame_2.png",
+        "sha256": "06a5f051a405ec78af7c113a966e2bbc10adcd0acb6a87a57374f4dc0e3e29c5"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_7/frame_3.png",
+        "sha256": "8399fb9fff1f59b5826719d900935e844fcd86eed4b886590b8ef71c7aade5cf"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_7/frame_4.png",
+        "sha256": "194f98773e349c07488de8b1d8d414a5029722f886f844f6ae36fd69ec7c902a"
+      }
+    ],
+    "crop_15_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_15_natural_19/frame_1.png",
+        "sha256": "6d86f60cc999d15b26b4babe8bcdbfca333c11d6df034fa24f17379bc6668d60"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_19/frame_2.png",
+        "sha256": "1cc417543e4548fa72e502fd4e319df87322904d52b99a4f3b8490991a1d7033"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_19/frame_3.png",
+        "sha256": "5baf7ab9f6f9cb1727dec7673a26c45fde40d1b49f2b4c23981efa104fcfe6b0"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_19/frame_4.png",
+        "sha256": "9c2f7053d3f46068e1fd2340b21debe3f6d7e8f936b171fccd767b0f8d8aa3a1"
+      }
+    ],
+    "crop_15_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_15_natural_41/frame_1.png",
+        "sha256": "b69768f9be8ca341a7eb2a9d3f63ac31949b3f539a04ca6f368843e6eac09712"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_41/frame_2.png",
+        "sha256": "35bf8f69a0b0c7e386e3c8d3cd3f188200765171c0cd24c0f7d73c4791cb1fa4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_41/frame_3.png",
+        "sha256": "909804d4637a45ced4a99cb8599876586e54b2e95d2eecd06914fe21417ddfb7"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_41/frame_4.png",
+        "sha256": "4aca0b676a29136a2628acbac08d2a77715cbbddc25acf3ab5f00f021bd4e910"
+      }
+    ],
+    "crop_15_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_15_natural_73/frame_1.png",
+        "sha256": "6d98f154680ab073a9d780f5144c318074d77b7b44716e9c3e40901c77627a17"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_73/frame_2.png",
+        "sha256": "7c986402954123a50fe1f3c560e354e03d74ac87999bcee821bc4a2d4f328caf"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_73/frame_3.png",
+        "sha256": "a07ac5dd4e11a8d31af93510a2fa891aa7216565a73eae15953addddf3355819"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_73/frame_4.png",
+        "sha256": "c5603d7ea4b3744c3e35f08cf35339f83b487e719fea131b4ed93ceaae6fa59a"
+      }
+    ],
+    "crop_15_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_15_natural_101/frame_1.png",
+        "sha256": "3bee4b1ec29018c23ae048ed29456442e37a38052c18f1962416ee042cab3f53"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_101/frame_2.png",
+        "sha256": "445eab0fbdb1e034a5019c10fa653bb92ecbfbff1ce744345c679d28ea3a10a6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_101/frame_3.png",
+        "sha256": "f60cfcb0a65aab271e19f2d8cd2b107a674a97b20a53b7c595a027bbf6b0a9d2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_natural_101/frame_4.png",
+        "sha256": "fd6953e69dc9ecbb0ab68751ca0a3c3884d5fdf59a9818557d0774ead8f3af86"
+      }
+    ],
+    "crop_15_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_15_high_7/frame_1.png",
+        "sha256": "e023dc2d817f0d9e057bc73536df88f67dee985b037f601899c2d18a18751c29"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_7/frame_2.png",
+        "sha256": "a790de7b81278ee84aac864ae5dc686e0f3eca1389c72df5b11120349319faeb"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_7/frame_3.png",
+        "sha256": "f3c1a78497247d4cb721b46dcf96078769e137a3f88050b30193c0136311345a"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_7/frame_4.png",
+        "sha256": "cde3eca0249469d2cfaffff6e2ef60fa29d8d2780e361d13d8042e371451b3fa"
+      }
+    ],
+    "crop_15_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_15_high_19/frame_1.png",
+        "sha256": "a505db332ed05921b54209acc547aeed5210d5155a096de3b2973a869695b990"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_19/frame_2.png",
+        "sha256": "6111fa6740b2f2cb9f60f104c8f94026f7b5476d2c929bd6183c506dbb966522"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_19/frame_3.png",
+        "sha256": "2f41076fc6fccbb503f1d6f0f288b523a2185fbcf85661957e1d824751ad3130"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_19/frame_4.png",
+        "sha256": "1145693678be71ab006458cd75145c0d7c877d896b6d6f4674a185e949fb2992"
+      }
+    ],
+    "crop_15_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_15_high_41/frame_1.png",
+        "sha256": "21354361b253282cb1f73a64be9847d1ca1dc5ab58c466a2b6a96547a76b01d4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_41/frame_2.png",
+        "sha256": "8baed0b14469c16708dd673edb35ffdf4d6894c5922659dc8526c84a81ddd794"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_41/frame_3.png",
+        "sha256": "72105993a5baf43dd8c01cef2d6f56249df437eda1b92f9170ae3f3a6489d368"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_41/frame_4.png",
+        "sha256": "05571aaf500788fcc9f2544fbc06d7f8a4071e7dfc1707c8f0a961441098556c"
+      }
+    ],
+    "crop_15_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_15_high_73/frame_1.png",
+        "sha256": "7545b8791d28946b01a070f9757a0c8938cd314df237e75d53ac39c8f243662c"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_73/frame_2.png",
+        "sha256": "f20b1399ee5455ba8e091dbf6dc068293a6317f460277ad76d29d002a688e112"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_73/frame_3.png",
+        "sha256": "60a640291b18f5516b3407756a149dd5b4a4d694633835c9755e4ecbf8bbaf7c"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_73/frame_4.png",
+        "sha256": "941a8e6abc2411116f3f5ddbbdb76fb85a3fe4c9e7669c625e8d1dc385298250"
+      }
+    ],
+    "crop_15_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_15_high_101/frame_1.png",
+        "sha256": "82c67116f3bbce3b388721d4ec4e1fc1234a4f569efcd3d902c5d338d2bcb0f2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_101/frame_2.png",
+        "sha256": "33ebe3633c49515cd578d7709bca6be9909599a0f9ec1f16ac2118823ab29cd0"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_101/frame_3.png",
+        "sha256": "ee63c6ef49c06b339e3b3930eb433976e561e73a85b318da30df785e6ab81c51"
+      },
+      {
+        "file": "results/stage3/inputs/crop_15_high_101/frame_4.png",
+        "sha256": "bd3f117366447d0288f0fa656c2e1fc62f7b9734556d4f18b692006bb65c5f34"
+      }
+    ],
+    "crop_20_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_20_natural_7/frame_1.png",
+        "sha256": "b3ab6437bb839b44bcd5cc157384653968dba3d5d2711e75b2fe3e731a5de445"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_7/frame_2.png",
+        "sha256": "a41a30b5903d193a0099779e91081bd0c08bfbaaa3dddbac3ffde5015daf3d72"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_7/frame_3.png",
+        "sha256": "6441a63670bf54ac6351cb7bf544d7c788c963b9b2be900e7068108cc7fb1673"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_7/frame_4.png",
+        "sha256": "8a7bc2a36cb28aa382c92bd797419fd4a6e82afac5a410c98c53ef114c88dbd4"
+      }
+    ],
+    "crop_20_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_20_natural_19/frame_1.png",
+        "sha256": "4794c0e11002cf76b8a5e877b04d56ed5ac157d6042e7135a22cc0cbe8ee2ee6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_19/frame_2.png",
+        "sha256": "3d0af4179e93e3bc5d068211c06d1fd278510cf00b100edae24d41bbbe501fb0"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_19/frame_3.png",
+        "sha256": "f4541d236d418d04c2c543ebc62a918485939a367786e85da9db7e99f0f56fa6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_19/frame_4.png",
+        "sha256": "a9c8b8e191d499bf132dac6ce49db39ce5a3bb2e73c9620f05711e90196b4d20"
+      }
+    ],
+    "crop_20_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_20_natural_41/frame_1.png",
+        "sha256": "d9698d264f0e49b8c12d57f029c4498e8ed09f908aa8e18bd49137b349b2a011"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_41/frame_2.png",
+        "sha256": "0d943e844de0ef63d6f22889b0550144ee10658664ac85b1ec95325984339392"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_41/frame_3.png",
+        "sha256": "9a3c3bd13e8f2b1326c8a7f04a3b7b5789cface31a73f8c3accbaae3b86548d9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_41/frame_4.png",
+        "sha256": "3be76de484fb6dddb23655e0e8272d36467c9f7a27bcfbbd0da17aa54ed4ec07"
+      }
+    ],
+    "crop_20_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_20_natural_73/frame_1.png",
+        "sha256": "f0045fb87f888d00f4b2c3b0b34906aa92a14808eb8ae0e30d8061574b267528"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_73/frame_2.png",
+        "sha256": "50980fb0853bde84201f50aa00d3bf03fa811d8e0953077f2fec96032f4a6b47"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_73/frame_3.png",
+        "sha256": "0530b349fd1b8ef7160e99c6ef9df3a0615ca3b519718c3ca567cc02eaf1ff17"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_73/frame_4.png",
+        "sha256": "5846f4af0e48e653d2f66643553707d199952bf57a2cb6a72c6a0ace1ec473e0"
+      }
+    ],
+    "crop_20_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_20_natural_101/frame_1.png",
+        "sha256": "ab7eaf215be9a81a539041062bb45999873657d822ee67b718a344ad3b86193f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_101/frame_2.png",
+        "sha256": "1dc06b9e1c2def1fd3909b50ee83dc7290e06a8b918a5fc8af0057944ff03953"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_101/frame_3.png",
+        "sha256": "adf31a61cadef0acfef2a5d42c3577989c65355f79de8786cd94409d36ef5ca9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_natural_101/frame_4.png",
+        "sha256": "5ad9850f46af39860f21490519bf3d54ac89da6a9ea0de410b1ae64dc47ef518"
+      }
+    ],
+    "crop_20_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_20_high_7/frame_1.png",
+        "sha256": "954c08220b8f45a8c55735931e65e74bde4886f157bcaff4038083108c5d3eed"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_7/frame_2.png",
+        "sha256": "dd774416633490b4545cb55275994ef2dca2d4b838f93b3b3523925a13f7de3d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_7/frame_3.png",
+        "sha256": "216236ecab931b3c8b574889ba320a61bce7cec2ad9ba16123c6feb91f311a44"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_7/frame_4.png",
+        "sha256": "02d39d5a1f503b0ae5d8d47cf4524a99e3e14da6e7a1fd4ece3f4c65995c64f8"
+      }
+    ],
+    "crop_20_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_20_high_19/frame_1.png",
+        "sha256": "944a2e4b9220bf048a2e781e0e1d6f05c97adcf9a9321d0c30847f077da7d108"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_19/frame_2.png",
+        "sha256": "58ed1f383621d8f29806b41a7f54fee276f19fb0f96f21dfe6954241779efc39"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_19/frame_3.png",
+        "sha256": "c157ea03bfdd961d081a27ad484113596bd7dada7f81f79beac4e0f268d04216"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_19/frame_4.png",
+        "sha256": "e7e2e8238097b6089b4db6490512aaf5a303422ce7db8097ed3af4fc758676f1"
+      }
+    ],
+    "crop_20_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_20_high_41/frame_1.png",
+        "sha256": "f27111f487988c4b8f5883555fba9f029ce9b7a6ff3a4a45157fe8d31a7da3c8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_41/frame_2.png",
+        "sha256": "637dbec4620a6909c2d76c729273d44b8b4ebebfbf7586c1a0e0941a37e51fc2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_41/frame_3.png",
+        "sha256": "137ee8775ed9a8fa280c1bfd8a04c49c8eaa1ff7d597fbb4a463c376b999c7ab"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_41/frame_4.png",
+        "sha256": "a1eda9ed269aabd86d3f26d518c7c27e7ad0cc21e529b87e8122fa5e310b2a79"
+      }
+    ],
+    "crop_20_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_20_high_73/frame_1.png",
+        "sha256": "b7f7d29d2102369f1e8524a1a5eccb3edd6b506215894c02ad377deb8de80ae6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_73/frame_2.png",
+        "sha256": "e11e1ab4320a0c72f1d5b4dade96b4f855269e9c055dff175a18032cb5e303d7"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_73/frame_3.png",
+        "sha256": "fff9b77b6f34abfabe424f201b9e955592ad5bdd47da5a70f13f34895bb1da31"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_73/frame_4.png",
+        "sha256": "a7a7fc66e9902c9affa74f6e077078a87192cfba4d03c6307d118ff82be9f699"
+      }
+    ],
+    "crop_20_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_20_high_101/frame_1.png",
+        "sha256": "317c96de4487ed85613975da31d66967cc80ad37d4ee69a5bdf58fe240479116"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_101/frame_2.png",
+        "sha256": "acb41682adb8e0da3531070783202d03e386bdc12ad648a6850798d5f36b7a4e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_101/frame_3.png",
+        "sha256": "6107f8693fa8dc933fde786bbba364c0d31a14ecc1c070df2c935623cf188e95"
+      },
+      {
+        "file": "results/stage3/inputs/crop_20_high_101/frame_4.png",
+        "sha256": "b0a174dbf369cc9024ca28de0fce9c1dbf502d55714cf011df8b4597eb773ea4"
+      }
+    ],
+    "crop_30_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_30_natural_7/frame_1.png",
+        "sha256": "646344356942d45fedaa352ba0610df5f80f123bf7db7c27c7f17415434e3331"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_7/frame_2.png",
+        "sha256": "3f4ecfc39dfd6cb1dfca631a72e3f769a1b39e02ee659de7aaaf8898b4b1122a"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_7/frame_3.png",
+        "sha256": "e39238800e3ad6dc95c3f6d3f6ae8e6ba26d975a26ba632e988efaded99bcc59"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_7/frame_4.png",
+        "sha256": "d8a095617e4fdc945950e51e47eaa37da05c0a4e2edac87bd73e8b7f2eab3789"
+      }
+    ],
+    "crop_30_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_30_natural_19/frame_1.png",
+        "sha256": "d0e30a200280e94fcb65388ebec36ced66f332715c78c32b8f89421e8fd10993"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_19/frame_2.png",
+        "sha256": "3e3b15cc251830226080c7e6a3fa0c114b52a29f9fa08f40444dd5abcf89ad77"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_19/frame_3.png",
+        "sha256": "295d129a1c1ee3ff85ae1bf90c9aa64cd1bfc3298b4e5696963be7e0c10cb0f8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_19/frame_4.png",
+        "sha256": "c63465ed7f0536fdb629e3beb6e477839d644e820ed1940b1001e8fe831e8e39"
+      }
+    ],
+    "crop_30_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_30_natural_41/frame_1.png",
+        "sha256": "019d8d5cacf6a86a28d9bc663618a2442ddc5a15b43f294bbd8aeeb786342c32"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_41/frame_2.png",
+        "sha256": "aebb5ba67f3c40c8cdc9b17f769af43ef1bf1e8fd98a072b9e8f80f9619f9b7f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_41/frame_3.png",
+        "sha256": "f2a77c54b2827e81d43c92949052a6f851db33d97ea6b32e002d4eadfc3100c5"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_41/frame_4.png",
+        "sha256": "5b3cddcbf2622659eda14b35e58c2e014e6e160de09681588957088c16d1b85a"
+      }
+    ],
+    "crop_30_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_30_natural_73/frame_1.png",
+        "sha256": "bcf136386977b4e0d05377541b9f58ea7ee210d35a455d7c88536cfd801c86c4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_73/frame_2.png",
+        "sha256": "105ab6839542b514c9b5c8f880f2cc8421c3ea78ecc2bb3ecda0508c92ba4a27"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_73/frame_3.png",
+        "sha256": "eac8d67eaaceb3b0ae843ca3fd471f27038f6ce3db05eba68f1c0a6d6ec97636"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_73/frame_4.png",
+        "sha256": "15cc0fd87bd13c186dc76e2b092b9dc728b4530790392ddd60a65a4962777c2d"
+      }
+    ],
+    "crop_30_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_30_natural_101/frame_1.png",
+        "sha256": "e7dc5625903d0beb5e8d849390783600876691ba657b0803c0f7defa1b2c5187"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_101/frame_2.png",
+        "sha256": "9df31cdc667fe856406cf8caed834e30c9f394d538d0bca1d1b72f4c9baea0a9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_101/frame_3.png",
+        "sha256": "1c51abce359cb1250232446a8c251362bc3724f62cbbb8221e2749874f05769f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_natural_101/frame_4.png",
+        "sha256": "ad1a70d9ac9584edb4a825cf46dc6278f8b92fddfb43e7fc3663780a1b5260ca"
+      }
+    ],
+    "crop_30_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_30_high_7/frame_1.png",
+        "sha256": "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_7/frame_2.png",
+        "sha256": "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_7/frame_3.png",
+        "sha256": "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_7/frame_4.png",
+        "sha256": "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c"
+      }
+    ],
+    "crop_30_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_30_high_19/frame_1.png",
+        "sha256": "3b89cb909a18293de013a07d31bdc787caf4e3bad47f13d8624ecaf2c8fefb1d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_19/frame_2.png",
+        "sha256": "6a9169122d509cf172be780c68a06084962ce002d412b32ee107a86238617923"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_19/frame_3.png",
+        "sha256": "5bdb62a149646b758c2f335a61e2cfb4bd45e62f90d424693c8ebe29667194b4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_19/frame_4.png",
+        "sha256": "8f2f4161b22a0f1f5518ff9b2e9f887e52b79f3df1cf9572eb204174a42a7e51"
+      }
+    ],
+    "crop_30_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_30_high_41/frame_1.png",
+        "sha256": "1dd9e51d494c69dc08e45dd4b391e1d68c0d5621542d0be42b45d3f1c77155dd"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_41/frame_2.png",
+        "sha256": "de70f1325998b6f9f12432f50a614f5bf6fa04cb0bf6da6f5747046c46fb9a07"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_41/frame_3.png",
+        "sha256": "9db29ca4b2764aab6d400b85b945662b8a49f3527f307b1438e7568e3fc35611"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_41/frame_4.png",
+        "sha256": "ab75aadc96dbf8bcdbed728f1792e7d86545be3a8d6baf253e8873f075abd1af"
+      }
+    ],
+    "crop_30_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_30_high_73/frame_1.png",
+        "sha256": "cf2b041d588ef0bd290e18f4eeb420ffabe73c87e717a9119f901ccb69a9b4d9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_73/frame_2.png",
+        "sha256": "b7324bdae7cad9c8368996f36ff11a0a80071159aa82b83dc8a95fb339094c34"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_73/frame_3.png",
+        "sha256": "9804f265fb199ae09d733c6ca3ef8ffde4d3c7dc28a0c14d02e91b9e58491955"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_73/frame_4.png",
+        "sha256": "87d5086f79573cd5d03f438d9144c91a224ad2a5cf1cc6a43ad191054142b0da"
+      }
+    ],
+    "crop_30_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_30_high_101/frame_1.png",
+        "sha256": "64c437fc2da964f6b634c84ebd3725c25160ff24434aecccc79b5f950fc5117f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_101/frame_2.png",
+        "sha256": "7064f7d9ffbca933899c01af8d9c2509d4add99893cb8a5bcdf9aba0038051d1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_101/frame_3.png",
+        "sha256": "36af9a55f635ac67a8f1445c65237c2e53f8ac824b658d7b3a2a52d1802cb498"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_high_101/frame_4.png",
+        "sha256": "691677732475ae79ace8c7ce4940147ea8bd8e1fe9da5f52a015dd47f4efa656"
+      }
+    ],
+    "crop_40_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_40_natural_7/frame_1.png",
+        "sha256": "b2ac1cf6c7d3b7848425fce11171a9daaaac6ba06c6ea6caa87b9dc2aae3641e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_7/frame_2.png",
+        "sha256": "5cee36cc0a465014a31002ea8d25f8f5031857b2034df51c40ffcc12bb6719f4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_7/frame_3.png",
+        "sha256": "36efb73e664dda7ebdbf81b673c86c53fa24278110b92db1e5d1b4c7f33cfa23"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_7/frame_4.png",
+        "sha256": "c50c1210322e3dc7d5e8af485bd703cf539bbb6f78b98da4d3e24f104c0eef0d"
+      }
+    ],
+    "crop_40_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_40_natural_19/frame_1.png",
+        "sha256": "20c6c4e00e979ee4c1162404f4e6920947d8fae117b3176995227e1ea19707cf"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_19/frame_2.png",
+        "sha256": "8d25e44798c2ae10877447b38cb393f1c7211515a994fbcee614325dd73d7958"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_19/frame_3.png",
+        "sha256": "d801c127ed0cda06dea0bca69810c3ded775cd9910a69a2442185b15d8a7f66f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_19/frame_4.png",
+        "sha256": "a7303f12d2c903a0d5bf7070e809fd40495f1bd5131b922bd93dde1bc9e2d4e9"
+      }
+    ],
+    "crop_40_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_40_natural_41/frame_1.png",
+        "sha256": "e3c2d88f1e55644620b27940838a1239c9b5ccf6085fce20056e608a41af1eb2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_41/frame_2.png",
+        "sha256": "55256c0ce820a173bc7dd9a9362a33ef0713f9a665725525d626dd2c8264fccf"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_41/frame_3.png",
+        "sha256": "1ee527f83f7f9246c11e8995882aabb5e8180c5f87d43d66ccd8cba78e74a116"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_41/frame_4.png",
+        "sha256": "16937d76402102271d257237593aa2f0d8620fa4b327a1cb5ea0018f5cb48f42"
+      }
+    ],
+    "crop_40_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_40_natural_73/frame_1.png",
+        "sha256": "faf9e895d045db00f22d603c02bbaab6589bf9bf4ca21d1b5eb21f3b1cc5164d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_73/frame_2.png",
+        "sha256": "7e66bc7b8c1f514842b7fa3e8f7ff61739c7d877951b30a65fc0732f464ba904"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_73/frame_3.png",
+        "sha256": "2dd0751daee2918dfdecfdb4ac3d57b3dd701b34e44cfdecaa14854b2e4e8982"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_73/frame_4.png",
+        "sha256": "2b03789ac36fc0aa6abbe4c057c7ed5bee9b089237c2e29fb5c16f783f011214"
+      }
+    ],
+    "crop_40_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_40_natural_101/frame_1.png",
+        "sha256": "fdc9fc6687148ca8d6b1fab8f4a66d2e6019bff16fe5bc74824e75407ef14721"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_101/frame_2.png",
+        "sha256": "3a6b100d9c7e504bbbacc1ba89cb9b1aff614b40cb40bdde1d633582b8fbb0f6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_101/frame_3.png",
+        "sha256": "65c47b127739bfb25cfd19fdf7116685aae89420c5b85b55c78a43862ae1c11d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_natural_101/frame_4.png",
+        "sha256": "7e967ac719c03dbdb74948edc8aeec3b2cbacdd1e80c575b401ad521467bdd99"
+      }
+    ],
+    "crop_40_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_40_high_7/frame_1.png",
+        "sha256": "96320e08b34cf2a273977a32cea55315727340a1cec3f084448bddd473b5609b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_7/frame_2.png",
+        "sha256": "7fdeb383cdb4ad74954cc1cb37739153a33187438310ddb7684df3241ced4348"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_7/frame_3.png",
+        "sha256": "1ee10747cb431315357a0fbfc5b0f5a56cb81b4a958f7fc376bb1a39af218586"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_7/frame_4.png",
+        "sha256": "6e62cc400f358973ecf6f6c9576b9dc752b27e43aa294691fb64621d5c9c2077"
+      }
+    ],
+    "crop_40_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_40_high_19/frame_1.png",
+        "sha256": "4f699d130f15adc0e8b80e99b514bf46763c3de554aa797149e5ea6684659e7b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_19/frame_2.png",
+        "sha256": "f32adc1d66c5cbb29f09070ca39f76b9e82b2d3feb5c469896465e0ca802037d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_19/frame_3.png",
+        "sha256": "ff21c53171309869b81087d80bfccb7228e317f77133b5e45ec323b52602586a"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_19/frame_4.png",
+        "sha256": "78b2e3ba5ffda697bae3d341ddf72b0893aac650eb44ed6171ad6519c2f3cf4c"
+      }
+    ],
+    "crop_40_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_40_high_41/frame_1.png",
+        "sha256": "d5228678ab0cd24022d87f09ed27f935eb8362b84686be0a75d8e6f714ad60ca"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_41/frame_2.png",
+        "sha256": "1b1565e661a69c3b42af8f5e9b6e64cdeaa27a4f6fb2d5c5e5d7ca2fa5434441"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_41/frame_3.png",
+        "sha256": "30dd64854e6bc047e798910f3d07c966dcd287bcf74f0fbdf24f785883a793d9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_41/frame_4.png",
+        "sha256": "f08787f4b9539efad761f90931dc83de2e71a7d53a41e268ccc46e514dd23b99"
+      }
+    ],
+    "crop_40_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_40_high_73/frame_1.png",
+        "sha256": "c97f3ea9bd0b157554eda2f5f1495d20d44017d92a29925c30acce093ded2113"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_73/frame_2.png",
+        "sha256": "7bdf0c37254a4cb4d9709c847513f25868da6754b736bac3aff86a6e5c681f3e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_73/frame_3.png",
+        "sha256": "3998126d402e17777cb5b699122b2ef133d3eadc58ac4776205fc0fc2278ac48"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_73/frame_4.png",
+        "sha256": "d0eb33249d916fae35c117fc7770ae1f1bb7288d2fb0d30412e58e20864f6588"
+      }
+    ],
+    "crop_40_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_40_high_101/frame_1.png",
+        "sha256": "c47e1db14f6f0590a39e3f33b76110d63815083bbaac129b203b98d66031ee12"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_101/frame_2.png",
+        "sha256": "845258387cbe0f29898066fba4b1a2d118252bd7f22ea1e479a0fcc1ee154a0f"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_101/frame_3.png",
+        "sha256": "3a6360353def171b32ca73b6373eac3771eaaa4dec154c9e452d79a2d8121bc3"
+      },
+      {
+        "file": "results/stage3/inputs/crop_40_high_101/frame_4.png",
+        "sha256": "40f4dfa029a2b4cf94ac3964f737f793848b73205807acb424c7ac0d4c522399"
+      }
+    ],
+    "crop_50_natural_7": [
+      {
+        "file": "results/stage3/inputs/crop_50_natural_7/frame_1.png",
+        "sha256": "798bd78d82796b338f09b648da4b3a4535194ccfcb4b330ac389e4865561554e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_7/frame_2.png",
+        "sha256": "2c17a5cc5b208f88f5d3bdf235cd96728a31948b01f404c50f3ec8c5da0dbd05"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_7/frame_3.png",
+        "sha256": "bf8013f952c74b3d2c372c7c127f84519526e464c171c776a83e2b1a2a8daed6"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_7/frame_4.png",
+        "sha256": "0c08b64a608f23e4137a8c595d21966be02acbfc04811b5382625e9abd156061"
+      }
+    ],
+    "crop_50_natural_19": [
+      {
+        "file": "results/stage3/inputs/crop_50_natural_19/frame_1.png",
+        "sha256": "389251526091101fea43dd68e49d12e33c739708fb9d39a8443773ce9e91016d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_19/frame_2.png",
+        "sha256": "0c0846a36b16d1fcedd9aa00deb8629d3ffd20defb122027ab7c77d07dea8d51"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_19/frame_3.png",
+        "sha256": "8f5ebe04b673867b48fc28d7a4b38c74c97c7ce44dc1dd70b96ff0861f37eca1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_19/frame_4.png",
+        "sha256": "4a7f369afb6aa7e05ea23c53cd5c73f8ed2c99fb073e016bfb518667a5d06908"
+      }
+    ],
+    "crop_50_natural_41": [
+      {
+        "file": "results/stage3/inputs/crop_50_natural_41/frame_1.png",
+        "sha256": "d5b402f895e7e6c5fe56d5c85034864f76b593ddf1f36d35bfce7fb6ada91b31"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_41/frame_2.png",
+        "sha256": "8b9b7693ed44f5b6814c8f9ff84074379791cc22ca13d22767b0d98e49ce4758"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_41/frame_3.png",
+        "sha256": "e26198aaf3499143d3dc5d2ead66c0a0fe74098a7925214871e1a50316eaa24d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_41/frame_4.png",
+        "sha256": "9e76ac92555b1aa4daca889397f3e61854fc24de0bb1936e7b582ad987b01426"
+      }
+    ],
+    "crop_50_natural_73": [
+      {
+        "file": "results/stage3/inputs/crop_50_natural_73/frame_1.png",
+        "sha256": "4a7802f446c2d902a82dfeb9f4fd8c1e3afe35b83fd47723bcd746a9acc0138d"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_73/frame_2.png",
+        "sha256": "733602bca115297b1fd4273d1a84cca38f2f9de72e4949322337200bff14dba5"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_73/frame_3.png",
+        "sha256": "4c1cbe1356800a97ca057215f5d69eb4a8343baeaa9519f67f1fe20e2c597a34"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_73/frame_4.png",
+        "sha256": "4e63132c6a02345f78daa3f1c4d4edd902bf76a3ba46d4757acb30ac2c671796"
+      }
+    ],
+    "crop_50_natural_101": [
+      {
+        "file": "results/stage3/inputs/crop_50_natural_101/frame_1.png",
+        "sha256": "cc8f60858cfb64db0df7dbb6eff7430b7e355d142a6ede93ecaa76e3390beac1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_101/frame_2.png",
+        "sha256": "7e0578ba94785bc4986b9fd9a762fa2c5f4c4a612a78cb3b81a05ff663d52a29"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_101/frame_3.png",
+        "sha256": "e7e4afa9beef8d55da86bda2d4e06f39c0c9346fce0ed969de428a0649472dff"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_natural_101/frame_4.png",
+        "sha256": "0c8a351f85d7beaa864293a09ab105b5a8d9876cd4ba21ffd7ca9dde1aacf11d"
+      }
+    ],
+    "crop_50_high_7": [
+      {
+        "file": "results/stage3/inputs/crop_50_high_7/frame_1.png",
+        "sha256": "d14f435024dc13d9bd869b7b295926f1495cb605f54c5e7aefe786dcaf3c7cb2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_7/frame_2.png",
+        "sha256": "b92dccbf5b777d7b8213e4acb69b412ed6b6aeb3971edc544f7399c4fe33bf84"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_7/frame_3.png",
+        "sha256": "3dae75530da3769214e0df103a599c08110f12d14db1e19e6fba309bfff8008e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_7/frame_4.png",
+        "sha256": "e237c9514ee03d36b6da703e4702ae0d2670d4da3f2bc6d09217b7dfe0bf0961"
+      }
+    ],
+    "crop_50_high_19": [
+      {
+        "file": "results/stage3/inputs/crop_50_high_19/frame_1.png",
+        "sha256": "84ec1c05481f0b6f7175851b97201b1fd0533caa02c5e974b8864c6bd65e1b51"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_19/frame_2.png",
+        "sha256": "58dd1b90441ae7eae946f0f21b11656038785e4285b961ca2fc1305a34310b28"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_19/frame_3.png",
+        "sha256": "45037c2d8c3c26bf80610c6571494fbde580afcd04f2301e4076ab2d4ae4b3b1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_19/frame_4.png",
+        "sha256": "2adb09e4192ba0c808a7c0bf0a6f15df5a0a0ae02a7c218c3f39e05c81d29af5"
+      }
+    ],
+    "crop_50_high_41": [
+      {
+        "file": "results/stage3/inputs/crop_50_high_41/frame_1.png",
+        "sha256": "3d5d028b68b906d7b845827cb56e0ef939ee3e7443cb5069afe1916e22a22367"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_41/frame_2.png",
+        "sha256": "87c688cf6d25946699d05674950de52b1b210aa1ac8c91c08118ccdd9c4fd9f8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_41/frame_3.png",
+        "sha256": "059016995d673bf56a6952c01aaf6bd6db2cdbf2b457583384b5fde107affe0c"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_41/frame_4.png",
+        "sha256": "bd773e3f3d066c2ea9094316b1f13f90d41a6259a09c0eda3044637a59d9bebb"
+      }
+    ],
+    "crop_50_high_73": [
+      {
+        "file": "results/stage3/inputs/crop_50_high_73/frame_1.png",
+        "sha256": "3dec2d7de39b1e89596a75dc8bfc3886b7c4f1358a93cb640985341f0ee6eb8a"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_73/frame_2.png",
+        "sha256": "4e2c82b808c4852e52b609d737775f56e5f5a2ebcaf714fee39ca5940d2d2cc2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_73/frame_3.png",
+        "sha256": "f498d84e491d261603215514b620ddcc4eb381a56ba750e86a030b5ad0045a29"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_73/frame_4.png",
+        "sha256": "86145dbadf701de37c396416341360d5760148319e474d4ea3a1bd9bb3c74895"
+      }
+    ],
+    "crop_50_high_101": [
+      {
+        "file": "results/stage3/inputs/crop_50_high_101/frame_1.png",
+        "sha256": "4c325a12c8cf9b01225e2fab2c1e4e3d1f23f3daa7b251b090fae726e70152a7"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_101/frame_2.png",
+        "sha256": "e488a81a4d359b459fc3601a629bf90ce8b72262223578ce3046010a6b961375"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_101/frame_3.png",
+        "sha256": "9be7eac77e9840a1a8a1235a48b8f95a934e7a11c86db29f9ea723d66d75f9fa"
+      },
+      {
+        "file": "results/stage3/inputs/crop_50_high_101/frame_4.png",
+        "sha256": "2a2a6f7578c443ebb9fa33c081d3724a035363374c001bdd57eaa527136e4279"
+      }
+    ],
+    "crop_30_low_7": [
+      {
+        "file": "results/stage3/inputs/crop_30_low_7/frame_1.png",
+        "sha256": "bf3395669ffbab459363d7dd98a443d93606727282a72a00c262313d0d8cb04c"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_7/frame_2.png",
+        "sha256": "d7cd74a9167375a491ee9251d5aa374a5130a0e35387aec85f0eacbb31d0c910"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_7/frame_3.png",
+        "sha256": "2a2bd552503e4db7a72c8b17894fdba7e5c410e1e6368bb7ae892480e17b6cf8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_7/frame_4.png",
+        "sha256": "005633cc1dd5468c8c57bca64d9327350770154b0712c6b5c5d7cefe153e11cf"
+      }
+    ],
+    "crop_30_low_19": [
+      {
+        "file": "results/stage3/inputs/crop_30_low_19/frame_1.png",
+        "sha256": "f7c5d79c89a9ac0112f2f1e3486165b11368d475b2904f99dc72641349782524"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_19/frame_2.png",
+        "sha256": "587afa60dd7cdc96d5d0800e9443070ceac67ddcf5e62d03282821b4499b9b02"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_19/frame_3.png",
+        "sha256": "186dd6ba4041821be9b6cba041141bb38dc4761d0dfecdabf10463deeb3f48aa"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_19/frame_4.png",
+        "sha256": "569952d8bc61223c7c6a80cbc5c85e8901bb4db2b56e1ffd7a3e88150070d236"
+      }
+    ],
+    "crop_30_low_41": [
+      {
+        "file": "results/stage3/inputs/crop_30_low_41/frame_1.png",
+        "sha256": "1ca89a9cfa8212d62ba5676678df0633d97024ad0e3365474370ff5e557ab4c8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_41/frame_2.png",
+        "sha256": "80799b31f94fd09477f943f78ece2340c93c93a27d0eea80c66f6176cac79e6e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_41/frame_3.png",
+        "sha256": "06d0cbdddfb347cf5e93174b63c3fcae15eaa3833370977bbe8369044150a822"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_41/frame_4.png",
+        "sha256": "13822b4cc42f6b9342c975f93f406fcec8476fb248704eb7adb585e803c0fc8d"
+      }
+    ],
+    "crop_30_low_73": [
+      {
+        "file": "results/stage3/inputs/crop_30_low_73/frame_1.png",
+        "sha256": "a7dc0edd38ad4cccdaf06df4a8cd67d358381f23a5b57415a61dc82c234d009b"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_73/frame_2.png",
+        "sha256": "5a4740bd8fe4fe5cb42e74eb2e279db934cb745ddb6f4eb937160ddf6c16aa74"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_73/frame_3.png",
+        "sha256": "22ec78ec8f213323ac1966552b9947b8425b4e5ff87d6bd6130323ad989af5ee"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_73/frame_4.png",
+        "sha256": "20dfa7d845336aab8d24ab63d240e5a7e06f3408291c26baf21d472fbc57ebdc"
+      }
+    ],
+    "crop_30_low_101": [
+      {
+        "file": "results/stage3/inputs/crop_30_low_101/frame_1.png",
+        "sha256": "184a7bd43357be64bd0819d3561b6cdb0152f39acc4a9c4ebd57941867c51901"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_101/frame_2.png",
+        "sha256": "41944bb587fe6618a7a64a303cd218a81cb148dbfeb67bc7393b03ee54b696e4"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_101/frame_3.png",
+        "sha256": "b9018f9f6e323fb3f3ea9cdbec7ee5a5826bf346a35e4488840004b58ecbb9a8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_low_101/frame_4.png",
+        "sha256": "c40f4faae65eb250366486030d91086e241f01a480cea4d5f4ceed22469f1c06"
+      }
+    ],
+    "crop_30_medium_7": [
+      {
+        "file": "results/stage3/inputs/crop_30_medium_7/frame_1.png",
+        "sha256": "a99553a09bf599e66c5bb68ef7ce9ad534228c40dabd90b13fd24ec6d76a6581"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_7/frame_2.png",
+        "sha256": "46f1cfd9866ee1be45e324f04a7d55407897b2347d433b49cd78655c2991c3c8"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_7/frame_3.png",
+        "sha256": "fd6ba8cc1a7f24adecb5eabd9378eecbe47d37adca87697f22ab92f352d5c003"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_7/frame_4.png",
+        "sha256": "6340231fcbc4498d9066bbc490de13b99837d4555845f215d07b9c3bc1bf0917"
+      }
+    ],
+    "crop_30_medium_19": [
+      {
+        "file": "results/stage3/inputs/crop_30_medium_19/frame_1.png",
+        "sha256": "7a35f6f19cac20b772828e85c445d26bfecdb1031e6a5a2a628b85aea20ca6f1"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_19/frame_2.png",
+        "sha256": "b5828852a49197c8823bc1ad26c796f22d1817fbadb9d94db85b7bd7d86e2032"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_19/frame_3.png",
+        "sha256": "a06e6fdd2fad0d692ffe69f552374c0a6736fcf216f0fda8a3953a1f609c2c29"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_19/frame_4.png",
+        "sha256": "50f207ec7cebbd0e62adba07d93a6bd6c58d0acffb12f083ba70b1f7c8bb5635"
+      }
+    ],
+    "crop_30_medium_41": [
+      {
+        "file": "results/stage3/inputs/crop_30_medium_41/frame_1.png",
+        "sha256": "ed6556e8119ddffee035f6600dca9d96e7f76a40661c9b8470b1e5e9b2930a3e"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_41/frame_2.png",
+        "sha256": "2a471534bf8e6335c2978bcb1937457f0ad5b7ea6de86d8d3b3e187c5c9895e2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_41/frame_3.png",
+        "sha256": "88af1e2bf882da840e67035969763fff2b1aa682f21bcbe93384a3446ab16d91"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_41/frame_4.png",
+        "sha256": "5b755ad5fc2b18819095f891d46ac9ec43cb36bdb883e2594414c66fa5f1eecd"
+      }
+    ],
+    "crop_30_medium_73": [
+      {
+        "file": "results/stage3/inputs/crop_30_medium_73/frame_1.png",
+        "sha256": "d67959694319bf157838c0a1b5afa74db39ce94eff8417b454620a6e7c83e4a9"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_73/frame_2.png",
+        "sha256": "c4e8559e41d1fb93fc8c5b7ce31622f0cb7e315280ca6b58374e03d1b16ee583"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_73/frame_3.png",
+        "sha256": "37e34305165014e2c5c8df03861175aa9d2f6f4e344bd77fe23b4a962253ec9c"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_73/frame_4.png",
+        "sha256": "c6cfb2df455017fadd7aaabb2280f6333a003b6ee4b064d133ea050da4b7ec46"
+      }
+    ],
+    "crop_30_medium_101": [
+      {
+        "file": "results/stage3/inputs/crop_30_medium_101/frame_1.png",
+        "sha256": "ed77b20010b35917f0806ae8fd4e7ae264850d3284d5d1ed761436993bc3a3e3"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_101/frame_2.png",
+        "sha256": "b3bfea3b5ae917940d06ad6676c4dfe3eb6579ba4b3fe547ef80cfbafc9ec2fb"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_101/frame_3.png",
+        "sha256": "ad2cf7c5df6114e4c609ad3528b4210295e34d3e266f46f6d061916a4f31e0c2"
+      },
+      {
+        "file": "results/stage3/inputs/crop_30_medium_101/frame_4.png",
+        "sha256": "ee0a076eecd751fc6e24b952473cc50af69d51e2d639aed9d3f46709d7798fd1"
+      }
+    ],
+    "balcony": [
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_1.jpg",
+        "sha256": "ee67077c4c80927606163670778f65bd25d35e36e4e76ed323f4cce6144b2648"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_2.jpg",
+        "sha256": "10c78572373730357f69c97fb428d56324aab39680ec6916a6f5cab1570d063c"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_3.jpg",
+        "sha256": "b018fabdf14a479fb75e620ecdba528885e9e48a624386264075ad3e38207f26"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_4.jpg",
+        "sha256": "cf02e4d1922c72c98a1e264e470f76fd879c8c9ddbdee4866d278b940c09d73e"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_5.jpg",
+        "sha256": "43bedbc2641447ce6292baa53a4b1319dadae29b7756239fac2b08cbc677ab1d"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/BalconySweep/photo_6.jpg",
+        "sha256": "38364c1a9ee48995e36276c7b4c37dd345acc82e8f044de8e96a0e440146c942"
+      }
+    ],
+    "clock": [
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/Clock/sol1.jpg",
+        "sha256": "5759badfcc24caa64bf4f0c97be0304ad01c65d82cca412a01b6a3d937d5af28"
+      },
+      {
+        "file": "C:/Users/\u4f73\u6021/Desktop/\u8ba1\u7b97\u673a\u89c6\u89c92/panorama-stitching-lab/images/Clock/sag1.jpg",
+        "sha256": "6190628f80662a2e026bb6941f86a7bc5ef217e28a6768b751f5047bf0d0cae4"
+      }
+    ],
+    "rotating_sweep": [
+      {
+        "file": "results/stage3/inputs/rotating_sweep/frame_1.png",
+        "sha256": "159767041e9a22b95390227d0ad1b89fcbe872a885cec2fe38505af785067fab"
+      },
+      {
+        "file": "results/stage3/inputs/rotating_sweep/frame_2.png",
+        "sha256": "ac49ae80e3f02a7c506442bc2b20962a187d834933034c8fea771357623508b1"
+      },
+      {
+        "file": "results/stage3/inputs/rotating_sweep/frame_3.png",
+        "sha256": "4987f586478263ca8ea82eeaf59d9505ad7269d138a0ecafa8e0c59b80509507"
+      },
+      {
+        "file": "results/stage3/inputs/rotating_sweep/frame_4.png",
+        "sha256": "07448b4236cdbb670c8b75ec5e5064071d10acc0319bb1826a71a8e508ed2569"
+      }
+    ]
+  }
+}

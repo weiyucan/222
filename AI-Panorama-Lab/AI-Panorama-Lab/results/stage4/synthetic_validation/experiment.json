@@ -1,0 +1,5509 @@
+{
+  "source_kind": "synthetic",
+  "dataset": "synthetic_periodic_30_seed7",
+  "input_dir": "results/stage4/validation_inputs/synthetic/照片 输入",
+  "metadata_file": "results/stage4/validation_inputs/synthetic/照片 元数据.csv",
+  "truth_file": "results/stage4/validation_inputs/synthetic/truth.json",
+  "configuration": {
+    "schema": 1,
+    "algorithm": {
+      "default_scoring": "original",
+      "modes": {
+        "original": {
+          "support": "N",
+          "coverage": null,
+          "tau_px": null
+        },
+        "improved": {
+          "support": "log1p(N)",
+          "coverage": "full_image_grid",
+          "grid_size": 4,
+          "tau_px": 3.0
+        },
+        "overlap_grid": {
+          "support": "log1p(N)",
+          "coverage": "overlap_polygon_area_grid",
+          "grid_size": 4,
+          "tau_px": 3.0
+        },
+        "spatial_entropy": {
+          "support": "log1p(N)",
+          "coverage": "shannon_entropy_over_log_16",
+          "grid_size": 4,
+          "tau_px": 3.0
+        }
+      },
+      "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+      "bilateral_coverage": "geometric_mean",
+      "sift": "OpenCV defaults",
+      "flann": {
+        "algorithm": 1,
+        "trees": 5,
+        "checks": 50,
+        "neighbors": 2
+      },
+      "lowe_ratio": 0.7,
+      "ransac_threshold_px": 5.0,
+      "minimum_matches_and_inliers": 10,
+      "internal_opencv_seed": 0,
+      "maximum_canvas_area_factor": 8,
+      "projection_auto": "planar for two photos, cylindrical for three to six",
+      "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+    },
+    "run": {
+      "shuffle_seed": 13,
+      "max_side": 800,
+      "opencv_threads": 1
+    },
+    "quality": {
+      "minimum_side_warning_px": 240,
+      "blur_side_px": 800,
+      "laplacian_variance_warning": 70.0
+    },
+    "evaluation": {
+      "geometry_tolerance_px": 5.0,
+      "minimum_manual_points": 4
+    }
+  },
+  "settings": {
+    "shuffle_seed": 13,
+    "shuffle": true,
+    "max_side": 800,
+    "opencv_threads": 1,
+    "details": true
+  },
+  "provenance": {
+    "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+    "branch": "experiment/panorama-stitching",
+    "worktree_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+    "file_sha256": {
+      "panorama_stitching/__init__.py": "de7046e8aedfae11cea3d7972b081ac3a1fc6dbc2353abffef1a704042061d3f",
+      "panorama_stitching/blending.py": "910cb9142fb983f9a707a5df8408280416fe2a26b5fb88d0085dc9f279c679cd",
+      "panorama_stitching/cli.py": "36264cc9f9090a0295e84d01506f07dff32dd1bd55678d01fa6dc21d5e37bc9b",
+      "panorama_stitching/confidence.py": "9238eac65b77c70ebc4f58b8bfb682750139bfc3b5303539d60dff05fceac6dd",
+      "panorama_stitching/coverage.py": "600ee7518195b3d2a6a2c2ecc7dbd96556a063be5c06d4a764a95d73e6685fde",
+      "panorama_stitching/errors.py": "1628309ab43f1146d1adea9718b5f3f8a7c006504e4166dc8aa6a3e04cb220f4",
+      "panorama_stitching/features.py": "2bb2d952a68dfe3df44c90d8a28206cf3cf5eb3b68400e564de253d25b6b70ea",
+      "panorama_stitching/homography.py": "6015eb219ae965cd2f6ec556eaf058274a5b6802c8037b718c6ef3169e3b184f",
+      "panorama_stitching/matching.py": "6ba75b5da81277d588351af648fccc38b0a234789a1dd57bb2615a19d5a6d93a",
+      "panorama_stitching/pipeline.py": "af881d561034646e3caffca34adf8142b6b22362128b155294ef4d36cc2a78b7",
+      "panorama_stitching/projection.py": "d9aa15e88f6611bbd9580431a5aeda8d57626779c70111c3fda22bb587c8fdbc",
+      "scripts/run_all_experiments.py": "1f863ce050925bf509fdaaebb29fa05596250c677c387cc6e95d46bf3490c213",
+      "scripts/check_photos.py": "a50565236132d4f431711c11e97e75a4f3ccfd06374047fe1f5d29ca8555cefd",
+      "scripts/evaluate_results.py": "6dcb53832d93b9591a362c8df8833883fd5397ccfa91cd1aa3675470b3477d45",
+      "scripts/generate_figures.py": "445b2df82d66ca6d9df39e2e9796935d6096b79b0d2b0299ee3a759480c54a86",
+      "config/experiment.json": "624e883fbba919deab93c92cee2cfd2e5861412a55d0951afe0497e8327cfb93"
+    },
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26200-SP0",
+    "dependencies": {
+      "opencv-python": "5.1.0.95",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0"
+    }
+  },
+  "photos": [
+    {
+      "filename": "合成 帧4.png",
+      "dataset": "synthetic_periodic_30_seed7",
+      "camera_model": "",
+      "capture_order": "4",
+      "resolution": "400x280",
+      "estimated_overlap_pct": "30",
+      "direction": "left_to_right",
+      "scene": "planar_periodic_texture",
+      "notes": "Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_4.png",
+      "original_path": "results/stage4/validation_inputs/synthetic/照片 输入/合成 帧4.png",
+      "sha256": "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+      "camera_exif": "",
+      "declared_resolution": "",
+      "raw_size": [
+        400,
+        280
+      ],
+      "oriented_size": [
+        400,
+        280
+      ],
+      "exif_orientation": 1,
+      "laplacian_variance": 81.85617709693878,
+      "warnings": [],
+      "working_file": "input_4.png",
+      "sift_keypoints": 473
+    },
+    {
+      "filename": "合成 帧1.png",
+      "dataset": "synthetic_periodic_30_seed7",
+      "camera_model": "",
+      "capture_order": "1",
+      "resolution": "400x280",
+      "estimated_overlap_pct": "",
+      "direction": "left_to_right",
+      "scene": "planar_periodic_texture",
+      "notes": "Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_1.png",
+      "original_path": "results/stage4/validation_inputs/synthetic/照片 输入/合成 帧1.png",
+      "sha256": "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+      "camera_exif": "",
+      "declared_resolution": "",
+      "raw_size": [
+        400,
+        280
+      ],
+      "oriented_size": [
+        400,
+        280
+      ],
+      "exif_orientation": 1,
+      "laplacian_variance": 76.5659323162468,
+      "warnings": [],
+      "working_file": "input_1.png",
+      "sift_keypoints": 487
+    },
+    {
+      "filename": "合成 帧2.png",
+      "dataset": "synthetic_periodic_30_seed7",
+      "camera_model": "",
+      "capture_order": "2",
+      "resolution": "400x280",
+      "estimated_overlap_pct": "30",
+      "direction": "left_to_right",
+      "scene": "planar_periodic_texture",
+      "notes": "Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_2.png",
+      "original_path": "results/stage4/validation_inputs/synthetic/照片 输入/合成 帧2.png",
+      "sha256": "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+      "camera_exif": "",
+      "declared_resolution": "",
+      "raw_size": [
+        400,
+        280
+      ],
+      "oriented_size": [
+        400,
+        280
+      ],
+      "exif_orientation": 1,
+      "laplacian_variance": 81.87252573142538,
+      "warnings": [],
+      "working_file": "input_2.png",
+      "sift_keypoints": 487
+    },
+    {
+      "filename": "合成 帧3.png",
+      "dataset": "synthetic_periodic_30_seed7",
+      "camera_model": "",
+      "capture_order": "3",
+      "resolution": "400x280",
+      "estimated_overlap_pct": "30",
+      "direction": "left_to_right",
+      "scene": "planar_periodic_texture",
+      "notes": "Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_3.png",
+      "original_path": "results/stage4/validation_inputs/synthetic/照片 输入/合成 帧3.png",
+      "sha256": "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc",
+      "camera_exif": "",
+      "declared_resolution": "",
+      "raw_size": [
+        400,
+        280
+      ],
+      "oriented_size": [
+        400,
+        280
+      ],
+      "exif_orientation": 1,
+      "laplacian_variance": 76.41098576959105,
+      "warnings": [],
+      "working_file": "input_3.png",
+      "sift_keypoints": 470
+    }
+  ],
+  "geometry_truth": {
+    "kind": "synthetic_translation",
+    "offsets": {
+      "合成 帧1.png": [
+        0,
+        0
+      ],
+      "合成 帧2.png": [
+        280,
+        0
+      ],
+      "合成 帧3.png": [
+        560,
+        0
+      ],
+      "合成 帧4.png": [
+        840,
+        0
+      ]
+    }
+  },
+  "runs": [
+    {
+      "id": "original__planar",
+      "scoring": "original",
+      "requested_projection": "planar",
+      "actual_projection": "planar",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/original__planar/run.log",
+      "output": "runs/original__planar/panorama.jpg",
+      "output_sha256": "316d41cdc6754008ae46182e445bfe7aeffd00e2473d0cc269554c69db420189",
+      "spatial_order": [
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png",
+        "合成 帧4.png"
+      ],
+      "focal_px": null,
+      "size": [
+        1236,
+        276
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_4.jpg",
+          "matches_2_3.jpg",
+          "matches_3_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_4.jpg",
+          "ransac_2_3.jpg",
+          "ransac_3_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "seconds": 0.836272,
+      "resolvedProjection": "planar",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 4,
+      "projectionAttempted": "planar",
+      "projectionSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0001806247256548,
+            5.76527810026083e-05,
+            279.9987284624647
+          ],
+          [
+            2.9248923578872315e-05,
+            1.0000619707037792,
+            -0.002283293472210642
+          ],
+          [
+            8.254303451729548e-08,
+            2.8191587401193553e-07,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.9999566346821018,
+            1.7730176847588732e-05,
+            -559.9636129191381
+          ],
+          [
+            -1.7202180845721342e-05,
+            0.9999013278671077,
+            0.006752855593411704
+          ],
+          [
+            -2.5673968766224115e-07,
+            -6.089846367311054e-08,
+            1.0000193110240143
+          ]
+        ],
+        [
+          [
+            0.9999662949852144,
+            -2.3075437043826027e-06,
+            -279.9898475639411
+          ],
+          [
+            -1.926526825295674e-06,
+            0.9999786283633334,
+            0.0005641446707348272
+          ],
+          [
+            -6.897201159108319e-08,
+            3.4248013974365045e-09,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "canvasSize": [
+        1245,
+        285
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          561.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        3,
+        4,
+        1239,
+        280
+      ],
+      "preblend_order": [
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png",
+        "合成 帧4.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧3.png",
+      "valid_pixels": 341136,
+      "valid_fraction": 1.0,
+      "valid_mask": "runs/original__planar/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              279.9987284624647,
+              -0.002283293472210642
+            ],
+            [
+              680.0485250451761,
+              0.009415965070406354
+            ],
+            [
+              680.0109914130779,
+              279.995421561202
+            ],
+            [
+              279.9927696073644,
+              279.99296685423496
+            ]
+          ],
+          "edge_scale": [
+            1.000124491884452,
+            0.9999500289711585,
+            1.000045554533113,
+            0.999983036468269
+          ],
+          "max_over_min_edge_scale": 1.0001744716318206
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              -559.952799657177,
+              0.006752725191373371
+            ],
+            [
+              -159.99430014718408,
+              -0.0001280274204242153
+            ],
+            [
+              -159.99206362701977,
+              280.00036602065325
+            ],
+            [
+              -559.9573832715673,
+              279.97849205980776
+            ]
+          ],
+          "edge_scale": [
+            0.9998962489229501,
+            1.0000017644893064,
+            0.9999133006067179,
+            0.9998990691862042
+          ],
+          "max_over_min_edge_scale": 1.000105526514846
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              -279.9898475639411,
+              0.0005641446707348272
+            ],
+            [
+              119.99998108617922,
+              -0.00020647175569237322
+            ],
+            [
+              119.99921988036238,
+              280.00126587025255
+            ],
+            [
+              -279.9902251811223,
+              279.9943115874294
+            ]
+          ],
+          "edge_scale": [
+            0.9999745716271567,
+            1.0000052583680104,
+            0.999973612804847,
+            0.9999776694393333
+          ],
+          "max_over_min_edge_scale": 1.000031646398223
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              400.0,
+              0.0
+            ],
+            [
+              400.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": true,
+          "adjacent_accuracy": 1.0,
+          "adjacent_pairs_correct": 3
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 1.0,
+          "correct_required_edge_ratio": 1.0,
+          "incorrect_edges": 0,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.4786560628951933,
+          "mean_selected_inlier_rmse_px": 0.013931547086989115
+        }
+      }
+    },
+    {
+      "id": "original__cylindrical",
+      "scoring": "original",
+      "requested_projection": "cylindrical",
+      "actual_projection": "cylindrical",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/original__cylindrical/run.log",
+      "output": "runs/original__cylindrical/panorama.jpg",
+      "output_sha256": "ab2a45e09d4870dc4c6d7532078a7b194b45956583de8c94cc74dc84264f0b37",
+      "spatial_order": [
+        "合成 帧3.png",
+        "合成 帧2.png",
+        "合成 帧4.png",
+        "合成 帧1.png"
+      ],
+      "focal_px": 280.0,
+      "size": [
+        389,
+        228
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_4.jpg",
+          "matches_2_3.jpg",
+          "matches_3_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_4.jpg",
+          "ransac_2_3.jpg",
+          "ransac_3_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "seconds": 1.121704,
+      "resolvedProjection": "cylindrical",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 4,
+      "projectionAttempted": "cylindrical",
+      "projectionSizes": [
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.2491206431256032,
+            -0.0003727698477584448,
+            40.457577696628576
+          ],
+          [
+            0.09839685105488338,
+            1.1053910454450353,
+            -14.458070826229497
+          ],
+          [
+            0.0007174907034598378,
+            1.2926506524744997e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.588625973643766,
+            0.0012312462133794073,
+            90.78276866480974
+          ],
+          [
+            0.2232090143290931,
+            1.2228008359170093,
+            -26.537438786252025
+          ],
+          [
+            0.001611352313761914,
+            1.2367637569311198e-05,
+            1.0285773559665148
+          ]
+        ],
+        [
+          [
+            1.2462070245345067,
+            -0.00025542093591047636,
+            40.609449676162114
+          ],
+          [
+            0.09887931920232164,
+            1.1050389193051997,
+            -14.473603436289423
+          ],
+          [
+            0.0007111934141163733,
+            3.7025594754564804e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "canvasSize": [
+        409,
+        336
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0,
+          27.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        53,
+        393,
+        281
+      ],
+      "preblend_order": [
+        "合成 帧3.png",
+        "合成 帧2.png",
+        "合成 帧4.png",
+        "合成 帧1.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧3.png",
+      "valid_pixels": 87562,
+      "valid_fraction": 0.9872592793036576,
+      "valid_mask": "runs/original__cylindrical/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              40.457577696628576,
+              -14.458070826229497
+            ],
+            [
+              379.4348273319136,
+              15.761505825666935
+            ],
+            [
+              379.2413565982793,
+              263.4970814175091
+            ],
+            [
+              40.338601897638604,
+              294.94466898111574
+            ]
+          ],
+          "edge_scale": [
+            0.9807539207916555,
+            0.8847701826355504,
+            0.9808607359689111,
+            1.1050098667230361
+          ],
+          "max_over_min_edge_scale": 1.2489230405927971
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              88.26051646791761,
+              -25.8001390292282
+            ],
+            [
+              404.3769385189627,
+              32.0687513769111
+            ],
+            [
+              403.7135416453908,
+              247.1753259366147
+            ],
+            [
+              88.2984105285814,
+              306.0411468021601
+            ]
+          ],
+          "edge_scale": [
+            0.9261370904366097,
+            0.7682414197424683,
+            0.9246719569140729,
+            1.1851474571250453
+          ],
+          "max_over_min_edge_scale": 1.5426758134472016
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              40.609449676162114,
+              -14.473603436289423
+            ],
+            [
+              379.41074289679506,
+              15.910950494998263
+            ],
+            [
+              379.0382060021448,
+              263.8587283206072
+            ],
+            [
+              40.495948989405655,
+              294.6318442297118
+            ]
+          ],
+          "edge_scale": [
+            0.9802911996510963,
+            0.8855287774653793,
+            0.9796484175374831,
+            1.103948101800737
+          ],
+          "max_over_min_edge_scale": 1.2466541233821136
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              347.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 1.0,
+          "correct_required_edge_ratio": 1.0,
+          "incorrect_edges": 0,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.4786560628951933,
+          "mean_selected_inlier_rmse_px": 0.013931547086989115
+        }
+      }
+    },
+    {
+      "id": "improved__planar",
+      "scoring": "improved",
+      "requested_projection": "planar",
+      "actual_projection": "planar",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/improved__planar/run.log",
+      "output": "runs/improved__planar/panorama.jpg",
+      "output_sha256": "a0e9b32c6daafcd11c2dd478e49266a49b3d0b89c2841268650462e5e0707935",
+      "spatial_order": [
+        "合成 帧1.png",
+        "合成 帧3.png",
+        "合成 帧4.png",
+        "合成 帧2.png"
+      ],
+      "focal_px": null,
+      "size": [
+        678,
+        276
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_3.jpg",
+          "matches_2_3.jpg",
+          "matches_2_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_3.jpg",
+          "ransac_2_3.jpg",
+          "ransac_2_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "seconds": 0.666957,
+      "resolvedProjection": "planar",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 3,
+      "projectionAttempted": "planar",
+      "projectionSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0010383890466887,
+            -0.000847002644312321,
+            -0.13113922245595847
+          ],
+          [
+            4.6437091253386245e-05,
+            0.9996275269632965,
+            0.24149967038914597
+          ],
+          [
+            1.8429940006569479e-07,
+            2.73256048737416e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.9999377633337162,
+            2.0278626279301897e-06,
+            -279.9832021801298
+          ],
+          [
+            -1.5275994463510257e-05,
+            0.9999226978918959,
+            0.005649436510749153
+          ],
+          [
+            -1.877719163419791e-07,
+            -6.432286046041451e-08,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0011192756724268,
+            0.00031980210544380093,
+            -280.02687826762593
+          ],
+          [
+            0.0011928982956977907,
+            0.999683432864507,
+            0.08484759321343575
+          ],
+          [
+            6.278405106419836e-06,
+            3.2280756949597804e-06,
+            0.9999999818381672
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "canvasSize": [
+        685,
+        285
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          282.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        4,
+        682,
+        280
+      ],
+      "preblend_order": [
+        "合成 帧1.png",
+        "合成 帧3.png",
+        "合成 帧4.png",
+        "合成 帧2.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧2.png",
+      "valid_pixels": 187128,
+      "valid_fraction": 1.0,
+      "valid_mask": "runs/improved__planar/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              -0.13113922245595847,
+              0.24149967038914597
+            ],
+            [
+              400.25470971507,
+              0.2600553356735611
+            ],
+            [
+              399.7117627611889,
+              279.92097407144485
+            ],
+            [
+              -0.3680183857635302,
+              279.9230333663769
+            ]
+          ],
+          "edge_scale": [
+            1.0009646234187553,
+            0.9987908778097901,
+            1.0001994528806306,
+            0.9988629786057022
+          ],
+          "max_over_min_edge_scale": 1.0021763771148289
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              -279.9832021801298,
+              0.005649436510749153
+            ],
+            [
+              120.00091627416128,
+              -0.00046099589948833913
+            ],
+            [
+              120.00364559446304,
+              280.00396818486064
+            ],
+            [
+              -279.9876770689132,
+              279.98904756124386
+            ]
+          ],
+          "edge_scale": [
+            0.9999602962524117,
+            1.0000158185502217,
+            0.9999783073541587,
+            0.9999407077160481
+          ],
+          "max_over_min_edge_scale": 1.0000751152879306
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              400.0,
+              0.0
+            ],
+            [
+              400.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              -280.02688335342737,
+              0.08484759475442359
+            ],
+            [
+              120.11917145515189,
+              0.5605990544875189
+            ],
+            [
+              120.10020974500047,
+              279.5187542454075
+            ],
+            [
+              -279.684542752765,
+              279.7433647041279
+            ]
+          ],
+          "edge_scale": [
+            1.000365844073813,
+            0.9962791279834469,
+            0.9994620389850912,
+            0.9987811665905485
+          ],
+          "max_over_min_edge_scale": 1.0041019790293488
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 0.3333333333333333,
+          "correct_required_edge_ratio": 0.3333333333333333,
+          "incorrect_edges": 2,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.46330632958539936,
+          "mean_selected_inlier_rmse_px": 0.5886355085402545
+        }
+      }
+    },
+    {
+      "id": "improved__cylindrical",
+      "scoring": "improved",
+      "requested_projection": "cylindrical",
+      "actual_projection": "cylindrical",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/improved__cylindrical/run.log",
+      "output": "runs/improved__cylindrical/panorama.jpg",
+      "output_sha256": "42c365ab8b9e40332185510d1686486095d0d6a509b96a409c64476f40dcf36b",
+      "spatial_order": [
+        "合成 帧4.png",
+        "合成 帧2.png",
+        "合成 帧1.png",
+        "合成 帧3.png"
+      ],
+      "focal_px": 280.0,
+      "size": [
+        375,
+        234
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_3.jpg",
+          "matches_2_3.jpg",
+          "matches_2_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_3.jpg",
+          "ransac_2_3.jpg",
+          "ransac_2_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "seconds": 1.162131,
+      "resolvedProjection": "cylindrical",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": true,
+          "rejection": null,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": false,
+          "rejection": null,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 3,
+      "projectionAttempted": "cylindrical",
+      "projectionSizes": [
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0007058793037553,
+            0.0001233484122542311,
+            -0.07954633036701357
+          ],
+          [
+            0.0003788470834320748,
+            1.0004560631838129,
+            -0.022405461502059795
+          ],
+          [
+            2.1094336058976185e-07,
+            3.592398226628866e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.2512920877350715,
+            0.0009677207210574697,
+            40.257845961240186
+          ],
+          [
+            0.09947037342458213,
+            1.1065808353243953,
+            -14.51940150782205
+          ],
+          [
+            0.0007210733268551535,
+            7.5822196086022895e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.252236872151928,
+            0.0018388521481722707,
+            40.151674129035406
+          ],
+          [
+            0.10043530788846024,
+            1.106862157795988,
+            -14.602219775742256
+          ],
+          [
+            0.000723148847723916,
+            9.235256484182104e-06,
+            0.9999381385450763
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "canvasSize": [
+        384,
+        314
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        39,
+        379,
+        273
+      ],
+      "preblend_order": [
+        "合成 帧4.png",
+        "合成 帧2.png",
+        "合成 帧1.png",
+        "合成 帧3.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧2.png",
+      "valid_pixels": 86801,
+      "valid_fraction": 0.9891851851851852,
+      "valid_mask": "runs/improved__cylindrical/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              -0.07954633036701357,
+              -0.022405461502059795
+            ],
+            [
+              347.139984062469,
+              0.109046494534866
+            ],
+            [
+              346.8256825531896,
+              279.93468337117343
+            ],
+            [
+              -0.04496354738482018,
+              279.82382541798955
+            ]
+          ],
+          "edge_scale": [
+            1.0006327241373953,
+            0.9993779049609673,
+            0.9996272732431425,
+            0.9994508322011565
+          ],
+          "max_over_min_edge_scale": 1.0012556002791326
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              40.257845961240186,
+              -14.51940150782205
+            ],
+            [
+              379.5004621201792,
+              15.994736062481827
+            ],
+            [
+              379.0734792155491,
+              263.37947054936114
+            ],
+            [
+              40.442946518541966,
+              294.6975830809563
+            ]
+          ],
+          "edge_scale": [
+            0.9815913308662809,
+            0.8835182248933416,
+            0.9800451607100169,
+            1.1043465713941036
+          ],
+          "max_over_min_edge_scale": 1.2499420388610778
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              347.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              40.15415812367817,
+              -14.603123146186508
+            ],
+            [
+              379.47793893010635,
+              16.18778873436814
+            ],
+            [
+              379.1058457256806,
+              263.40777997640157
+            ],
+            [
+              40.56416834933887,
+              294.5756723581079
+            ]
+          ],
+          "edge_scale": [
+            0.9818960546293731,
+            0.8829295402229237,
+            0.9797503989156157,
+            1.1042109548818166
+          ],
+          "max_over_min_edge_scale": 1.2506218271992842
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 0.3333333333333333,
+          "correct_required_edge_ratio": 0.3333333333333333,
+          "incorrect_edges": 2,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.46330632958539936,
+          "mean_selected_inlier_rmse_px": 0.5886355085402545
+        }
+      }
+    },
+    {
+      "id": "overlap_grid__planar",
+      "scoring": "overlap_grid",
+      "requested_projection": "planar",
+      "actual_projection": "planar",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/overlap_grid__planar/run.log",
+      "output": "runs/overlap_grid__planar/panorama.jpg",
+      "output_sha256": "316d41cdc6754008ae46182e445bfe7aeffd00e2473d0cc269554c69db420189",
+      "spatial_order": [
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png",
+        "合成 帧4.png"
+      ],
+      "focal_px": null,
+      "size": [
+        1236,
+        276
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_4.jpg",
+          "matches_2_3.jpg",
+          "matches_3_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_4.jpg",
+          "ransac_2_3.jpg",
+          "ransac_3_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "seconds": 0.645242,
+      "resolvedProjection": "planar",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9374579823938001,
+          "modeCoverage2": 0.9374728986360418,
+          "modeCoverage": 0.9374654404852539,
+          "selectedModeWeight": 0.7923117864437428,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9374721366740091,
+          "modeCoverage2": 0.9374961068659218,
+          "modeCoverage": 0.9374841216933548,
+          "selectedModeWeight": 1.344234094785868,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 1.0,
+          "modeCoverage2": 1.0,
+          "modeCoverage": 1.0,
+          "selectedModeWeight": 2.0844386717216348,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9999999782941745,
+          "modeCoverage2": 0.9999999760592952,
+          "modeCoverage": 0.9999999771767349,
+          "selectedModeWeight": 2.746549753677238,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9999999874564491,
+          "modeCoverage2": 0.9999999916614323,
+          "modeCoverage": 0.9999999895589408,
+          "selectedModeWeight": 1.1546258046005913,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.875001065897336,
+          "modeCoverage2": 0.8750000450916648,
+          "modeCoverage": 0.8750005554943515,
+          "selectedModeWeight": 1.6488108803870944,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 4,
+      "projectionAttempted": "planar",
+      "projectionSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0001806247256548,
+            5.76527810026083e-05,
+            279.9987284624647
+          ],
+          [
+            2.9248923578872315e-05,
+            1.0000619707037792,
+            -0.002283293472210642
+          ],
+          [
+            8.254303451729548e-08,
+            2.8191587401193553e-07,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.9999566346821018,
+            1.7730176847588732e-05,
+            -559.9636129191381
+          ],
+          [
+            -1.7202180845721342e-05,
+            0.9999013278671077,
+            0.006752855593411704
+          ],
+          [
+            -2.5673968766224115e-07,
+            -6.089846367311054e-08,
+            1.0000193110240143
+          ]
+        ],
+        [
+          [
+            0.9999662949852144,
+            -2.3075437043826027e-06,
+            -279.9898475639411
+          ],
+          [
+            -1.926526825295674e-06,
+            0.9999786283633334,
+            0.0005641446707348272
+          ],
+          [
+            -6.897201159108319e-08,
+            3.4248013974365045e-09,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "canvasSize": [
+        1245,
+        285
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          561.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        3,
+        4,
+        1239,
+        280
+      ],
+      "preblend_order": [
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png",
+        "合成 帧4.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧3.png",
+      "valid_pixels": 341136,
+      "valid_fraction": 1.0,
+      "valid_mask": "runs/overlap_grid__planar/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              279.9987284624647,
+              -0.002283293472210642
+            ],
+            [
+              680.0485250451761,
+              0.009415965070406354
+            ],
+            [
+              680.0109914130779,
+              279.995421561202
+            ],
+            [
+              279.9927696073644,
+              279.99296685423496
+            ]
+          ],
+          "edge_scale": [
+            1.000124491884452,
+            0.9999500289711585,
+            1.000045554533113,
+            0.999983036468269
+          ],
+          "max_over_min_edge_scale": 1.0001744716318206
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              -559.952799657177,
+              0.006752725191373371
+            ],
+            [
+              -159.99430014718408,
+              -0.0001280274204242153
+            ],
+            [
+              -159.99206362701977,
+              280.00036602065325
+            ],
+            [
+              -559.9573832715673,
+              279.97849205980776
+            ]
+          ],
+          "edge_scale": [
+            0.9998962489229501,
+            1.0000017644893064,
+            0.9999133006067179,
+            0.9998990691862042
+          ],
+          "max_over_min_edge_scale": 1.000105526514846
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              -279.9898475639411,
+              0.0005641446707348272
+            ],
+            [
+              119.99998108617922,
+              -0.00020647175569237322
+            ],
+            [
+              119.99921988036238,
+              280.00126587025255
+            ],
+            [
+              -279.9902251811223,
+              279.9943115874294
+            ]
+          ],
+          "edge_scale": [
+            0.9999745716271567,
+            1.0000052583680104,
+            0.999973612804847,
+            0.9999776694393333
+          ],
+          "max_over_min_edge_scale": 1.000031646398223
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              400.0,
+              0.0
+            ],
+            [
+              400.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": true,
+          "adjacent_accuracy": 1.0,
+          "adjacent_pairs_correct": 3
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 1.0,
+          "correct_required_edge_ratio": 1.0,
+          "incorrect_edges": 0,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.4786560628951933,
+          "mean_selected_inlier_rmse_px": 0.013931547086989115
+        }
+      }
+    },
+    {
+      "id": "overlap_grid__cylindrical",
+      "scoring": "overlap_grid",
+      "requested_projection": "cylindrical",
+      "actual_projection": "cylindrical",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/overlap_grid__cylindrical/run.log",
+      "output": "runs/overlap_grid__cylindrical/panorama.jpg",
+      "output_sha256": "ab2a45e09d4870dc4c6d7532078a7b194b45956583de8c94cc74dc84264f0b37",
+      "spatial_order": [
+        "合成 帧3.png",
+        "合成 帧2.png",
+        "合成 帧4.png",
+        "合成 帧1.png"
+      ],
+      "focal_px": 280.0,
+      "size": [
+        389,
+        228
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_4.jpg",
+          "matches_2_3.jpg",
+          "matches_3_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_4.jpg",
+          "ransac_2_3.jpg",
+          "ransac_3_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "seconds": 1.009995,
+      "resolvedProjection": "cylindrical",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9374579823938001,
+          "modeCoverage2": 0.9374728986360418,
+          "modeCoverage": 0.9374654404852539,
+          "selectedModeWeight": 0.7923117864437428,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9374721366740091,
+          "modeCoverage2": 0.9374961068659218,
+          "modeCoverage": 0.9374841216933548,
+          "selectedModeWeight": 1.344234094785868,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 1.0,
+          "modeCoverage2": 1.0,
+          "modeCoverage": 1.0,
+          "selectedModeWeight": 2.0844386717216348,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9999999782941745,
+          "modeCoverage2": 0.9999999760592952,
+          "modeCoverage": 0.9999999771767349,
+          "selectedModeWeight": 2.746549753677238,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.9999999874564491,
+          "modeCoverage2": 0.9999999916614323,
+          "modeCoverage": 0.9999999895589408,
+          "selectedModeWeight": 1.1546258046005913,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.875001065897336,
+          "modeCoverage2": 0.8750000450916648,
+          "modeCoverage": 0.8750005554943515,
+          "selectedModeWeight": 1.6488108803870944,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 4,
+      "projectionAttempted": "cylindrical",
+      "projectionSizes": [
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.2491206431256032,
+            -0.0003727698477584448,
+            40.457577696628576
+          ],
+          [
+            0.09839685105488338,
+            1.1053910454450353,
+            -14.458070826229497
+          ],
+          [
+            0.0007174907034598378,
+            1.2926506524744997e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.588625973643766,
+            0.0012312462133794073,
+            90.78276866480974
+          ],
+          [
+            0.2232090143290931,
+            1.2228008359170093,
+            -26.537438786252025
+          ],
+          [
+            0.001611352313761914,
+            1.2367637569311198e-05,
+            1.0285773559665148
+          ]
+        ],
+        [
+          [
+            1.2462070245345067,
+            -0.00025542093591047636,
+            40.609449676162114
+          ],
+          [
+            0.09887931920232164,
+            1.1050389193051997,
+            -14.473603436289423
+          ],
+          [
+            0.0007111934141163733,
+            3.7025594754564804e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        4,
+        3,
+        1,
+        2
+      ],
+      "canvasSize": [
+        409,
+        336
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0,
+          27.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        53,
+        393,
+        281
+      ],
+      "preblend_order": [
+        "合成 帧3.png",
+        "合成 帧2.png",
+        "合成 帧4.png",
+        "合成 帧1.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧3.png",
+      "valid_pixels": 87562,
+      "valid_fraction": 0.9872592793036576,
+      "valid_mask": "runs/overlap_grid__cylindrical/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              40.457577696628576,
+              -14.458070826229497
+            ],
+            [
+              379.4348273319136,
+              15.761505825666935
+            ],
+            [
+              379.2413565982793,
+              263.4970814175091
+            ],
+            [
+              40.338601897638604,
+              294.94466898111574
+            ]
+          ],
+          "edge_scale": [
+            0.9807539207916555,
+            0.8847701826355504,
+            0.9808607359689111,
+            1.1050098667230361
+          ],
+          "max_over_min_edge_scale": 1.2489230405927971
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              88.26051646791761,
+              -25.8001390292282
+            ],
+            [
+              404.3769385189627,
+              32.0687513769111
+            ],
+            [
+              403.7135416453908,
+              247.1753259366147
+            ],
+            [
+              88.2984105285814,
+              306.0411468021601
+            ]
+          ],
+          "edge_scale": [
+            0.9261370904366097,
+            0.7682414197424683,
+            0.9246719569140729,
+            1.1851474571250453
+          ],
+          "max_over_min_edge_scale": 1.5426758134472016
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              40.609449676162114,
+              -14.473603436289423
+            ],
+            [
+              379.41074289679506,
+              15.910950494998263
+            ],
+            [
+              379.0382060021448,
+              263.8587283206072
+            ],
+            [
+              40.495948989405655,
+              294.6318442297118
+            ]
+          ],
+          "edge_scale": [
+            0.9802911996510963,
+            0.8855287774653793,
+            0.9796484175374831,
+            1.103948101800737
+          ],
+          "max_over_min_edge_scale": 1.2466541233821136
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              347.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 1.0,
+          "correct_required_edge_ratio": 1.0,
+          "incorrect_edges": 0,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.4786560628951933,
+          "mean_selected_inlier_rmse_px": 0.013931547086989115
+        }
+      }
+    },
+    {
+      "id": "spatial_entropy__planar",
+      "scoring": "spatial_entropy",
+      "requested_projection": "planar",
+      "actual_projection": "planar",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/spatial_entropy__planar/run.log",
+      "output": "runs/spatial_entropy__planar/panorama.jpg",
+      "output_sha256": "a0e9b32c6daafcd11c2dd478e49266a49b3d0b89c2841268650462e5e0707935",
+      "spatial_order": [
+        "合成 帧1.png",
+        "合成 帧3.png",
+        "合成 帧4.png",
+        "合成 帧2.png"
+      ],
+      "focal_px": null,
+      "size": [
+        678,
+        276
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_3.jpg",
+          "matches_2_3.jpg",
+          "matches_2_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_3.jpg",
+          "ransac_2_3.jpg",
+          "ransac_2_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "seconds": 0.685508,
+      "resolvedProjection": "planar",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.8266006548196856,
+          "modeCoverage2": 0.9155849949962843,
+          "modeCoverage": 0.8699558358945626,
+          "selectedModeWeight": 0.735255117359841,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9478614957189885,
+          "modeCoverage2": 0.9478614957189885,
+          "modeCoverage": 0.9478614957189885,
+          "selectedModeWeight": 1.359113941448663,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.5014819043952086,
+          "modeCoverage2": 0.5431684329973028,
+          "modeCoverage": 0.5219091302006975,
+          "selectedModeWeight": 1.0878875741149356,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.5714361198688201,
+          "modeCoverage2": 0.5532817686718708,
+          "modeCoverage": 0.5622856810234563,
+          "selectedModeWeight": 1.5443456339582216,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9648098035104683,
+          "modeCoverage2": 0.9648098035104683,
+          "modeCoverage": 0.9648098035104683,
+          "selectedModeWeight": 1.1139943072960934,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.4694787139295391,
+          "modeCoverage2": 0.5768806205092972,
+          "modeCoverage": 0.5204163446775854,
+          "selectedModeWeight": 0.9806486705038695,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 3,
+      "projectionAttempted": "planar",
+      "projectionSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0010383890466887,
+            -0.000847002644312321,
+            -0.13113922245595847
+          ],
+          [
+            4.6437091253386245e-05,
+            0.9996275269632965,
+            0.24149967038914597
+          ],
+          [
+            1.8429940006569479e-07,
+            2.73256048737416e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.9999377633337162,
+            2.0278626279301897e-06,
+            -279.9832021801298
+          ],
+          [
+            -1.5275994463510257e-05,
+            0.9999226978918959,
+            0.005649436510749153
+          ],
+          [
+            -1.877719163419791e-07,
+            -6.432286046041451e-08,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0011192756724268,
+            0.00031980210544380093,
+            -280.02687826762593
+          ],
+          [
+            0.0011928982956977907,
+            0.999683432864507,
+            0.08484759321343575
+          ],
+          [
+            6.278405106419836e-06,
+            3.2280756949597804e-06,
+            0.9999999818381672
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "canvasSize": [
+        685,
+        285
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          282.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        4,
+        682,
+        280
+      ],
+      "preblend_order": [
+        "合成 帧1.png",
+        "合成 帧3.png",
+        "合成 帧4.png",
+        "合成 帧2.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧2.png",
+      "valid_pixels": 187128,
+      "valid_fraction": 1.0,
+      "valid_mask": "runs/spatial_entropy__planar/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              -0.13113922245595847,
+              0.24149967038914597
+            ],
+            [
+              400.25470971507,
+              0.2600553356735611
+            ],
+            [
+              399.7117627611889,
+              279.92097407144485
+            ],
+            [
+              -0.3680183857635302,
+              279.9230333663769
+            ]
+          ],
+          "edge_scale": [
+            1.0009646234187553,
+            0.9987908778097901,
+            1.0001994528806306,
+            0.9988629786057022
+          ],
+          "max_over_min_edge_scale": 1.0021763771148289
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              -279.9832021801298,
+              0.005649436510749153
+            ],
+            [
+              120.00091627416128,
+              -0.00046099589948833913
+            ],
+            [
+              120.00364559446304,
+              280.00396818486064
+            ],
+            [
+              -279.9876770689132,
+              279.98904756124386
+            ]
+          ],
+          "edge_scale": [
+            0.9999602962524117,
+            1.0000158185502217,
+            0.9999783073541587,
+            0.9999407077160481
+          ],
+          "max_over_min_edge_scale": 1.0000751152879306
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              400.0,
+              0.0
+            ],
+            [
+              400.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              -280.02688335342737,
+              0.08484759475442359
+            ],
+            [
+              120.11917145515189,
+              0.5605990544875189
+            ],
+            [
+              120.10020974500047,
+              279.5187542454075
+            ],
+            [
+              -279.684542752765,
+              279.7433647041279
+            ]
+          ],
+          "edge_scale": [
+            1.000365844073813,
+            0.9962791279834469,
+            0.9994620389850912,
+            0.9987811665905485
+          ],
+          "max_over_min_edge_scale": 1.0041019790293488
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 0.3333333333333333,
+          "correct_required_edge_ratio": 0.3333333333333333,
+          "incorrect_edges": 2,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.46330632958539936,
+          "mean_selected_inlier_rmse_px": 0.5886355085402545
+        }
+      }
+    },
+    {
+      "id": "spatial_entropy__cylindrical",
+      "scoring": "spatial_entropy",
+      "requested_projection": "cylindrical",
+      "actual_projection": "cylindrical",
+      "status": "success",
+      "output_generated": true,
+      "inputs": [
+        "合成 帧4.png",
+        "合成 帧1.png",
+        "合成 帧2.png",
+        "合成 帧3.png"
+      ],
+      "input_sha256": [
+        "07aac88f3bfcfe52008901fe70866d2ab5e5bdb71ad989e851b1a2548b05a20c",
+        "a15fa0e89517c9f0c87a7bc46f04b63f252478ade0386e3bedec9161d0a78935",
+        "fee237b76d756841582527c9bd41f86120c7783741db7c7506fd8e1ee76c2c21",
+        "ba5c9b361fc1025feb39c8aa46519c2306f9c0793d2d3ae6b9c76d16dc0f50fc"
+      ],
+      "settings": {
+        "shuffle_seed": 13,
+        "shuffle": true,
+        "max_side": 800,
+        "opencv_threads": 1,
+        "details": true
+      },
+      "git_head": "eb1f625f95873eca549c8684793f979dc9daf148",
+      "source_sha256": "162d1ad53e1dd5f7099f1bc6ba9aa4898c6b60854f800e8af414bbc2b2ec0e1f",
+      "algorithm": {
+        "default_scoring": "original",
+        "modes": {
+          "original": {
+            "support": "N",
+            "coverage": null,
+            "tau_px": null
+          },
+          "improved": {
+            "support": "log1p(N)",
+            "coverage": "full_image_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "overlap_grid": {
+            "support": "log1p(N)",
+            "coverage": "overlap_polygon_area_grid",
+            "grid_size": 4,
+            "tau_px": 3.0
+          },
+          "spatial_entropy": {
+            "support": "log1p(N)",
+            "coverage": "shannon_entropy_over_log_16",
+            "grid_size": 4,
+            "tau_px": 3.0
+          }
+        },
+        "composite_formula": "log1p(N) * inlier_ratio * bilateral_coverage * exp(-forward_rmse_px / tau_px)",
+        "bilateral_coverage": "geometric_mean",
+        "sift": "OpenCV defaults",
+        "flann": {
+          "algorithm": 1,
+          "trees": 5,
+          "checks": 50,
+          "neighbors": 2
+        },
+        "lowe_ratio": 0.7,
+        "ransac_threshold_px": 5.0,
+        "minimum_matches_and_inliers": 10,
+        "internal_opencv_seed": 0,
+        "maximum_canvas_area_factor": 8,
+        "projection_auto": "planar for two photos, cylindrical for three to six",
+        "blend": "upstream exposure compensation, feather blend and validity-mask crop"
+      },
+      "log": "runs/spatial_entropy__cylindrical/run.log",
+      "output": "runs/spatial_entropy__cylindrical/panorama.jpg",
+      "output_sha256": "42c365ab8b9e40332185510d1686486095d0d6a509b96a409c64476f40dcf36b",
+      "spatial_order": [
+        "合成 帧4.png",
+        "合成 帧2.png",
+        "合成 帧1.png",
+        "合成 帧3.png"
+      ],
+      "focal_px": 280.0,
+      "size": [
+        375,
+        234
+      ],
+      "input_scale": 1.0,
+      "preview_files": {
+        "panorama": "panorama.jpg",
+        "keypoints": [
+          "keypoints_1.jpg",
+          "keypoints_2.jpg",
+          "keypoints_3.jpg",
+          "keypoints_4.jpg"
+        ],
+        "matches": [
+          "matches_1_3.jpg",
+          "matches_2_3.jpg",
+          "matches_2_4.jpg"
+        ],
+        "ransac": [
+          "ransac_1_3.jpg",
+          "ransac_2_3.jpg",
+          "ransac_2_4.jpg"
+        ],
+        "pairs": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "seconds": 1.24969,
+      "resolvedProjection": "cylindrical",
+      "workingSizes": [
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ],
+        [
+          400,
+          280
+        ]
+      ],
+      "candidates": [
+        {
+          "images": [
+            1,
+            2
+          ],
+          "goodMatches": 166,
+          "inliers": 47,
+          "inlierRatio": 0.28313253012048195,
+          "coverage1": 0.75,
+          "coverage2": 0.9375,
+          "coverage": 0.8385254915624212,
+          "rmsePx": 0.7798485617089967,
+          "originalWeight": 47,
+          "improvedWeight": 0.7086913303753833,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.8266006548196856,
+          "modeCoverage2": 0.9155849949962843,
+          "modeCoverage": 0.8699558358945626,
+          "selectedModeWeight": 0.735255117359841,
+          "homography": [
+            [
+              1.0000924180204898,
+              0.0016526041242591715,
+              -56.20812484990914
+            ],
+            [
+              -0.00036693962314437214,
+              1.0001129836775378,
+              0.166316335231916
+            ],
+            [
+              -2.0579753124332415e-06,
+              5.373303543913473e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧1.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            3
+          ],
+          "goodMatches": 153,
+          "inliers": 68,
+          "inlierRatio": 0.4444444444444444,
+          "coverage1": 0.9375,
+          "coverage2": 0.9375,
+          "coverage": 0.9375,
+          "rmsePx": 0.8155867441248932,
+          "originalWeight": 68,
+          "improvedWeight": 1.344256862276715,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9478614957189885,
+          "modeCoverage2": 0.9478614957189885,
+          "modeCoverage": 0.9478614957189885,
+          "selectedModeWeight": 1.359113941448663,
+          "homography": [
+            [
+              1.0010383890466887,
+              -0.000847002644312321,
+              -0.13113922245595847
+            ],
+            [
+              4.6437091253386245e-05,
+              0.9996275269632965,
+              0.24149967038914597
+            ],
+            [
+              1.8429940006569479e-07,
+              2.73256048737416e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            1,
+            4
+          ],
+          "goodMatches": 224,
+          "inliers": 102,
+          "inlierRatio": 0.45535714285714285,
+          "coverage1": 0.375,
+          "coverage2": 0.375,
+          "coverage": 0.375,
+          "rmsePx": 0.037214673639294635,
+          "originalWeight": 102,
+          "improvedWeight": 0.7816645018956129,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.5014819043952086,
+          "modeCoverage2": 0.5431684329973028,
+          "modeCoverage": 0.5219091302006975,
+          "selectedModeWeight": 1.0878875741149356,
+          "homography": [
+            [
+              1.0001806247256548,
+              5.76527810026083e-05,
+              279.9987284624647
+            ],
+            [
+              2.9248923578872315e-05,
+              1.0000619707037792,
+              -0.002283293472210642
+            ],
+            [
+              8.254303451729548e-08,
+              2.8191587401193553e-07,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧4.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.012085431946918268,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            3
+          ],
+          "goodMatches": 222,
+          "inliers": 126,
+          "inlierRatio": 0.5675675675675675,
+          "coverage1": 0.4375,
+          "coverage2": 0.4375,
+          "coverage": 0.4375,
+          "rmsePx": 0.003115381710332258,
+          "originalWeight": 126,
+          "improvedWeight": 1.2016155446585817,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.5714361198688201,
+          "modeCoverage2": 0.5532817686718708,
+          "modeCoverage": 0.5622856810234563,
+          "selectedModeWeight": 1.5443456339582216,
+          "homography": [
+            [
+              0.9999377633337162,
+              2.0278626279301897e-06,
+              -279.9832021801298
+            ],
+            [
+              -1.5275994463510257e-05,
+              0.9999226978918959,
+              0.005649436510749153
+            ],
+            [
+              -1.877719163419791e-07,
+              -6.432286046041451e-08,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧2.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0031978465264932863,
+          "geometry_correct": true
+        },
+        {
+          "images": [
+            2,
+            4
+          ],
+          "goodMatches": 172,
+          "inliers": 65,
+          "inlierRatio": 0.37790697674418605,
+          "coverage1": 1.0,
+          "coverage2": 1.0,
+          "coverage": 1.0,
+          "rmsePx": 0.9472043997855378,
+          "originalWeight": 65,
+          "improvedWeight": 1.1546258166561079,
+          "selected": true,
+          "rejection": null,
+          "modeCoverage1": 0.9648098035104683,
+          "modeCoverage2": 0.9648098035104683,
+          "modeCoverage": 0.9648098035104683,
+          "selectedModeWeight": 1.1139943072960934,
+          "homography": [
+            [
+              0.9970178390734951,
+              -0.0012364715685106793,
+              0.04365258064061748
+            ],
+            [
+              -0.0012044514441627407,
+              1.0002410950944545,
+              -0.07927532575452499
+            ],
+            [
+              -6.443565864966985e-06,
+              -3.2854138188942333e-06,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧1.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "no_overlap",
+          "geometry_max_error_px": null,
+          "geometry_correct": false
+        },
+        {
+          "images": [
+            3,
+            4
+          ],
+          "goodMatches": 230,
+          "inliers": 95,
+          "inlierRatio": 0.41304347826086957,
+          "coverage1": 0.3125,
+          "coverage2": 0.5,
+          "coverage": 0.39528470752104744,
+          "rmsePx": 0.0014645859113404543,
+          "originalWeight": 95,
+          "improvedWeight": 0.7448563575403817,
+          "selected": false,
+          "rejection": null,
+          "modeCoverage1": 0.4694787139295391,
+          "modeCoverage2": 0.5768806205092972,
+          "modeCoverage": 0.5204163446775854,
+          "selectedModeWeight": 0.9806486705038695,
+          "homography": [
+            [
+              0.9999662949852144,
+              -2.3075437043826027e-06,
+              -279.9898475639411
+            ],
+            [
+              -1.926526825295674e-06,
+              0.9999786283633334,
+              0.0005641446707348272
+            ],
+            [
+              -6.897201159108319e-08,
+              3.4248013974365045e-09,
+              1.0
+            ]
+          ],
+          "filename_i": "合成 帧2.png",
+          "filename_j": "合成 帧3.png",
+          "truth_relation": "overlap",
+          "geometry_max_error_px": 0.0010563252283260626,
+          "geometry_correct": true
+        }
+      ],
+      "reference": 3,
+      "projectionAttempted": "cylindrical",
+      "projectionSizes": [
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ],
+        [
+          347,
+          280
+        ]
+      ],
+      "toReference": [
+        [
+          [
+            1.0007058793037553,
+            0.0001233484122542311,
+            -0.07954633036701357
+          ],
+          [
+            0.0003788470834320748,
+            1.0004560631838129,
+            -0.022405461502059795
+          ],
+          [
+            2.1094336058976185e-07,
+            3.592398226628866e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.2512920877350715,
+            0.0009677207210574697,
+            40.257845961240186
+          ],
+          [
+            0.09947037342458213,
+            1.1065808353243953,
+            -14.51940150782205
+          ],
+          [
+            0.0007210733268551535,
+            7.5822196086022895e-06,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.252236872151928,
+            0.0018388521481722707,
+            40.151674129035406
+          ],
+          [
+            0.10043530788846024,
+            1.106862157795988,
+            -14.602219775742256
+          ],
+          [
+            0.000723148847723916,
+            9.235256484182104e-06,
+            0.9999381385450763
+          ]
+        ]
+      ],
+      "preblendOrder": [
+        1,
+        3,
+        2,
+        4
+      ],
+      "canvasSize": [
+        384,
+        314
+      ],
+      "canvasTranslation": [
+        [
+          1.0,
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          1.0,
+          16.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cropBox": [
+        4,
+        39,
+        379,
+        273
+      ],
+      "preblend_order": [
+        "合成 帧4.png",
+        "合成 帧2.png",
+        "合成 帧1.png",
+        "合成 帧3.png"
+      ],
+      "fallback_occurred": false,
+      "reference_filename": "合成 帧2.png",
+      "valid_pixels": 86801,
+      "valid_fraction": 0.9891851851851852,
+      "valid_mask": "runs/spatial_entropy__cylindrical/valid_mask.png",
+      "footprints": [
+        {
+          "filename": "合成 帧4.png",
+          "corners_in_reference_px": [
+            [
+              -0.07954633036701357,
+              -0.022405461502059795
+            ],
+            [
+              347.139984062469,
+              0.109046494534866
+            ],
+            [
+              346.8256825531896,
+              279.93468337117343
+            ],
+            [
+              -0.04496354738482018,
+              279.82382541798955
+            ]
+          ],
+          "edge_scale": [
+            1.0006327241373953,
+            0.9993779049609673,
+            0.9996272732431425,
+            0.9994508322011565
+          ],
+          "max_over_min_edge_scale": 1.0012556002791326
+        },
+        {
+          "filename": "合成 帧1.png",
+          "corners_in_reference_px": [
+            [
+              40.257845961240186,
+              -14.51940150782205
+            ],
+            [
+              379.5004621201792,
+              15.994736062481827
+            ],
+            [
+              379.0734792155491,
+              263.37947054936114
+            ],
+            [
+              40.442946518541966,
+              294.6975830809563
+            ]
+          ],
+          "edge_scale": [
+            0.9815913308662809,
+            0.8835182248933416,
+            0.9800451607100169,
+            1.1043465713941036
+          ],
+          "max_over_min_edge_scale": 1.2499420388610778
+        },
+        {
+          "filename": "合成 帧2.png",
+          "corners_in_reference_px": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              347.0,
+              280.0
+            ],
+            [
+              0.0,
+              280.0
+            ]
+          ],
+          "edge_scale": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_over_min_edge_scale": 1.0
+        },
+        {
+          "filename": "合成 帧3.png",
+          "corners_in_reference_px": [
+            [
+              40.15415812367817,
+              -14.603123146186508
+            ],
+            [
+              379.47793893010635,
+              16.18778873436814
+            ],
+            [
+              379.1058457256806,
+              263.40777997640157
+            ],
+            [
+              40.56416834933887,
+              294.5756723581079
+            ]
+          ],
+          "edge_scale": [
+            0.9818960546293731,
+            0.8829295402229237,
+            0.9797503989156157,
+            1.1042109548818166
+          ],
+          "max_over_min_edge_scale": 1.2506218271992842
+        }
+      ],
+      "evaluation": {
+        "order": {
+          "complete": false,
+          "adjacent_accuracy": 0.6666666666666666,
+          "adjacent_pairs_correct": 2
+        },
+        "geometry": {
+          "truth_kind": "synthetic_translation",
+          "selected_edges": 3,
+          "required_edges": 3,
+          "tree_complete": true,
+          "evaluated_selected_edges": 3,
+          "correct_edge_ratio": 0.3333333333333333,
+          "correct_required_edge_ratio": 0.3333333333333333,
+          "incorrect_edges": 2,
+          "unknown_selected_edges": 0,
+          "mean_selected_inlier_ratio": 0.46330632958539936,
+          "mean_selected_inlier_rmse_px": 0.5886355085402545
+        }
+      }
+    }
+  ],
+  "summary": {
+    "configurations": 8,
+    "successful": 8,
+    "success_rate": 1.0,
+    "fallbacks": 0,
+    "order_trials_with_truth": 8,
+    "complete_order_accuracy": 0.25,
+    "geometrically_evaluated_trials": 8,
+    "mean_correct_tree_edge_ratio": 0.6666666666666666,
+    "failures": []
+  }
+}

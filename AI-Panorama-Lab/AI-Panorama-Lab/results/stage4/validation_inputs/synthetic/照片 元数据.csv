@@ -1,0 +1,5 @@
+﻿filename,dataset,camera_model,capture_order,resolution,estimated_overlap_pct,direction,scene,notes
+合成 帧1.png,synthetic_periodic_30_seed7,,1,,,left_to_right,planar_periodic_texture,Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_1.png
+合成 帧2.png,synthetic_periodic_30_seed7,,2,,30,left_to_right,planar_periodic_texture,Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_2.png
+合成 帧3.png,synthetic_periodic_30_seed7,,3,,30,left_to_right,planar_periodic_texture,Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_3.png
+合成 帧4.png,synthetic_periodic_30_seed7,,4,,30,left_to_right,planar_periodic_texture,Validation fixture copied from results/stage3/inputs/crop_30_high_7/frame_4.png

@@ -1,0 +1,1796 @@
+{
+  "factorial": {
+    "balcony": {
+      "A": {
+        "trials": 4,
+        "success": 0.0,
+        "native_projection_success": 0.0,
+        "fallback": 0.0,
+        "median_seconds": 4.790025,
+        "identity": {
+          "scene": "balcony",
+          "permutation": "0",
+          "inputs": "[1,2,3,4,5,6]",
+          "group": "A",
+          "scoring": "original",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "0",
+          "native_projection_success": "0",
+          "error_code": "degenerate_homography",
+          "error": "Degenerate homography; the images may not overlap enough.",
+          "edges": "[[1,2],[2,3],[3,4],[4,5],[5,6]]",
+          "reference": "4",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "6.210599",
+          "actual_projection": "",
+          "fallback_code": "",
+          "spatial_order": "",
+          "sort_correct": "",
+          "width": "",
+          "height": "",
+          "focal_px": "",
+          "scale": "",
+          "panorama": "",
+          "sha256": ""
+        }
+      },
+      "B": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 8.030460999999999,
+        "identity": {
+          "scene": "balcony",
+          "permutation": "0",
+          "inputs": "[1,2,3,4,5,6]",
+          "group": "B",
+          "scoring": "original",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4],[4,5],[5,6]]",
+          "reference": "4",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "8.132726",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4,5,6]",
+          "sort_correct": "1",
+          "width": "1615",
+          "height": "751",
+          "focal_px": "575.01",
+          "scale": "0.5",
+          "panorama": "panoramas/balcony/p0/B/panorama.jpg",
+          "sha256": "3283f13880b455022108f5adbe76b9d4a2647fca40d34825dd2c84e5369a510d"
+        }
+      },
+      "C": {
+        "trials": 4,
+        "success": 0.0,
+        "native_projection_success": 0.0,
+        "fallback": 0.0,
+        "median_seconds": 4.775949000000001,
+        "identity": {
+          "scene": "balcony",
+          "permutation": "0",
+          "inputs": "[1,2,3,4,5,6]",
+          "group": "C",
+          "scoring": "improved",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "0",
+          "native_projection_success": "0",
+          "error_code": "degenerate_homography",
+          "error": "Degenerate homography; the images may not overlap enough.",
+          "edges": "[[1,2],[2,3],[3,4],[4,5],[5,6]]",
+          "reference": "4",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "110.647424",
+          "actual_projection": "",
+          "fallback_code": "",
+          "spatial_order": "",
+          "sort_correct": "",
+          "width": "",
+          "height": "",
+          "focal_px": "",
+          "scale": "",
+          "panorama": "",
+          "sha256": ""
+        }
+      },
+      "D": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 7.3159585,
+        "identity": {
+          "scene": "balcony",
+          "permutation": "0",
+          "inputs": "[1,2,3,4,5,6]",
+          "group": "D",
+          "scoring": "improved",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4],[4,5],[5,6]]",
+          "reference": "4",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "6.97442",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4,5,6]",
+          "sort_correct": "1",
+          "width": "1615",
+          "height": "751",
+          "focal_px": "575.01",
+          "scale": "0.5",
+          "panorama": "panoramas/balcony/p0/D/panorama.jpg",
+          "sha256": "3283f13880b455022108f5adbe76b9d4a2647fca40d34825dd2c84e5369a510d"
+        }
+      }
+    },
+    "clock": {
+      "A": {
+        "trials": 2,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.067084,
+        "identity": {
+          "scene": "clock",
+          "permutation": "0",
+          "inputs": "[1,2]",
+          "group": "A",
+          "scoring": "original",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2]]",
+          "reference": "2",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.215942",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2]",
+          "sort_correct": "1",
+          "width": "1187",
+          "height": "534",
+          "focal_px": "",
+          "scale": "0.6154",
+          "panorama": "panoramas/clock/p0/A/panorama.jpg",
+          "sha256": "696f6850cbc301acd0c71aed11ad5f333b84a7660360ce7e850563c3954cb310"
+        }
+      },
+      "B": {
+        "trials": 2,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.7408359999999998,
+        "identity": {
+          "scene": "clock",
+          "permutation": "0",
+          "inputs": "[1,2]",
+          "group": "B",
+          "scoring": "original",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2]]",
+          "reference": "2",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.843729",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2]",
+          "sort_correct": "1",
+          "width": "866",
+          "height": "465",
+          "focal_px": "548.29",
+          "scale": "0.6154",
+          "panorama": "panoramas/clock/p0/B/panorama.jpg",
+          "sha256": "0b49827745cdb4e7e1196f6d1b270c5b17d92466b44afb2d75f1c5dbda197eee"
+        }
+      },
+      "C": {
+        "trials": 2,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.0129635,
+        "identity": {
+          "scene": "clock",
+          "permutation": "0",
+          "inputs": "[1,2]",
+          "group": "C",
+          "scoring": "improved",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2]]",
+          "reference": "2",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.07767",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2]",
+          "sort_correct": "1",
+          "width": "1187",
+          "height": "534",
+          "focal_px": "",
+          "scale": "0.6154",
+          "panorama": "panoramas/clock/p0/C/panorama.jpg",
+          "sha256": "696f6850cbc301acd0c71aed11ad5f333b84a7660360ce7e850563c3954cb310"
+        }
+      },
+      "D": {
+        "trials": 2,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.657716,
+        "identity": {
+          "scene": "clock",
+          "permutation": "0",
+          "inputs": "[1,2]",
+          "group": "D",
+          "scoring": "improved",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2]]",
+          "reference": "2",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.546258",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2]",
+          "sort_correct": "1",
+          "width": "866",
+          "height": "465",
+          "focal_px": "548.29",
+          "scale": "0.6154",
+          "panorama": "panoramas/clock/p0/D/panorama.jpg",
+          "sha256": "0b49827745cdb4e7e1196f6d1b270c5b17d92466b44afb2d75f1c5dbda197eee"
+        }
+      }
+    },
+    "rotating_sweep": {
+      "A": {
+        "trials": 4,
+        "success": 0.0,
+        "native_projection_success": 0.0,
+        "fallback": 0.0,
+        "median_seconds": 0.6839919999999999,
+        "identity": {
+          "scene": "rotating_sweep",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "A",
+          "scoring": "original",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "0",
+          "native_projection_success": "0",
+          "error_code": "degenerate_homography",
+          "error": "Degenerate homography; the images may not overlap enough.",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.696709",
+          "actual_projection": "",
+          "fallback_code": "",
+          "spatial_order": "",
+          "sort_correct": "",
+          "width": "",
+          "height": "",
+          "focal_px": "",
+          "scale": "",
+          "panorama": "",
+          "sha256": ""
+        }
+      },
+      "B": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.353798,
+        "identity": {
+          "scene": "rotating_sweep",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "B",
+          "scoring": "original",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.360821",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "869",
+          "height": "300",
+          "focal_px": "319.87",
+          "scale": "1.0",
+          "panorama": "panoramas/rotating_sweep/p0/B/panorama.jpg",
+          "sha256": "c33b16bdf9565384e22aa7f0ca873a25cb8801a7021d3aba1e87c770aba8a617"
+        }
+      },
+      "C": {
+        "trials": 4,
+        "success": 0.0,
+        "native_projection_success": 0.0,
+        "fallback": 0.0,
+        "median_seconds": 0.7604200000000001,
+        "identity": {
+          "scene": "rotating_sweep",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "C",
+          "scoring": "improved",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "0",
+          "native_projection_success": "0",
+          "error_code": "degenerate_homography",
+          "error": "Degenerate homography; the images may not overlap enough.",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.750445",
+          "actual_projection": "",
+          "fallback_code": "",
+          "spatial_order": "",
+          "sort_correct": "",
+          "width": "",
+          "height": "",
+          "focal_px": "",
+          "scale": "",
+          "panorama": "",
+          "sha256": ""
+        }
+      },
+      "D": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 1.1912310000000002,
+        "identity": {
+          "scene": "rotating_sweep",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "D",
+          "scoring": "improved",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.140164",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "869",
+          "height": "300",
+          "focal_px": "319.87",
+          "scale": "1.0",
+          "panorama": "panoramas/rotating_sweep/p0/D/panorama.jpg",
+          "sha256": "c33b16bdf9565384e22aa7f0ca873a25cb8801a7021d3aba1e87c770aba8a617"
+        }
+      }
+    },
+    "crop_15_natural_7": {
+      "A": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.585804,
+        "identity": {
+          "scene": "crop_15_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "A",
+          "scoring": "original",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.973438",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1413",
+          "height": "276",
+          "focal_px": "",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_15_natural_7/p0/A/panorama.jpg",
+          "sha256": "fd875e0d83d779954778bc4efe1a5314f882565249e679b6ec14ed01f4ee2011"
+        }
+      },
+      "B": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.9623545,
+        "identity": {
+          "scene": "crop_15_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "B",
+          "scoring": "original",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "1.008085",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "532",
+          "height": "170",
+          "focal_px": "280.0",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_15_natural_7/p0/B/panorama.jpg",
+          "sha256": "6005a5ece9853efeaf94f24114f5021b41c387d3209fc2af396fe94b8161d948"
+        }
+      },
+      "C": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.656613,
+        "identity": {
+          "scene": "crop_15_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "C",
+          "scoring": "improved",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.711077",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1413",
+          "height": "276",
+          "focal_px": "",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_15_natural_7/p0/C/panorama.jpg",
+          "sha256": "fd875e0d83d779954778bc4efe1a5314f882565249e679b6ec14ed01f4ee2011"
+        }
+      },
+      "D": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.8942085,
+        "identity": {
+          "scene": "crop_15_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "D",
+          "scoring": "improved",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.847597",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "532",
+          "height": "170",
+          "focal_px": "280.0",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_15_natural_7/p0/D/panorama.jpg",
+          "sha256": "6005a5ece9853efeaf94f24114f5021b41c387d3209fc2af396fe94b8161d948"
+        }
+      }
+    },
+    "crop_30_natural_7": {
+      "A": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.62715,
+        "identity": {
+          "scene": "crop_30_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "A",
+          "scoring": "original",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.639461",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1233",
+          "height": "276",
+          "focal_px": "",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_30_natural_7/p0/A/panorama.jpg",
+          "sha256": "38d8d1ddd5cd26e449c4dea6165f29248625705aa23b85909b3aa19a7fcba2f1"
+        }
+      },
+      "B": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.940357,
+        "identity": {
+          "scene": "crop_30_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "B",
+          "scoring": "original",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.866878",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1025",
+          "height": "239",
+          "focal_px": "826.71",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_30_natural_7/p0/B/panorama.jpg",
+          "sha256": "35d00e2f465a901fed3575017dd52359593d2faaae10c78ee9669ce1ec4fbf5f"
+        }
+      },
+      "C": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.6687015000000001,
+        "identity": {
+          "scene": "crop_30_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "C",
+          "scoring": "improved",
+          "requested_projection": "planar",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.566899",
+          "actual_projection": "planar",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1233",
+          "height": "276",
+          "focal_px": "",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_30_natural_7/p0/C/panorama.jpg",
+          "sha256": "38d8d1ddd5cd26e449c4dea6165f29248625705aa23b85909b3aa19a7fcba2f1"
+        }
+      },
+      "D": {
+        "trials": 4,
+        "success": 1.0,
+        "native_projection_success": 1.0,
+        "fallback": 0.0,
+        "median_seconds": 0.884674,
+        "identity": {
+          "scene": "crop_30_natural_7",
+          "permutation": "0",
+          "inputs": "[1,2,3,4]",
+          "group": "D",
+          "scoring": "improved",
+          "requested_projection": "cylindrical",
+          "max_side": "800",
+          "rng_seed": "0",
+          "success": "1",
+          "native_projection_success": "1",
+          "error_code": "",
+          "error": "",
+          "edges": "[[1,2],[2,3],[3,4]]",
+          "reference": "3",
+          "fallback": "0",
+          "fallback_message": "",
+          "seconds": "0.939114",
+          "actual_projection": "cylindrical",
+          "fallback_code": "",
+          "spatial_order": "[1,2,3,4]",
+          "sort_correct": "1",
+          "width": "1025",
+          "height": "239",
+          "focal_px": "826.71",
+          "scale": "1.0",
+          "panorama": "panoramas/crop_30_natural_7/p0/D/panorama.jpg",
+          "sha256": "35d00e2f465a901fed3575017dd52359593d2faaae10c78ee9669ce1ec4fbf5f"
+        }
+      }
+    }
+  },
+  "overlap": {
+    "natural": {
+      "10": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "15": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "20": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "30": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "40": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "50": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      }
+    },
+    "high": {
+      "10": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 0.25,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 0.35,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 0.2,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 0.1,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        }
+      },
+      "15": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 0.7,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.11666666666666665,
+          "connected": 1.0,
+          "wrong_edges": 2.65
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 0.75,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.06666666666666667,
+          "connected": 1.0,
+          "wrong_edges": 2.8
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 0.95,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        }
+      },
+      "20": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 0.2,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.0,
+          "connected": 1.0,
+          "wrong_edges": 3.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 0.8,
+          "all_tree_correct": 0.8,
+          "tree_edge_accuracy": 0.9333333333333333,
+          "connected": 1.0,
+          "wrong_edges": 0.2
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 0.2,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.11666666666666665,
+          "connected": 1.0,
+          "wrong_edges": 2.65
+        }
+      },
+      "30": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 0.0,
+          "all_tree_correct": 0.0,
+          "tree_edge_accuracy": 0.41666666666666663,
+          "connected": 1.0,
+          "wrong_edges": 1.75
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 0.45,
+          "all_tree_correct": 0.45,
+          "tree_edge_accuracy": 0.7999999999999999,
+          "connected": 1.0,
+          "wrong_edges": 0.6
+        }
+      },
+      "40": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      },
+      "50": {
+        "original": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "improved": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "overlap_grid": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        },
+        "spatial_entropy": {
+          "trials": 20,
+          "sort_correct": 1.0,
+          "all_tree_correct": 1.0,
+          "tree_edge_accuracy": 1.0,
+          "connected": 1.0,
+          "wrong_edges": 0.0
+        }
+      }
+    }
+  },
+  "texture": {
+    "natural": {
+      "original": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "low": {
+      "original": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "medium": {
+      "original": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "high": {
+      "original": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 20,
+        "sort_correct": 0.0,
+        "all_tree_correct": 0.0,
+        "tree_edge_accuracy": 0.41666666666666663,
+        "connected": 1.0,
+        "wrong_edges": 1.75
+      },
+      "overlap_grid": {
+        "trials": 20,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 20,
+        "sort_correct": 0.45,
+        "all_tree_correct": 0.45,
+        "tree_edge_accuracy": 0.7999999999999999,
+        "connected": 1.0,
+        "wrong_edges": 0.6
+      }
+    }
+  },
+  "coverage": {
+    "Normal": {
+      "original": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Narrow": {
+      "original": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Repeated": {
+      "original": {
+        "trials": 120,
+        "sort_correct": 0.825,
+        "all_tree_correct": 0.6666666666666666,
+        "tree_edge_accuracy": 0.6861111111111111,
+        "connected": 1.0,
+        "wrong_edges": 0.9416666666666667
+      },
+      "improved": {
+        "trials": 120,
+        "sort_correct": 0.5916666666666667,
+        "all_tree_correct": 0.3333333333333333,
+        "tree_edge_accuracy": 0.4027777777777778,
+        "connected": 1.0,
+        "wrong_edges": 1.7916666666666667
+      },
+      "overlap_grid": {
+        "trials": 120,
+        "sort_correct": 0.7916666666666666,
+        "all_tree_correct": 0.6333333333333333,
+        "tree_edge_accuracy": 0.6666666666666666,
+        "connected": 1.0,
+        "wrong_edges": 1.0
+      },
+      "spatial_entropy": {
+        "trials": 120,
+        "sort_correct": 0.6166666666666667,
+        "all_tree_correct": 0.4083333333333333,
+        "tree_edge_accuracy": 0.4861111111111111,
+        "connected": 1.0,
+        "wrong_edges": 1.5416666666666667
+      }
+    }
+  },
+  "ablation": {
+    "Normal": {
+      "original": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r_c": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r_e": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r_c": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r_e": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Narrow": {
+      "original": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r_c": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "n_r_e": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "improved": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "overlap_grid": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "spatial_entropy": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r_c": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "log_n_r_e": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Repeated": {
+      "original": {
+        "trials": 120,
+        "sort_correct": 0.825,
+        "all_tree_correct": 0.6666666666666666,
+        "tree_edge_accuracy": 0.6861111111111111,
+        "connected": 1.0,
+        "wrong_edges": 0.9416666666666667
+      },
+      "n_r": {
+        "trials": 120,
+        "sort_correct": 0.825,
+        "all_tree_correct": 0.6583333333333333,
+        "tree_edge_accuracy": 0.675,
+        "connected": 1.0,
+        "wrong_edges": 0.975
+      },
+      "n_r_c": {
+        "trials": 120,
+        "sort_correct": 0.6166666666666667,
+        "all_tree_correct": 0.36666666666666664,
+        "tree_edge_accuracy": 0.4583333333333333,
+        "connected": 1.0,
+        "wrong_edges": 1.625
+      },
+      "n_r_e": {
+        "trials": 120,
+        "sort_correct": 0.8,
+        "all_tree_correct": 0.6666666666666666,
+        "tree_edge_accuracy": 0.6916666666666667,
+        "connected": 1.0,
+        "wrong_edges": 0.925
+      },
+      "improved": {
+        "trials": 120,
+        "sort_correct": 0.5916666666666667,
+        "all_tree_correct": 0.3333333333333333,
+        "tree_edge_accuracy": 0.4027777777777778,
+        "connected": 1.0,
+        "wrong_edges": 1.7916666666666667
+      },
+      "overlap_grid": {
+        "trials": 120,
+        "sort_correct": 0.7916666666666666,
+        "all_tree_correct": 0.6333333333333333,
+        "tree_edge_accuracy": 0.6666666666666666,
+        "connected": 1.0,
+        "wrong_edges": 1.0
+      },
+      "spatial_entropy": {
+        "trials": 120,
+        "sort_correct": 0.6166666666666667,
+        "all_tree_correct": 0.4083333333333333,
+        "tree_edge_accuracy": 0.4861111111111111,
+        "connected": 1.0,
+        "wrong_edges": 1.5416666666666667
+      },
+      "log_n_r": {
+        "trials": 120,
+        "sort_correct": 0.8416666666666667,
+        "all_tree_correct": 0.65,
+        "tree_edge_accuracy": 0.6666666666666666,
+        "connected": 1.0,
+        "wrong_edges": 1.0
+      },
+      "log_n_r_c": {
+        "trials": 120,
+        "sort_correct": 0.5666666666666667,
+        "all_tree_correct": 0.31666666666666665,
+        "tree_edge_accuracy": 0.37777777777777777,
+        "connected": 1.0,
+        "wrong_edges": 1.8666666666666667
+      },
+      "log_n_r_e": {
+        "trials": 120,
+        "sort_correct": 0.7916666666666666,
+        "all_tree_correct": 0.6666666666666666,
+        "tree_edge_accuracy": 0.6916666666666667,
+        "connected": 1.0,
+        "wrong_edges": 0.925
+      }
+    }
+  },
+  "tau": {
+    "Normal": {
+      "1": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "2": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "3": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "5": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "8": {
+        "trials": 80,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Narrow": {
+      "1": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "2": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "3": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "5": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      },
+      "8": {
+        "trials": 40,
+        "sort_correct": 1.0,
+        "all_tree_correct": 1.0,
+        "tree_edge_accuracy": 1.0,
+        "connected": 1.0,
+        "wrong_edges": 0.0
+      }
+    },
+    "Repeated": {
+      "1": {
+        "trials": 120,
+        "sort_correct": 0.6916666666666667,
+        "all_tree_correct": 0.4666666666666667,
+        "tree_edge_accuracy": 0.5027777777777778,
+        "connected": 1.0,
+        "wrong_edges": 1.4916666666666667
+      },
+      "2": {
+        "trials": 120,
+        "sort_correct": 0.6083333333333333,
+        "all_tree_correct": 0.35833333333333334,
+        "tree_edge_accuracy": 0.425,
+        "connected": 1.0,
+        "wrong_edges": 1.725
+      },
+      "3": {
+        "trials": 120,
+        "sort_correct": 0.5916666666666667,
+        "all_tree_correct": 0.3333333333333333,
+        "tree_edge_accuracy": 0.4027777777777778,
+        "connected": 1.0,
+        "wrong_edges": 1.7916666666666667
+      },
+      "5": {
+        "trials": 120,
+        "sort_correct": 0.5833333333333334,
+        "all_tree_correct": 0.3333333333333333,
+        "tree_edge_accuracy": 0.4,
+        "connected": 1.0,
+        "wrong_edges": 1.8
+      },
+      "8": {
+        "trials": 120,
+        "sort_correct": 0.5833333333333334,
+        "all_tree_correct": 0.3333333333333333,
+        "tree_edge_accuracy": 0.3972222222222222,
+        "connected": 1.0,
+        "wrong_edges": 1.8083333333333333
+      }
+    }
+  },
+  "stability": {
+    "original": {
+      "trials": 210,
+      "tree_jaccard": 0.9628571428571429,
+      "tree_exact": 0.9285714285714286,
+      "order_consistent": 0.9571428571428572,
+      "reference_consistent": 0.3523809523809524
+    },
+    "improved": {
+      "trials": 210,
+      "tree_jaccard": 0.9761904761904762,
+      "tree_exact": 0.9523809523809523,
+      "order_consistent": 0.9571428571428572,
+      "reference_consistent": 0.4380952380952381
+    },
+    "overlap_grid": {
+      "trials": 210,
+      "tree_jaccard": 0.9771428571428571,
+      "tree_exact": 0.9571428571428572,
+      "order_consistent": 0.9619047619047619,
+      "reference_consistent": 0.3904761904761905
+    },
+    "spatial_entropy": {
+      "trials": 210,
+      "tree_jaccard": 0.9714285714285714,
+      "tree_exact": 0.9428571428571428,
+      "order_consistent": 0.9619047619047619,
+      "reference_consistent": 0.4
+    }
+  }
+}
