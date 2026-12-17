@@ -174,11 +174,17 @@ class PanoramaHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
 
+        if path=="/spaces":
+            return self._serve_file(STATIC_DIR/"spaces.html",cache_control="no-store")
+        if path.startswith(("/api/projects/","/api/jobs/")):
+            from space_projects import dispatch
+            return dispatch(self,path,_json_response)
         if path == "/":
             page = (
                 (PROJECT_DIR / "index.html")
                 .read_bytes()
                 .replace(b"<head>", b'<head><meta name="panorama-backend" content="server">')
+                .replace(b'<div class="lang-toggle"', b'<a href="/spaces">Studio</a><a href="/panorama360">360&deg;</a><div class="lang-toggle"', 1)
             )
             return self._send_file_bytes(page, "text/html; charset=utf-8", "no-store", False)
         if path in ("/lan", "/lan/qr.png"):
@@ -186,6 +192,76 @@ class PanoramaHandler(BaseHTTPRequestHandler):
 
         if path == "/api/examples":
             return _json_response(self, {"examples": self._examples_payload()})
+        if path == "/panorama360":
+            return self._serve_file(STATIC_DIR / "panorama360.html")
+        if path in ("/api/panorama360", "/panorama360/image"):
+            query = parse_qs(parsed.query)
+            capture = query.get("capture", ["real"])
+            if capture == ["raw14-ai-4k"]:
+                root = PROJECT_DIR.parents[1] / "outputs" / "stage7"
+                try:
+                    report = json.loads((root / "metrics.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    return self._not_found()
+                mode = query.get("mode", ["presentation"])
+                detail = query.get("detail", ["preview"])
+                if mode not in (["original"], ["presentation"], ["overlay"]) or detail not in (["preview"], ["high"]):
+                    return self._not_found()
+                web = root / "final" / "web"
+                target = web / f"{mode[0]}_{4096 if detail == ['high'] else 2048}.jpg"
+                if path == "/panorama360/image":
+                    return self._serve_file(target, cache_control="no-store")
+                return _json_response(self, {**report, "status": "rejected",
+                     "label": "AI 局部修补 · 仅供展示" if report["ai_complete"] else "4K 实拍局部修复 · 上下缺口未补全",
+                     "high_available": (web / "presentation_4096.jpg").is_file()})
+            if capture in (["stage6c"], ["stage6c-baseline"]):
+                root = PROJECT_DIR.parents[1] / "outputs" / "stage6c"
+                baseline = capture == ["stage6c-baseline"]
+                image = root / ("A_baseline.png" if baseline else "preview_2048.png")
+                try:
+                    report = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+                    coverage = report["baseline_coverage" if baseline else "coverage"]
+                except (OSError, ValueError, KeyError, TypeError):
+                    return self._not_found()
+                if not image.is_file():
+                    return self._not_found()
+                if path == "/panorama360/image":
+                    return self._serve_file(image, cache_control="no-store")
+                return _json_response(self, {"status": "rejected", "projection": "equirectangular",
+                     "width": 2048, "height": 1024, "coverage": coverage, "verified_edges": 0,
+                     "label": "Hugin 38 张基线" if baseline else "Hugin 38 张局部接缝优化"})
+            if capture == ["raw14-horizontal"]:
+                root = PROJECT_DIR.parents[1] / "outputs" / "stage6" / "partial"
+                assets = {"preview": "web_preview.png", "high": "raw14_horizontal.png"}
+                detail = query.get("detail", ["preview"])
+                if len(detail) != 1 or detail[0] not in assets:
+                    return self._not_found()
+                target = root / assets[detail[0]]
+                if not target.is_file():
+                    return self._not_found()
+                if path == "/panorama360/image":
+                    return self._serve_file(target, cache_control="no-store")
+                return _json_response(self, {"status": "partial", "projection": "cylindrical",
+                     "vertical_scale": 1500 / 1268, "width": 7008, "height": 1268,
+                     "high_available": (root / assets["high"]).is_file()})
+            if capture not in (["real"], ["supplemented"]):
+                return self._not_found()
+            root = PROJECT_DIR.parents[1] / "outputs" / "stage4" / capture[0]
+            try:
+                report = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+                filename = {
+                    "accepted": "panorama_360.png",
+                    "rejected": "rejected_panorama_2048.png",
+                    "pending_visual_review": "pending_visual_review_2048.png",
+                }[report["status"]]
+                if report["image"] != filename or not (root / filename).is_file():
+                    return self._not_found()
+            except (ValueError, OSError, KeyError, TypeError):
+                return self._not_found()
+            if path == "/panorama360/image":
+                return self._serve_file(root / filename, cache_control="no-store")
+            return _json_response(self, {k: report.get(k) for k in
+                  ("status", "width", "height", "coverage", "reasons", "verified_edges")})
         if path == "/api/health":
             with self.server.jobs_lock:
                 active = len(self.server.active_jobs)
@@ -272,7 +348,9 @@ alt="局域网首页二维码"><p><a href="/lan/qr.png" download="panorama-lan.p
     def do_POST(self):
         if not self._trusted_host():
             return self._deny_host()
-        if urlparse(self.path).path != "/api/stitch":
+        path=urlparse(self.path).path
+        project_route=path=="/api/projects" or path.startswith(("/api/projects/","/api/jobs/"))
+        if not project_route and path != "/api/stitch":
             return self._not_found()
         origin = self.headers.get("Origin")
         host = self.headers.get("Host", "")
@@ -316,32 +394,39 @@ alt="局域网首页二维码"><p><a href="/lan/qr.png" download="panorama-lan.p
                 },
                 status=413,
             )
-            # On Windows, closing with unread upload bytes can reset the socket
-            # before the browser consumes the 413. Deliver EOF and drain boundedly.
-            try:
-                self.connection.shutdown(socket.SHUT_WR)
-                remaining = min(content_length, MAX_UPLOAD_BYTES + 8 * 1024 * 1024)
-                deadline = time.monotonic() + 2
-                while remaining and time.monotonic() < deadline:
-                    self.connection.settimeout(max(0.001, deadline - time.monotonic()))
-                    chunk = self.rfile.read1(min(65536, remaining))
-                    if not chunk:
-                        break
-                    remaining -= len(chunk)
-            except OSError:
-                pass
-            return None
+            return self._finish_rejected_upload(content_length)
 
+        if project_route:
+            from space_projects import dispatch
+            return dispatch(self,path,_json_response,content_length)
         if not self.server.job_slots.acquire(blocking=False):
-            return _json_response(
+            self.close_connection = True
+            _json_response(
                 self,
                 {"ok": False, "code": "server_busy", "error": "The local service is busy."},
                 503,
             )
+            return self._finish_rejected_upload(content_length)
         try:
             return self._process_stitch(content_length)
         finally:
             self.server.job_slots.release()
+
+    def _finish_rejected_upload(self, content_length):
+        # On Windows, closing with unread upload bytes can reset the socket
+        # before the browser consumes the error response. Deliver EOF and drain boundedly.
+        try:
+            self.connection.shutdown(socket.SHUT_WR)
+            remaining = min(content_length, MAX_UPLOAD_BYTES + 8 * 1024 * 1024)
+            deadline = time.monotonic() + 2
+            while remaining and time.monotonic() < deadline:
+                self.connection.settimeout(max(0.001, deadline - time.monotonic()))
+                chunk = self.rfile.read1(min(65536, remaining))
+                if not chunk:
+                    break
+                remaining -= len(chunk)
+        except OSError:
+            pass
 
     def _process_stitch(self, content_length):
         streaming = False

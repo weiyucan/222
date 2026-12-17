@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>360° 球面查看器</title>
+  <link rel="stylesheet" href="/static/panorama360.css">
+  <script src="/static/panorama360.js" defer></script>
+</head>
+<body>
+  <main id="viewer">
+    <header><a href="/">‹ 拼接工作台</a><h1>360° 全景查看器</h1></header>
+    <nav aria-label="全景来源">
+      <a href="/panorama360?capture=raw14-horizontal">OpenCV 水平环拍</a>
+      <a href="/panorama360?capture=supplemented">OpenCV 球面诊断</a>
+      <a href="/panorama360?capture=stage6c-baseline">Hugin 38 张基线</a>
+      <a href="/panorama360?capture=stage6c">Hugin 局部接缝优化</a>
+      <a href="/panorama360?capture=raw14-ai-4k">实验室 4K 展示</a>
+    </nav>
+    <p id="status" role="status">正在读取实验结果</p>
+    <nav id="stage7-tools" hidden aria-label="4K 对比与快捷视角">
+      <button type="button" data-mode="original" aria-pressed="false">原图</button>
+      <button type="button" data-mode="presentation" aria-pressed="true">修补后</button>
+      <button type="button" data-mode="overlay" aria-pressed="false">橙色修补范围</button>
+      <button type="button" data-scene="desk">工作台</button>
+      <button type="button" data-scene="chair">座椅</button>
+      <button type="button" data-scene="ceiling">天花板</button>
+      <button type="button" data-scene="floor">地面</button>
+      <button type="button" data-scene="seam">首尾接缝</button>
+    </nav>
+    <canvas id="sphere" aria-label="球面全景预览" tabindex="0"></canvas>
+    <footer>
+      <p id="view-state">拖拽旋转 · 滚轮缩放</p>
+      <button id="reset" type="button">重置视角</button>
+      <button id="detail" type="button" hidden>切换高清</button>
+      <button id="full" type="button">全屏</button>
+    </footer>
+  </main>
+</body>
+</html>

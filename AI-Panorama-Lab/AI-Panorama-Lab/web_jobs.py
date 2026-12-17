@@ -79,7 +79,8 @@ def _prepare_uploads(spec):
         details = {"image": index}
         with path.open("rb") as handle:
             try:
-                with Image.open(handle, formats=FORMATS) as original:
+                formats = FORMATS if heif_available else tuple(f for f in FORMATS if f != "HEIF")
+                with Image.open(handle, formats=formats) as original:
                     width, height = original.size
                     pixels = width * height
                     total += pixels
