@@ -17,10 +17,11 @@ function lock(value){
 function error(e){by("message").textContent=e.message;lock(false)}
 async function refresh(){
   const data=await api(base());
-  by("project").textContent="本机项目 / "+pid.slice(0,10);
+  const reconstruction=data.reconstruction?.status;
+  by("project").textContent="本机项目 / "+pid.slice(0,10)+"　·　三维重建 "+(!reconstruction||reconstruction==="not_generated"?"未生成":reconstruction);
   by("list").replaceChildren();
   count=0;
-  for(const r of data.images.filter(r=>r.groups.includes("panorama"))){
+  for(const r of data.images.filter(r=>r.groups?.includes("panorama"))){
     const f=document.createElement("figure"),im=new Image(),btn=document.createElement("button");
     im.src=base()+"/"+r.thumbnail; im.title=r.name; im.alt=r.name;
     btn.textContent="×";btn.title="移出项目 "+r.name;
@@ -83,15 +84,31 @@ function display(r){
   by("screen").replaceChildren(view);
   by("hint").textContent=flat?"拖动 · 滚轮缩放 · 双击重置":"拖动环视 · 滚轮缩放";
   by("links").replaceChildren();
-  for(const [name,url] of [["下载 "+r.dimensions.join(" × "),shown],["实拍原图",r.ai_mask_url&&r.original_url],["AI 蒙版",r.ai_mask_url],["独立查看",view.src]]){
+  for(const [name,url] of [["下载 "+r.dimensions.join(" × "),shown],["补全前拼接图",r.ai_mask_url&&r.original_url],["AI 蒙版",r.ai_mask_url],["有效蒙版",r.valid_mask_url],["独立查看",view.src],["复核原始拼接",r.original_url]]){
     if(!url)continue;
     const a=document.createElement("a");a.href=url;a.textContent=name;
-    if(name==="独立查看")a.target="_blank";else a.download=name+".png";
+    if(name==="独立查看"||name==="复核原始拼接")a.target="_blank";else a.download=name+".png";
     by("links").append(a);
   }
   const coverage=r.real_coverage;
-  by("info").textContent=r.backend+" · "+r.mode+" · 使用 "+r.used_images.length+"/"+r.input_count+" 张 · "+(coverage.sphere==null?"画布":"球面")+"覆盖 "+((coverage.sphere??coverage.pixel)*100).toFixed(1)+"% · 几何未验收"+(r.ai_repaired_ratio?" · AI 仅展示 "+(100*r.ai_repaired_ratio).toFixed(1)+"%":"");
-  by("warnings").textContent=r.warnings.join(" · ")+(r.missing_sectors.length?"　缺口示例 "+r.missing_sectors.slice(0,3).map(g=>g.band+" "+g.yaw.join("~")+"°").join("、"):"");
+  const v=r.validation,g=r.real_gaps;
+  const visual=({pending_review:"待复核",failed:"复核未通过",passed:"复核通过",partial:"部分可用"})[r.visual_status]||"待复核";
+  const geometry=v?.state==="failed"&&v.reasons?.length?"几何验收未通过":"几何未验证，仅供浏览";
+  const messages=[];
+  if(g){
+    const caps=[g.zenith&&"天顶",g.nadir&&"地底"].filter(Boolean);
+    messages.push((caps.length?caps.join("、")+"有缺口":"无极区缺口")+" · 实拍球面缺失 "+(100*g.sphere_missing).toFixed(4)+"%");
+  }
+  if(v?.scope==="pre_render_pto")messages.push("留出验证仅覆盖前序 Hugin 工程，未验证最终 OpenCV 成图");
+  else if(v?.passing?.edges===0)messages.push("无通过边，请复核直线、轮廓和接缝");
+  else if(v?.passing?.sizes?.length>1)messages.push("通过边分成 "+v.passing.sizes.length+" 个分量");
+  if(r.missing_sectors?.length)messages.push("缺口示例 "+r.missing_sectors.slice(0,3).map(s=>s.band+" "+s.yaw.join("~")+"°").join("、"));
+  const translations={"Horizontal loop not confirmed. Showing a local panorama.":"首尾闭环证据不足，已回退到局部全景",
+    "Real sphere coverage is incomplete. See missing_sectors.":g?"":"实拍覆盖不完整",
+    "Some inputs were excluded by quality or connectivity; consult image records.":"部分照片未参与成图",
+    "No edge met the held-out check. Inspect the diagnostic preview.":v?"":"请复核原始拼接"};
+  by("info").textContent=[r.backend,r.mode,"使用 "+r.used_images.length+"/"+r.input_count+" 张",(coverage.sphere==null?"画布":"实拍球面")+"覆盖 "+((coverage.sphere??coverage.pixel)*100).toFixed(2)+"%",geometry,"视觉"+visual,"AI 补全 "+(100*(r.ai_repaired_ratio||0)).toFixed(2)+"%"].join(" · ");
+  by("warnings").textContent=messages.concat((r.warnings||[]).map(x=>translations[x]??x)).filter(Boolean).join(" · ");
 }
 async function poll(){
   const r=await api("/api/jobs/"+job);
@@ -100,6 +117,11 @@ async function poll(){
   by("bar").value=r.progress;
   by("message").textContent=(r.current_width && running ? r.current_width+" px · " : "")+(labels[r.stage]||labels[r.status]||r.status)+" · "+r.progress+"%"+(r.error?"　"+r.error:"");
   display(r);
+  if(r.status==="failed"&&!r.output_url){
+    shown="";by("links").replaceChildren();by("warnings").textContent="";
+    by("screen").textContent=r.error?.includes("No connected component")?"照片之间缺少可验证的重叠，已拒绝拼接":"本次任务未生成全景";
+    by("hint").textContent="请检查输入照片";by("info").textContent="几何验收不适用 · 无成图";
+  }
   if(running)setTimeout(()=>poll().catch(error),1000);
   else{lock(false);by("go").textContent=r.status==="failed"?"重试":"重新拼接"}
 }

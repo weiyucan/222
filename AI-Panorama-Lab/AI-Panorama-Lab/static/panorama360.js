@@ -93,7 +93,7 @@ async function start() {
   const report = await response.json();
   if (dynamic) {
     if (!report.preview_url || report.mode==="normal") throw new Error("球面预览尚不可用，请返回项目查看进度或局部图。");
-    report.status=report.geometry_status;
+    report.status=report.validation?.state || "unverified";
     report.coverage=report.real_coverage;
     report.high_available=report.output_url!==report.preview_url;
     report.label=report.ai_repaired_ratio ? "AI 补全仅供展示 · 以下为实拍覆盖" : "实拍拼接";
@@ -103,11 +103,16 @@ async function start() {
     }
   }
   status.dataset.state = report.status;
-  const label = report.status === "accepted" ? "几何验收通过" : "诊断模式 · 几何未验收";
-  status.textContent = report.status === "partial" ? dynamic ? "柱面环拍 · 天顶及地底未覆盖 · 几何未验收" : "OpenCV 柱面水平环拍 · 天顶及地底未覆盖"
+  const label = dynamic ? (report.validation?.state==="failed" && report.validation.reasons?.length ? "几何验收未通过" : "几何未验证，仅供浏览")
+    : report.status === "accepted" ? "几何验收通过" : "诊断模式 · 几何未验收";
+  status.textContent = report.status === "partial" ? dynamic ? "柱面环拍 · 天顶及地底未覆盖 · "+label : "OpenCV 柱面水平环拍 · 天顶及地底未覆盖"
     : (report.label ? report.label + " · " : "") + label + "　|　ERP " + (report.coverage.pixel * 100).toFixed(2)
     + "%　|　球面积 " + (report.coverage.sphere * 100).toFixed(2)
     + "%　|　验证边 " + report.verified_edges;
+  if(dynamic && report.real_gaps){
+    const g=report.real_gaps;
+    if(g.zenith || g.nadir)status.textContent+=" · "+[g.zenith&&"天顶",g.nadir&&"地底"].filter(Boolean).join("、")+"有缺口";
+  }
   if (!gl) throw new Error("当前浏览器无法启用 WebGL");
   program = gl.createProgram();
   gl.attachShader(program, shader(gl.VERTEX_SHADER,
