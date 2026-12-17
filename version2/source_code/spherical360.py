@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import cv2
 import numpy as np
 
@@ -11,6 +13,8 @@ except ImportError:
 def estimate_camera_poses(
     images: list[np.ndarray],
     pano_confidence: float = 0.8,
+    *,
+    image_paths: list[Path] | None = None,
 ) -> tuple[list, float, list[np.ndarray]]:
     """用 OpenCV 估计每张图的相机姿态，并返回原图尺度的内参缩放量。"""
     stitcher = create_panorama_stitcher(pano_confidence)
@@ -20,6 +24,11 @@ def estimate_camera_poses(
     work_scale = stitcher.workScale()
     component = [int(index) for index in stitcher.component()]
     component_images = [images[index] for index in component]
+    print(f"参与图片索引（自然排序，从 0 开始）：{component}")
+    missing = sorted(set(range(len(images))) - set(component))
+    print("未连接图片：", [
+        (i, image_paths[i].name) if image_paths is not None else i for i in missing
+    ])
     if len(component_images) != len(images):
         print(
             f"球面匹配组件使用 {len(component_images)}/{len(images)} 张图片，"
@@ -33,6 +42,8 @@ def render_equirectangular(
     cameras: list,
     scale_up: float,
     output_height: int | None = None,
+    *,
+    mask_path: Path | None = None,
 ) -> np.ndarray:
     """把带有上下视角的原图投影到 2:1 等距柱状坐标。
 
@@ -58,7 +69,7 @@ def render_equirectangular(
     world_rays = np.stack(
         [
             np.cos(latitude_grid) * np.sin(longitude_grid),
-            np.sin(latitude_grid),
+            -np.sin(latitude_grid),  # 北纬为正，OpenCV 相机 Y 向下
             np.cos(latitude_grid) * np.cos(longitude_grid),
         ],
         axis=-1,
@@ -73,9 +84,8 @@ def render_equirectangular(
         camera_matrix = camera.K().astype(np.float32)
         camera_matrix[:2, :] *= scale_up
 
-        # R 将世界方向转换到相机方向；若输入相机坐标方向相反，
-        # 使用 R.T 的结果会在后续检查中暴露为覆盖率不足。
-        camera_rays = world_rays @ camera.R.T.astype(np.float32)
+        # OpenCV 正投影为 R @ K^-1 @ p。逆旋转 R.T @ world 改写为行向量。
+        camera_rays = world_rays @ camera.R.astype(np.float32)
         depth = camera_rays[..., 2]
         valid_depth = depth > 1e-4
         safe_depth = np.where(valid_depth, depth, 1.0)
@@ -119,7 +129,26 @@ def render_equirectangular(
     ).astype(np.uint8)
 
     coverage = float(np.mean(valid_output))
+    if mask_path is not None:
+        mask_path.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imencode(".png", valid_output.astype(np.uint8) * 255)[1].tofile(mask_path)
+        print(f"覆盖率 mask：{mask_path}")
+    # 按像素中心划分互斥区域，正前方为估计坐标系的 +Z。
+    middle = np.abs(latitudes) < np.pi / 4
+    sectors = ((np.arange(output_width) + 0.5) * 4 / output_width + 0.5).astype(int) % 4
+    for i, name in enumerate(("后", "左", "前", "右")):
+        region = valid_output[np.ix_(middle, sectors == i)]
+        if region.size:
+            print(f"{name}（纬度绝对值 < 45°）：{region.mean():.3%}")
+    for name, rows in (("上", latitudes >= np.pi / 4), ("下", latitudes <= -np.pi / 4)):
+        if rows.any():
+            print(f"{name}（纬度绝对值 ≥ 45°）：{valid_output[rows].mean():.3%}")
+    print(f"有效像素：{valid_output.sum()}/{valid_output.size}（{coverage:.4%}）")
     if coverage < 0.70:
+        if mask_path is not None:
+            rejected = mask_path.with_name(mask_path.stem + "_rejected.png")
+            cv2.imencode(".png", result)[1].tofile(rejected)
+            print(f"未通过覆盖率检查，仅供诊断：{rejected}")
         raise RuntimeError(
             f"球面覆盖率只有 {coverage:.1%}，无法生成可靠的上下左右全景。"
             "请补拍上方、下方以及四周方向的图片。"
@@ -131,6 +160,9 @@ def render_equirectangular(
 def stitch_spherical360(
     images: list[np.ndarray],
     output_height: int | None = None,
+    *,
+    image_paths: list[Path] | None = None,
+    mask_path: Path | None = None,
 ) -> np.ndarray:
     """拼接覆盖上下左右的图片，并输出 2:1 等距柱状全景图。"""
     if len(images) < 8:
@@ -142,12 +174,32 @@ def stitch_spherical360(
     cameras, scale_up, component_images = estimate_camera_poses(
         images,
         pano_confidence=0.5,
+        image_paths=image_paths,
     )
     return render_equirectangular(
         component_images,
         cameras,
         scale_up,
         output_height=output_height,
+        mask_path=mask_path,
     )
+
+
+if __name__ == "__main__":
+    # 原 CLI 仅传入像素数组。模块入口复用同一参数解析，额外保留路径信息。
+    from .image_stitching import parse_args
+    from .io_utils import load_image_paths, load_images
+
+    args = parse_args()
+    if args.mode != "spherical360":
+        raise SystemExit("请指定 --mode spherical360")
+    paths = load_image_paths(args.input)
+    result = stitch_spherical360(
+        load_images(paths), args.output_height, image_paths=paths,
+        mask_path=args.output.with_name(args.output.stem + "_mask.png"),
+    )
+    if not cv2.imwrite(str(args.output), result):
+        raise RuntimeError(f"无法写入输出文件：{args.output}")
+    print(f"拼接完成：{args.output}")
 
 
