@@ -32,3 +32,39 @@ queued → running → completed、partial、failed 或 cancelled。progress 为
 completed 仅代表计算完成。partial 可有有效局部图，也可能为高清失败后保留的预览。检查 error、warnings 和实际 dimensions。failed 或 cancelled 不得假定存在输出。客户端应显式显示几何未验收提示。不能将 pending_review 当作视觉验收通过。
 
 上限为每张 24 MiB、3600 万像素、项目 80 张和 9 亿像素，磁盘至少剩余 3 GiB。单工作线程，最多四个活动及排队任务。30 分钟为检查点限时，不保证立即终止外部程序。非法请求及忙碌项目返回 400，未找到返回 404，外层上传限制可返回 413，普通拼接资源忙返回 503。项目被占用时等待原任务终止再更改图片。
+
+## v1 字段与兼容性
+
+项目响应及原件行以[项目协议](project_schema.md)为准。GET /api/projects/{pid}/thumbnails/{image_id}.jpg 返回缩略图。GET /api/jobs/{jid}/{2048或4096}/{文件名} 仅支持 panorama.png、presentation.png、valid.png 和 ai_mask.png，资源必须实际存在。没有任意文件下载、三维训练或深度 HTTP 接口。
+
+“必”指当前版本在相应阶段发布，“可空”指允许 JSON null。旧任务缺少新证据时不得推断为通过或零缺口。— 表示没有默认值。
+
+|字段|类型|必需 / 可空|默认|含义与所属模块|示例|兼容要求|
+|---|---|---|---|---|---|---|
+|X-Group / X-Name|请求头字符串|可 / 否|panorama / image|项目上传用途 / URL 编码名称|reconstruction / sol1.jpg|每次一个组|
+|duplicate|布尔|可 / 否|缺失|上传响应复用标记|true|不写入清单|
+|mode → requested_mode|字符串|请求可、任务必 / 否|auto|全景请求模式|horizontal360|任务 mode 为实际模式，可降级|
+|resolution|整数|请求可、任务必 / 否|2048|全景目标档|4096|预览可先到|
+|ai_repair|布尔|请求可、任务必 / 否|false|全景补全请求|true|不保证执行|
+|profile|字符串|请求可、任务必 / 否|按张数和尺寸|全景搜索配置|quality|旧任务可缺|
+|project_id / job_id|字符串|任务必 / 否|UUID4.hex|项目 / 全景任务|aaaa… / bbbb…|不同的 32 位 hex|
+|status|字符串|任务必 / 否|queued|调度生命周期|completed|不表示视觉或几何通过|
+|progress / stage|整数 / 字符串|前必后可 / 否|0 / 缺失|调度百分比与阶段|60 / render|排队可无 stage|
+|input_count|整数|任务必 / 否|统计|任务全景输入数|2|不含仅三维原件|
+|error / warnings|字符串 / 字符串数组|可 / 否|缺失|调度错误 / 引擎提示|服务中断，请重试 / []|保留已有预览时也可有错误|
+|result_status / mode / backend|字符串|发布图时必 / 否|—|引擎结果、模式与后端|partial / normal / opencv|可与最终调度状态不同|
+|dimensions|整数对|发布图时必 / 否|—|全景输出宽高|[1491,815]|非原图尺寸|
+|used_images / excluded_images|字符串数组 / 对象数组|发布图时必 / 否|—|参与 ID / 排除行|["1111…"] / []|排除行含 image_id 和 reason|
+|preview_url|字符串|预览发布必 / 否|生成|全景预览|…/2048/panorama.png|可与 output_url 一致|
+|visual_status|字符串|有质量记录必 / 否|unavailable|引擎视觉复核|pending_review|有图仍待人工复核|
+|geometry_status|字符串|有质量记录必 / 否|rejected|历史几何标志|rejected|可能只表示未签发，不能统一判定失败|
+|validation.state / scope|字符串|有证据必 / 否|按结果|全景几何结论和范围|unverified / pre_render_pto|无注册输出为 not_applicable / none，hugin_camera_edges 仅逐边|
+|validation.reasons|字符串数组|有证据必 / 否|按证据|诊断原因|["no_project_signoff"]|无项目签发规则|
+|validation.logged / passing|对象|可 / 否|缺失|有记录图 / 通过图|{"edges":1,"sizes":[2],"isolates":0,"bridges":1}|无日志不补零|
+|verified_edges|整数|发布图时必 / 否|统计|引擎通过边数|0|非全局验收|
+|real_coverage.pixel / sphere|数值|发布图时必 / 后者是|实测 / null|全景有效画布 / 实拍球面比例|0.85 / 0.92|均为 0–1，仅球面有 sphere|
+|ai_repaired_ratio|数值|发布图时必 / 否|0|AI 修改球面积比|0.02|对应 ai_area_sphere，不加到实拍覆盖|
+|real_gaps|对象|可 / 是|null|ERP 原有效蒙版缺口|{"zenith":true,"nadir":false,…}|无蒙版或非完整 ERP 保持未知|
+|results|对象数组|结果列表必 / 否|[]|项目任务序列|[]|按 jobs 顺序，非最新成图指针|
+
+projection、original_url、output_url、valid_mask_url 和 ai_mask_url 与项目快照同义。旧 job 查询可按本地 result.json 和蒙版补算显示字段，不改写存档。项目没有单独的 status。reconstruction.status 仅表示三维占位，不反映任务或项目整体进度。

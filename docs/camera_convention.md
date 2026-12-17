@@ -13,3 +13,22 @@ Hugin 的 PTO 是显示投影依据。panorama_orientation 为 Hugin 的 yaw、p
 未经独立重建时 R、t、pose_transform_direction 为空，pose_valid、translation_valid 为 false，scale_state 为 unknown。下游以自己的清单保存真实外参，推荐右手相机坐标 x 右、y 下、z 前，T_camera_from_world 定义为 Xc = R Xw + t，相机中心 Cw = −Rᵀt。尺度标 relative，或有实测基准时标 metric 并给单位。不要填零平移或把全景旋转写成真值。
 
 只通过 project_views(manifest, group) 读取指定用途的 original_rgb。深度估计、SfM、3DGS 各自维护相机解和输出目录。全景、插值、网格变形、AI 修补及其蒙版都不能进入训练原图集合。
+
+## 引擎 images.json 字段
+
+[管线写入点](../version2/experiments/stage7/pipeline.py) 中 estimated_camera、generate_panorama 生成以下记录。下表除特别注明外均在 images[]。必需性针对新写出的引擎记录，“空”指 null。旧记录缺失参数一律按未知处理，严禁补造位姿。原件 ID、来源和转正尺寸语义见[项目协议](project_schema.md)。引擎 original_path 可能指本机任务副本，不能代替项目相对路径。
+
+|字段|类型|必需 / 可空|默认|意义与所属模块|示例|兼容要求|
+|---|---|---|---|---|---|---|
+|encoded_size|整数对|解码成功必 / 否|实测|扫描原编码宽高|[867,1300]|EXIF 转正前|
+|validity|字符串|必 / 否|按处理结果|管线记录状态|stitched|不授权共享用途|
+|intrinsics|对象|可 / 是|null|Hugin 投影、hfov_degrees、shift_and_shear|{"projection_id":0,…}|估计值，非标定|
+|intrinsics.nominal_pinhole_K / K|3×3 数组|前者可、后者必 / 后者是|缺失 / null|Hugin 名义内参|[[800,0,639.5],[0,800,359.5],[0,0,1]]|仅受支持的针孔模型|
+|distortion|对象|可 / 是|null|Hugin 径向参数|{"model":"hugin_panotools_radial",…}|不得直接按 Brown 解读|
+|parameter_source|字符串|必 / 是|null|内参来源|hugin_estimate|缺失不视为实测|
+|panorama_orientation|对象|可 / 否|缺失|Hugin 展示角|{"yaw":15,"pitch":0,"roll":0,…}|度，display_only_rotation|
+|render_camera.K / render_camera.R|3×3 数组|可 / 否|缺失|OpenCV 展示内参和旋转|单位旋转矩阵等|direction 为 camera_to_panorama|
+|R / t|预留矩阵 / 向量|必 / 是|null|独立三维真值未提供|null|不能套用展示旋转|
+|pose_valid / translation_valid|布尔|必 / 否|false|三维位姿 / 平移有效标志|false|未验不得使用|
+|scale_state|字符串|必 / 否|unknown|三维尺度状态|unknown|relative 和 metric 属下游约定|
+|顶层 pose_transform_direction|预留字符串|必 / 是|null|三维变换方向|null|T_camera_from_world 仅为下游建议|

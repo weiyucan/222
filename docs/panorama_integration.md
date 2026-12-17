@@ -25,22 +25,23 @@ result = generate_panorama(input_dir, output_dir, mode="auto", resolution=2048,
 
 可配置 hugin_bin、feature_cache、feature_side、neighbors、lama_weights、cpu_threads、progress(stage)、checkpoint()。local_mesh 尚无通用自动实现，开启时明确报错。自动选择按匹配连通分量、方位空隙和俯仰跨度估计。水平模式检查相邻和闭环，证据不足退回局部。普通图优先 OpenCV，长边为上限。Hugin 为每组有重叠的输入单独估计相机、生成 PTO 并做留出检查。球面使用完整 2:1 ERP。自动模式无法保证选择正确，尤其是重复纹理、近景视差和缺层。保留 4 px 工作尺度对照，局部通过不代表全局几何通过。仅在极区覆盖条件满足时运行 LaMa。
 
-## HTTP 协议
+## HTTP 与共享协议
 
-所有 POST 需 X-Panorama: 1，非空请求体，使用同源请求。每个任务只读取 panorama 分组。项目最多 80 张、9 亿像素，每张最多 24 MiB、3600 万像素，磁盘至少剩余 3 GiB。单工作线程，最多四个活动或排队任务。取消在阶段、图对或外部命令的检查点生效，正在执行的原生运算不会被强杀。
+请求头、任务状态、限额与地址统一见 [HTTP 合同](api_contract.md)。三维接入从[双人联调手册](TEAM_INTEGRATION.md)开始。新环境使用[安装说明](panorama_setup.md)，上面的阶段启动脚本仅用于已准备历史依赖的机器。
 
-| 方法与路径 | 传输 |
-|---|---|
-| POST /api/projects | 空 JSON 对象，返回 project_id |
-| POST /api/projects/{id}/images | 每次一张原始二进制，X-Name 为 URL 编码名称，X-Group 指定用途 |
-| GET /api/projects/{id} | 清单和缩略图相对地址 |
-| POST /api/projects/{id}/remove | JSON 含 image_id |
-| POST /api/projects/{id}/panorama | JSON 含 mode、resolution、ai_repair，返回 job_id |
-| GET /api/jobs/{id} | 阶段、进度、参与与排除 ID、实拍覆盖、AI 面积、几何和展示状态、耗时、下载地址 |
-| POST /api/jobs/{id}/cancel | 空 JSON 对象。重试创建新任务 |
-| GET /api/projects/{id}/results | 所有任务记录 |
-| GET /panorama360?job={id} | 柱面和球面动态查看器，普通图在空间页缩放 |
+## Stage 7C 只读联调
 
-completed 表示计算完成，partial 表示子集、缺口或降级。先读取 status，再检查 geometry_status、visual_status、warnings。几何尚未全局重验时保持 rejected。进度为阶段估算。资源字段为输出字节与可选的工作进程内存采样，不包含子进程峰值。
+读取 [项目样例](project_stage7c.example.json) 和 [数据协议](project_schema.md)。`GET /api/projects/{id}` 提供清单，`GET /api/projects/{id}/results` 和 `GET /api/jobs/{job_id}` 提供任务。旧清单可按 jobs 查询，已有任务可从本地结果和真实蒙版只读补算证据，服务不改写旧文件。
 
-共享数据见 project_schema.md。使用 version2.experiments.stage7.integration 的 project_views 和 RGBConsumer 为深度及重建工具提供独立适配入口。调用方自行提供实现，向项目对应子目录写结果。三维代码保持独立。
+```python
+from pathlib import Path
+from version2.experiments.stage7.integration import project_summary, project_views
+
+manifest = Path(project_dir) / "manifest.json"
+display = project_summary(manifest)
+originals = project_views(manifest, "reconstruction")
+```
+
+三维侧只消费明确分到 reconstruction 组、原图目录和哈希都通过检查的 original_rgb。未分组时返回空序列。独立运行 SfM 并估计内参、外参、尺度。全景参数只服务于展示，无法提供相机平移或尺度真值。禁止递归扫描全景输出、AI 展示图或蒙版作为 3DGS 训练输入。
+
+任务状态、展示复核、几何证据、实拍覆盖、AI 面积分别读取。validation.state 为 unverified 时仅浏览，not_applicable 表示无注册成图。scope 为 hugin_camera_edges 时只有逐边证据，pre_render_pto 表示前序工程与最终 OpenCV 成图参数不同。logged 和 passing 各含边数、分量大小、孤立点和桥边数量。没有项目级签发规则。零通过边只提示复核。Stage 7C 的跨分量追加验证为独立离线实验，不写回原任务。
