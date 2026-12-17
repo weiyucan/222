@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "project_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "images": [
+    {
+      "image_id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "source": "original_rgb",
+      "groups": [
+        "panorama",
+        "reconstruction"
+      ],
+      "original_path": "images/1111111111111111111111111111111111111111111111111111111111111111.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "exif_orientation": 1
+    },
+    {
+      "image_id": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "original_rgb",
+      "groups": [
+        "panorama",
+        "reconstruction"
+      ],
+      "original_path": "images/2222222222222222222222222222222222222222222222222222222222222222.jpg",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "exif_orientation": 1
+    }
+  ],
+  "jobs": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "panorama": {
+    "job_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "width_request": 2048,
+    "projection": "equirectangular",
+    "used_images": [
+      "1111111111111111111111111111111111111111111111111111111111111111",
+      "2222222222222222222222222222222222222222222222222222222222222222"
+    ],
+    "output_url": "/api/jobs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/2048/panorama.png",
+    "original_url": "/api/jobs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/2048/panorama.png",
+    "valid_mask_url": "/api/jobs/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/2048/valid.png",
+    "ai_mask_url": null,
+    "validation": {
+      "state": "unverified",
+      "scope": "hugin_camera_edges",
+      "reasons": [
+        "no_project_signoff"
+      ]
+    },
+    "geometry_status": "rejected",
+    "visual_status": "pending_review",
+    "eligible_for_sfm": false
+  },
+  "reconstruction": {
+    "status": "not_generated"
+  }
+}
