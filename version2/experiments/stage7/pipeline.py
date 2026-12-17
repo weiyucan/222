@@ -150,30 +150,38 @@ def pair_candidates(items, neighbors):
     return sorted(pairs)
 
 
-def match_pair(a,b,bf):
+def match_pair(a,b,bf,trace=None):
     def ratio(x,y):
         return {m.queryIdx:m.trainIdx for m,n in bf.knnMatch(x,y,k=2) if m.distance<.75*n.distance}
     p=ratio(a["desc"],b["desc"])
     q=ratio(b["desc"],a["desc"])
     pairs=[(i,j) for i,j in p.items() if q.get(j)==i]
+    if trace is not None:
+        trace.update(mutual=len(pairs),reason="mutual_lt16")
     if len(pairs)<16:
         return None
     i,j=np.asarray(pairs).T
     u,v=a["points"][i],b["points"][j]
-    return split_fit(a,b,u,v,a["feature_size"],b["feature_size"])
+    return split_fit(a,b,u,v,a["feature_size"],b["feature_size"],trace)
 
 
-def split_fit(a,b,u,v,shape_a,shape_b):
+def split_fit(a,b,u,v,shape_a,shape_b,trace=None):
     if len(u)<16:
         return None
     tiles=(u/np.array(shape_a)*8).astype(int)
     test=(tiles[:,0]+2*tiles[:,1])%4==0
+    if trace is not None:
+        trace.update(hold=int(test.sum()),train=int((~test).sum()),reason="split_support")
     if test.sum()<5 or (~test).sum()<12:
         return None
     _,inliers=cv2.findHomography(u[~test],v[~test],cv2.RANSAC,3.0)
+    if trace is not None:
+        trace.update(inliers=0 if inliers is None else int(inliers.sum()),reason="inliers_lt10")
     if inliers is None or int(inliers.sum())<10:
         return None
     keep=inliers.ravel().astype(bool)
+    if trace is not None:
+        trace.update(reason="inlier_ratio_lt45pct" if keep.mean()<.45 else "matched")
     if keep.mean()<.45:
         return None
     train=[]
@@ -209,6 +217,8 @@ def retry_difficult_pairs(matching, candidates, usable, settings):
         return 0
     infer=settings.get("matcher") or settings.get("matcher_factory",load_matcher)("aliked",settings.get("device","cpu"),1024,offline=True)
     for i,j in few[:limit]:
+        if "retry_trace" in settings:
+            settings["retry_trace"].append((i,j))
         settings.get("checkpoint",lambda:None)()
         a,b=usable[i],usable[j]
         u,v,_=infer(a["image_id"],b["image_id"],Path(a["render_path"]),Path(b["render_path"]),1024)
@@ -495,6 +505,8 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
         if not valid.any():
             raise ValueError("No valid projected pixels")
         out["dimensions"]=[int(arr.shape[1]),int(arr.shape[0])]
+        from version2.panorama_engine.evidence import gaps
+        out["real_gaps"]=gaps(valid,chosen)
         if chosen!="normal":
             out["missing_sectors"]=[dict(yaw=[-180+30*j,-150+30*j],band=band)
                 for band,strip in zip(("upper","middle","lower"),np.array_split(valid,3))
@@ -541,6 +553,9 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
     except (OSError,ValueError,RuntimeError,cv2.error,subprocess.TimeoutExpired) as error:
         out["issues"].append(str(error))
         out["suggestions"]=["Check image overlap and exposure, input paths, and the Hugin binary directory."]
+    from version2.panorama_engine.evidence import validation
+    rows=json.loads((root/"heldout.json").read_text(encoding="utf-8")) if out["status"]!="failed" else None
+    out["validation"]=validation(out,rows)
     image_records=[{k:v for k,v in r.items() if k not in {"points","desc","hist"}} for r in items]
     project_id=config.get("project_id") or hashlib.sha256(
         "\n".join(sorted({r["image_id"] for r in items})).encode()).hexdigest()[:24]
