@@ -10,7 +10,7 @@ import random
 import subprocess
 import time
 from contextlib import contextmanager
-from importlib.metadata import version
+from importlib.metadata import version, PackageNotFoundError
 from pathlib import Path
 from unittest.mock import patch
 
@@ -40,6 +40,15 @@ def _sha(path):
 
 
 def source_version():
+    for package in ("opencv-python", "opencv-python-headless", "opencv-contrib-python",
+                    "opencv-contrib-python-headless"):
+        try:
+            opencv = {package: version(package)}
+            break
+        except PackageNotFoundError:
+            continue
+    else:
+        opencv = {"cv2": cv2.__version__}
     files = sorted(ROOT.glob("panorama_stitching/*.py"))
     files.extend(
         ROOT / "scripts" / name
@@ -70,7 +79,7 @@ def source_version():
         "file_sha256": hashes,
         "python": platform.python_version(),
         "os": platform.platform(),
-        "dependencies": {name: version(name) for name in ("opencv-python", "numpy", "pillow")},
+        "dependencies": {**opencv, "numpy": version("numpy"), "pillow": version("pillow")},
     }
 
 
