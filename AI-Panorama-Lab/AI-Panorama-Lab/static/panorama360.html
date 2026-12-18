@@ -28,7 +28,14 @@
       <button type="button" data-scene="floor">地面</button>
       <button type="button" data-scene="seam">首尾接缝</button>
     </nav>
+    <nav id="compare" hidden aria-label="同视角对照">
+      <button data-version="original">原始拼接</button>
+      <button data-version="optimized">视觉优化</button>
+      <button data-version="presentation">AI 补全</button>
+      <button id="crop-pair">对比当前视野</button>
+    </nav>
     <canvas id="sphere" aria-label="球面全景预览" tabindex="0"></canvas>
+    <canvas id="pair" hidden style="height:auto;display:none" aria-label="左原始拼接，右视觉优化"></canvas>
     <footer>
       <p id="view-state">拖拽旋转 · 滚轮缩放</p>
       <button id="reset" type="button">重置视角</button>

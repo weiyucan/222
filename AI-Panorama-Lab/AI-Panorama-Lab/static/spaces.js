@@ -9,7 +9,7 @@ async function api(url,data,headers={}) {
 }
 function lock(value){
   busy=value;
-  for(const key of ["create","files","mode","size","ai"]) by(key).disabled=value;
+  for(const key of ["create","files","mode","size","ai","quality","mesh","smart","gain"]) by(key).disabled=value;
   by("go").disabled=value||count<2;
   by("cancel").disabled=!value||!job;
   for(const b of by("list").querySelectorAll("button")) b.disabled=value;
@@ -39,7 +39,7 @@ async function init(){
     history.replaceState(null,"","/spaces?project="+pid);
   }
   const data=await refresh();
-  if(data.jobs.length){job=data.jobs.at(-1);lock(true);await poll()}
+  if(data.jobs.length){job=data.jobs.at(-1);lock(true);await poll(true)}
 }
 by("create").onclick=()=>location.assign("/spaces");
 async function upload(files){
@@ -66,6 +66,26 @@ for(const evt of ["dragover","dragleave","drop"])by("drop").addEventListener(evt
   e.preventDefault();by("drop").classList.toggle("active",evt==="dragover");
   if(evt==="drop")upload([...e.dataTransfer.files]).catch(error);
 });
+function diagnosticText(d){
+  const reason={time_budget:"达到时间上限",pair_budget:"用完图对预算",no_candidates:"没有可用的新图对",
+    already_redundant:"通过图已连通且无桥边",no_remaining_cut:"已无可补充的薄弱连接",
+    zero_budget:"图对预算为零",disabled:"未开启"};
+  const lines=[reason[d.termination_reason]||"补充验证未完整执行，保留已有证据"];
+  if(d.before&&d.after){
+    const a=d.before.passing,b=d.after.passing;
+    lines.push("基础记录 "+d.before.logged.edges+" 对，通过 "+a.edges+" 对",
+      "候选 "+d.candidate_count+" 对，尝试 "+d.attempted_pairs+" 对，新增记录 "+d.logged_pairs+" 对，通过 "+d.passed_pairs+" 对",
+      "记录图分量 "+d.before.logged.component_count+" → "+d.after.logged.component_count+
+      "　通过图分量 "+a.component_count+" → "+b.component_count,
+      "最大通过分量 "+b.largest+" / "+b.nodes+"　桥边 "+a.bridges.length+" → "+b.bridges.length+
+      "　关节点 "+b.articulation_points.length,
+      "孤立照片 ID 前缀　"+(b.isolated.map(x=>x.slice(0,10)).join("、")||"无"));
+  }
+  if(d.reused)lines.push("沿用同一相机快照的预览证据，未重复验证");
+  else if(d.elapsed_seconds!=null)lines.push("补充耗时 "+d.elapsed_seconds.toFixed(2)+" 秒");
+  lines.push("仅为固定全景相机的边级证据，未进行项目级签发。");
+  return lines.join("\n");
+}
 function display(r){
   if(!r.output_url||shown===r.output_url)return;
   shown=r.output_url;
@@ -84,7 +104,7 @@ function display(r){
   by("screen").replaceChildren(view);
   by("hint").textContent=flat?"拖动 · 滚轮缩放 · 双击重置":"拖动环视 · 滚轮缩放";
   by("links").replaceChildren();
-  for(const [name,url] of [["下载 "+r.dimensions.join(" × "),shown],["补全前拼接图",r.ai_mask_url&&r.original_url],["AI 蒙版",r.ai_mask_url],["有效蒙版",r.valid_mask_url],["独立查看",view.src],["复核原始拼接",r.original_url]]){
+  for(const [name,url] of [["下载 "+r.dimensions.join(" × "),shown],["补全前拼接图",r.ai_mask_url&&(r.optimized_url||r.original_url)],["AI 蒙版",r.ai_mask_url],["有效蒙版",r.valid_mask_url],["独立查看",view.src],["复核原始拼接",r.original_url]]){
     if(!url)continue;
     const a=document.createElement("a");a.href=url;a.textContent=name;
     if(name==="独立查看"||name==="复核原始拼接")a.target="_blank";else a.download=name+".png";
@@ -95,6 +115,14 @@ function display(r){
   const visual=({pending_review:"待复核",failed:"复核未通过",passed:"复核通过",partial:"部分可用"})[r.visual_status]||"待复核";
   const geometry=v?.state==="failed"&&v.reasons?.length?"几何验收未通过":"几何未验证，仅供浏览";
   const messages=[];
+  const opt=r.visual_optimization;
+  if(opt)messages.push((opt.applied?"已视觉优化":"已保留原始拼接")+" · 局部校正"+(opt.mesh_applied?"已采用":"未采用")+" · "+opt.elapsed.toFixed(1)+" 秒"+(opt.reason?" · 回退原因 "+opt.reason:""));
+  const d=r.adaptive_validation;
+  by("geometry").hidden=!d;
+  by("diagnostics").textContent=d?diagnosticText(d):"";
+  if(d?.after?.passing.component_count>1)messages.push("建议在相邻视角间加拍有清晰纹理的重叠照片");
+  else if(d?.after?.passing.bridges.length)messages.push("部分视角仅靠单条连接，建议补拍交叉视角");
+  if(g?.zenith||g?.nadir)messages.push("请补拍缺失极区并与相邻层保持重叠");
   if(g){
     const caps=[g.zenith&&"天顶",g.nadir&&"地底"].filter(Boolean);
     messages.push((caps.length?caps.join("、")+"有缺口":"无极区缺口")+" · 实拍球面缺失 "+(100*g.sphere_missing).toFixed(4)+"%");
@@ -110,24 +138,38 @@ function display(r){
   by("info").textContent=[r.backend,r.mode,"使用 "+r.used_images.length+"/"+r.input_count+" 张",(coverage.sphere==null?"画布":"实拍球面")+"覆盖 "+((coverage.sphere??coverage.pixel)*100).toFixed(2)+"%",geometry,"视觉"+visual,"AI 补全 "+(100*(r.ai_repaired_ratio||0)).toFixed(2)+"%"].join(" · ");
   by("warnings").textContent=messages.concat((r.warnings||[]).map(x=>translations[x]??x)).filter(Boolean).join(" · ");
 }
-async function poll(){
+async function poll(restore=false){
   const r=await api("/api/jobs/"+job);
+  if(restore && r.visual_options){
+    by("quality").value="quality";
+    by("enhancement").hidden=false;
+    by("mesh").checked=r.visual_options.local_mesh;
+    by("smart").checked=r.visual_options.seam_strategy==="adaptive";
+    by("gain").checked=r.visual_options.exposure_compensation;
+    by("ai").checked=!!r.ai_repair;
+    by("mode").value=r.requested_mode;
+    by("size").value=String(r.resolution);
+  }
   const labels={queued:"排队中",scan:"检查照片",match:"匹配图像",solve:"估计姿态",render:"投影与融合",repair:"补全极区",completed:"生成完成",partial:"部分完成",failed:"生成失败",cancelled:"已取消"};
   const running=["queued","running"].includes(r.status);
   by("bar").value=r.progress;
   by("message").textContent=(r.current_width && running ? r.current_width+" px · " : "")+(labels[r.stage]||labels[r.status]||r.status)+" · "+r.progress+"%"+(r.error?"　"+r.error:"");
   display(r);
   if(r.status==="failed"&&!r.output_url){
-    shown="";by("links").replaceChildren();by("warnings").textContent="";
+    by("geometry").hidden=true;shown="";by("links").replaceChildren();by("warnings").textContent="";
     by("screen").textContent=r.error?.includes("No connected component")?"照片之间缺少可验证的重叠，已拒绝拼接":"本次任务未生成全景";
     by("hint").textContent="请检查输入照片";by("info").textContent="几何验收不适用 · 无成图";
   }
   if(running)setTimeout(()=>poll().catch(error),1000);
   else{lock(false);by("go").textContent=r.status==="failed"?"重试":"重新拼接"}
 }
+by("quality").onchange=()=>{by("enhancement").hidden=by("quality").value!=="quality"};
 by("go").onclick=async()=>{
   try{job=null;lock(true);by("warnings").textContent="";
-    const r=await api(base()+"/panorama",{mode:by("mode").value,resolution:Number(by("size").value),ai_repair:by("ai").checked});
+    const q=by("quality").value;
+    const r=await api(base()+"/panorama",{mode:by("mode").value,resolution:Number(by("size").value),ai_repair:by("ai").checked,
+      profile:q==="standard"?"quality":"fast",visual_optimization:q==="quality"?"quality":"off",
+      local_mesh:by("mesh").checked,smart_seam:by("smart").checked,exposure_compensation:by("gain").checked});
     job=r.job_id;lock(true);await poll();
   }catch(e){error(e)}
 };

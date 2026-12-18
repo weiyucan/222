@@ -14,19 +14,28 @@ def graph(nodes, edges):
             adj[b].add(a)
     seen, low, groups, bridges = {}, {}, [], []
 
+    cuts = set()
+
     def visit(i, parent, group):
+        children = 0
         seen[i] = low[i] = len(seen)
         group.append(i)
         for j in sorted(adj[i]):
             if j == parent:
                 continue
             if j not in seen:
+                children += 1
                 visit(j, i, group)
+                if parent is not None and low[j] >= seen[i]:
+                    cuts.add(i)
                 low[i] = min(low[i], low[j])
                 if low[j] > seen[i]:
                     bridges.append(sorted((i, j)))
             else:
                 low[i] = min(low[i], seen[j])
+
+        if parent is None and children > 1:
+            cuts.add(i)
 
     for i in sorted(adj):
         if i not in seen:
@@ -34,7 +43,11 @@ def graph(nodes, edges):
             visit(i, None, group)
             groups.append(sorted(group))
     groups.sort(key=lambda g: (-len(g), g))
-    return dict(nodes=len(adj), edges=sum(map(len, adj.values())) // 2,
+    edges = sum(map(len, adj.values())) // 2
+    largest = len(groups[0]) if groups else 0
+    return dict(nodes=len(adj), edges=edges, component_count=len(groups), largest=largest,
+                largest_ratio=largest/max(len(adj), 1), articulation_points=sorted(cuts),
+                cycle_rank=edges-len(adj)+len(groups),
                 sizes=list(map(len, groups)), components=groups,
                 isolated=sorted(i for i in adj if not adj[i]), bridges=sorted(bridges))
 

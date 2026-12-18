@@ -73,3 +73,7 @@ images.json 的图像坐标是 EXIF 转正后的像素中心，向右、向下�
 ## 数据边界
 
 只有 manifest.json 中 source 等于 original_rgb 且 groups 包含对应用途的原件可送入三维或深度模块。不要递归扫描 panorama 目录收集训练图片。AI 图、局部网格修复和重映射图不得用于 SfM、3DGS、真值或几何验收。上传者自行混入的生成图无法凭像素可靠识别，导入时须保证原件来源。
+
+## Stage 7D.1 · v1 兼容扩展
+
+`manifest.json` 的 panorama 可带 [adaptive_validation 摘要](api_contract.md)。共享原件、分组、三维与深度目录无变更。任务目录 `heldout.json` 始终保存基础记录。若补充取证成功写盘，result.json 的 files.adaptive_validation 指向 `adaptive_validation.json`，adaptive_sha256 为该文件字节摘要。详情包含相机与基础日志绑定信息、已调度 ID 对、候选分项、每轮排名、尝试理由、双向统计、执行时间及图结构。失败前未生成的字段可缺失。拒绝跨模型或不匹配快照继承补充证据。旧结果缺少新文件时继续使用基础记录，不补写旧目录。

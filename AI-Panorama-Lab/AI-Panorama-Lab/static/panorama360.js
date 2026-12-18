@@ -144,13 +144,17 @@ async function start() {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  let mode = "presentation";
+  let mode = dynamic && report.preview_optimized_url && !report.ai_mask_url ? "optimized" : "presentation";
+  function sources(hd) {
+    return hd ? {original:report.original_url,optimized:report.optimized_url,presentation:report.ai_mask_url&&report.output_url}
+      : {original:report.preview_original_url,optimized:report.preview_optimized_url,presentation:!report.high_available&&report.ai_mask_url&&report.preview_url};
+  }
   let high = false;
   let upload = 0;
   async function texture(useHigh, version = mode) {
     const request = ++upload;
     const image = new Image();
-    image.src = dynamic ? (useHigh ? report.output_url : report.preview_url) : "/panorama360/image" + query + (useHigh ? "&detail=high" : "")
+    image.src = dynamic ? (sources(useHigh)[version] || (useHigh ? report.output_url : report.preview_url)) : "/panorama360/image" + query + (useHigh ? "&detail=high" : "")
       + (stage7 ? "&mode=" + version : "");
     await image.decode();
     if (request !== upload) return false;
@@ -160,9 +164,39 @@ async function start() {
     render();
     canvas.dataset.ready = "true";
     canvas.dataset.textureWidth = String(image.width);
+    if(dynamic && report.preview_original_url){
+      const nav=document.querySelector("#compare"), urls=sources(useHigh);
+      nav.hidden=!urls.optimized&&!urls.presentation;
+      mode=urls[version]?version:urls.presentation?"presentation":urls.optimized?"optimized":"original";
+      canvas.dataset.version=mode;
+      for(const b of nav.querySelectorAll("[data-version]")){
+        b.hidden=!urls[b.dataset.version];
+        b.setAttribute("aria-pressed",String(mode===b.dataset.version));
+        b.onclick=()=>texture(high,b.dataset.version).catch(e=>status.textContent=e.message);
+      }
+      document.querySelector("#crop-pair").hidden=!urls.optimized;
+    }
     return true;
   }
   await texture(false);
+  if(dynamic && report.preview_original_url){
+    const button=document.querySelector("#crop-pair"), pair=document.querySelector("#pair");
+    button.onclick=async()=>{
+      if(!pair.hidden){pair.hidden=true;pair.style.display="none";button.textContent="对比当前视野";return}
+      const saved=mode;
+      button.disabled=true;
+      try{
+        pair.width=canvas.width*2;pair.height=canvas.height;
+        const ctx=pair.getContext("2d");
+        for(const [i,v] of ["original","optimized"].entries()){
+          if(!await texture(high,v))return;
+          render();ctx.drawImage(canvas,i*canvas.width,0);
+        }
+        pair.hidden=false;pair.style.display="block";button.textContent="收起对照 · 左原始 / 右优化";
+      }catch(e){status.textContent=e.message}
+      finally{button.disabled=false;await texture(high,saved)}
+    };
+  }
   if (stage7) {
     const tools = document.querySelector("#stage7-tools");
     tools.hidden = false;

@@ -324,8 +324,9 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
     try:
         progress=config.get("progress",lambda n:None)
         progress("scan")
-        if config.get("local_mesh"):
-            raise ValueError("Automatic mesh correction unavailable. Use a separate reviewed scene configuration.")
+        visual=config.get("visual_optimization","off")
+        if visual not in ("off","auto","quality") or config.get("seam_strategy","adaptive") not in ("original","graphcut","adaptive"):
+            raise ValueError("Invalid visual optimization settings")
         reuse=config.get("reuse_preview")
         if reuse:
             preview=Path(reuse).resolve()
@@ -491,14 +492,17 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
                 run_tool(root,config,"hugin_executor",["--stitching",f"--prefix={root/'panorama'}",pto])
         except RuntimeError:
             failed_log=root/"hugin_executor.log"
-            if "excessive image overlap" not in failed_log.read_text(encoding="utf-8"):
+            log=failed_log.read_text(encoding="utf-8")
+            no_seam=visual!="off" and "failed to detect any seam" in log and "mask is entirely black" in log
+            if "excessive image overlap" not in log and not no_seam:
                 raise
             shutil.copyfile(failed_log,root/"enblend_failure.log")
             fallback=root/"panorama_internal.pto"
             run_tool(root,config,"pano_modify",["--blender=INTERNAL",f"--output={fallback}",pto])
             run_tool(root,config,"hugin_executor",["--stitching",f"--prefix={root/'panorama'}",fallback])
             pto=fallback
-            out["issues"].append("Enblend rejected excessive overlap. Internal blending generated a diagnostic preview.")
+            out["issues"].append("Enblend returned an empty seam. Internal blending generated a diagnostic preview."
+                if no_seam else "Enblend rejected excessive overlap. Internal blending generated a diagnostic preview.")
         with Image.open(root/"panorama.png") as im:
             arr=np.asarray(im.convert("RGBA"))
         valid=arr[:,:,3]>0
@@ -527,6 +531,9 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
         if ai_repair and chosen!="spherical360":
             out["issues"].append("LaMa is available only for spherical polar gaps.")
         out["timings"]["render"]=perf_counter()-start
+        if visual!="off":
+            from version2.panorama_engine.visual import enhance
+            arr=enhance(root,pto,out,arr,config,run_tool)
         if ai_repair and chosen=="spherical360" and not valid.all():
             start=perf_counter()
             progress("repair")
@@ -555,6 +562,15 @@ def generate_panorama(input_dir,output_dir,mode="auto",resolution=4096,ai_repair
         out["suggestions"]=["Check image overlap and exposure, input paths, and the Hugin binary directory."]
     from version2.panorama_engine.evidence import validation
     rows=json.loads((root/"heldout.json").read_text(encoding="utf-8")) if out["status"]!="failed" else None
+    if rows is not None and out.get("backend")=="hugin" and chosen=="spherical360":
+        from version2.panorama_engine.adaptive_validation import attach
+        def timed_tool(name,args,timeout,**kwargs):
+            opts = dict(config,tool_timeout=min(timeout,config.get("tool_timeout",900)))
+            return run_tool(root,opts,name,args,**kwargs)
+        scheduled = [] if reuse else [(usable[i]["image_id"],usable[j]["image_id"]) for i,j in candidates]
+        out["verified_edges"] = sum(r["passed"] for r in rows)
+        rows = attach(root,out,participants,scheduled,rows,config,preview if reuse else None,
+                      timed_tool,lambda a,b,trace: match_pair(a,b,bf,trace))
     out["validation"]=validation(out,rows)
     image_records=[{k:v for k,v in r.items() if k not in {"points","desc","hist"}} for r in items]
     project_id=config.get("project_id") or hashlib.sha256(

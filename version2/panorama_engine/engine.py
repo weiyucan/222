@@ -22,7 +22,12 @@ def generate_panorama(input_dir, output_dir, mode="auto", resolution=2048, ai_re
     if not isinstance(resolution,int) or not 512<=resolution<=8192:
         raise ValueError("Resolution must be an even width between 512 and 8192")
     options=dict(config or {})
+    options.setdefault("visual_optimization","off")
+    options.setdefault("local_mesh",options["visual_optimization"]=="quality")
     options.setdefault("strategy","adaptive")
+    options.setdefault("adaptive_validation",True)
+    options.setdefault("validation_pair_budget",12)
+    options.setdefault("validation_time_budget_seconds",30)
     if mode=="horizontal360":
         options.setdefault("feature_side",1500)
         options.setdefault("neighbors",9)

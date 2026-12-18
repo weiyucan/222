@@ -32,3 +32,9 @@ Hugin 的 PTO 是显示投影依据。panorama_orientation 为 Hugin 的 yaw、p
 |pose_valid / translation_valid|布尔|必 / 否|false|三维位姿 / 平移有效标志|false|未验不得使用|
 |scale_state|字符串|必 / 否|unknown|三维尺度状态|unknown|relative 和 metric 属下游约定|
 |顶层 pose_transform_direction|预留字符串|必 / 是|null|三维变换方向|null|T_camera_from_world 仅为下游建议|
+
+## Stage 7D.1 固定相机诊断
+
+图节点按 image_id 标识。无向边按两个 ID 的字典序规范化，再映射到最终 PTO 的图像行索引。将每张图全部 t0 控制点建树，任一端在该图任意求解点 12 原图像素以内（含边界）就排除该留出对应。与基础批量验证一致，剩余点按目标图宽归一至 1500，投影无效计入超差。每方向样本数至少 9，误差大于 4 的比例不超过 25%。保留原有 sample_count 口径，无效投影不会从分母中删除。旧 classic 基础检查没有全局控制点邻域排除，补充边仍执行该排除。
+
+球面足迹由最终 PTO 在 96×48 等球面积格中心反投影得到。验证调度使用图结构和已有测量结果，属于内部诊断。不能将其当作独立盲测、三维位姿真值或项目级验收。OpenCV 渲染的前序 PTO 证据不进入此流程。

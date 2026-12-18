@@ -121,6 +121,7 @@ def quality_fields(dest,r):
             if match:
                 projection={"0":"rectilinear","1":"cylindrical","2":"equirectangular"}.get(match[1])
     return dict(validation=evidence,real_gaps=missing,projection=projection,
+                adaptive_validation=r.get("adaptive_validation"),
                 geometry_status=r["geometry_status"],visual_status=r["visual_status"])
 
 
@@ -143,6 +144,11 @@ def record_panorama(folder,jid,width,public):
         manifest["panorama"]={k:public[k] for k in (
             "projection","original_url","output_url","valid_mask_url","ai_mask_url",
             "validation","geometry_status","visual_status","used_images")}
+        if public.get("adaptive_validation") is not None:
+            manifest["panorama"]["adaptive_validation"]=public["adaptive_validation"]
+        if public.get("visual_optimization") is not None:
+            manifest["panorama"].update(visual_optimization=public["visual_optimization"],
+                                        optimized_url=public["optimized_url"])
         manifest["panorama"].update(job_id=jid,width_request=width,eligible_for_sfm=False)
         save(folder/"manifest.json",manifest)
 
@@ -180,6 +186,7 @@ def work(folder,job,stop,slots):
                              progress=progress,lama_weights=os.getenv("LAMA_WEIGHTS",BASE/"models/lama/lama_fp32.onnx"))
                 if job["profile"]=="fast":
                     options.update(full_search=False,exposure=False)
+                options.update(job.get("visual_options",{}))
                 dest=root/str(width)
                 if width==4096:
                     options["reuse_preview"]=root/"2048"
@@ -198,12 +205,16 @@ def work(folder,job,stop,slots):
                             cache=r.get("cache"),selected_candidate=r.get("selected_candidate"),
                             resources=r["resources"],warnings=r["issues"],dimensions=r["dimensions"],timings=r["timings"],
                             missing_sectors=r.get("missing_sectors",[]),backend=r["backend"],
-                            output_url=url+files.get("presentation","panorama.png"),original_url=url+"panorama.png",
+                            output_url=url+files.get("presentation",files.get("optimized","panorama.png")),original_url=url+"panorama.png",
+                            visual_optimization=r.get("visual_optimization"),
+                            optimized_url=url+"optimized.png" if "optimized" in files else None,
                             ai_mask_url=url+"ai_mask.png" if "ai_mask" in files else None,
                             result_status=r["status"],verified_edges=r["verified_edges"])
                 if width==2048:
                     public["preview_timings"]=r["timings"]
                     public["preview_url"]=public["output_url"]
+                    public["preview_original_url"]=public["original_url"]
+                    public["preview_optimized_url"]=public["optimized_url"]
                 record_panorama(folder,jid,width,public)
                 publish(**public)
             publish(status=r["status"],progress=100,stage="done")
@@ -239,7 +250,7 @@ def dispatch(handler,path,respond,length=None):
 def route(handler,path,body):
     if path=="/api/projects" and body is not None:
         return create()
-    match=re.fullmatch("/api/jobs/("+ID+r")(?:/(cancel|(?:2048|4096)/(?:presentation|panorama|ai_mask|valid)\.png))?",path)
+    match=re.fullmatch("/api/jobs/("+ID+r")(?:/(cancel|(?:2048|4096)/(?:presentation|panorama|optimized|ai_mask|valid)\.png))?",path)
     if match:
         jid,action=match.groups()
         job=public_job(jid) if not action else read(state_path(jid))
@@ -286,6 +297,13 @@ def route(handler,path,body):
             jid=uuid.uuid4().hex
             result=dict(job_id=jid,project_id=pid,requested_mode=mode,status="queued",
                         resolution=width,input_count=count,progress=0,profile=profile,ai_repair=opts.get("ai_repair") is True)
+            visual=opts.get("visual_optimization","off")
+            if visual not in ("off","auto","quality"): raise ValueError("无效增强配置")
+            if visual!="off":
+                result["visual_options"]=dict(visual_optimization=visual,
+                    local_mesh=opts.get("local_mesh",visual=="quality") is True,
+                    seam_strategy="adaptive" if opts.get("smart_seam",True) is True else "graphcut",
+                    exposure_compensation=opts.get("exposure_compensation",True) is True)
             state_path(jid).parent.mkdir(exist_ok=True)
             data["jobs"].append(jid)
             save(folder/"manifest.json",data)

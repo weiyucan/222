@@ -45,3 +45,9 @@ originals = project_views(manifest, "reconstruction")
 三维侧只消费明确分到 reconstruction 组、原图目录和哈希都通过检查的 original_rgb。未分组时返回空序列。独立运行 SfM 并估计内参、外参、尺度。全景参数只服务于展示，无法提供相机平移或尺度真值。禁止递归扫描全景输出、AI 展示图或蒙版作为 3DGS 训练输入。
 
 任务状态、展示复核、几何证据、实拍覆盖、AI 面积分别读取。validation.state 为 unverified 时仅浏览，not_applicable 表示无注册成图。scope 为 hugin_camera_edges 时只有逐边证据，pre_render_pto 表示前序工程与最终 OpenCV 成图参数不同。logged 和 passing 各含边数、分量大小、孤立点和桥边数量。没有项目级签发规则。零通过边只提示复核。Stage 7C 的跨分量追加验证为独立离线实验，不写回原任务。
+
+## Stage 7D.1 · 在线补充验证
+
+公开入口 `generate_panorama(..., config={"adaptive_validation": True, "validation_pair_budget": 12, "validation_time_budget_seconds": 30})`。这些是默认值。关闭开关仅保留原基础验证。预算应为非负整数图对数和非负有限秒数。零图对不计算足迹。时间从补充验证入口开始计，不含拼接和序列化。原生匹配调用采取检查点式取消，单次调用可略超预算。外部投影命令还受剩余秒数限制。任务级取消和任务级超时保持原机制。
+
+只处理最终 Hugin 球面任务。每批最多 3 对，优先记录孤立帧、跨记录分量、跨通过分量、桥边替代路径。补充点始终与已拟合相机分离，评估结果不反馈姿态、选型、渲染和补全。详见[字段字典](api_contract.md)。HD 复用依赖原有项目、输入字节、预览 PTO 和清单核验，并额外检查有序的图像 ID、相机参数、控制点、特征尺寸、配置、基础日志和证据文件指纹。若不匹配则只保留基础记录。要求受信的本地项目目录，不接收用户指定的预览文件。

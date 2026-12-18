@@ -68,3 +68,20 @@ completed 仅代表计算完成。partial 可有有效局部图，也可能为�
 |results|对象数组|结果列表必 / 否|[]|项目任务序列|[]|按 jobs 顺序，非最新成图指针|
 
 projection、original_url、output_url、valid_mask_url 和 ai_mask_url 与项目快照同义。旧 job 查询可按本地 result.json 和蒙版补算显示字段，不改写存档。项目没有单独的 status。reconstruction.status 仅表示三维占位，不反映任务或项目整体进度。
+
+## Stage 7D.1 · 可选的固定姿态补充验证
+
+GET 任务响应和成功发布的项目 panorama 快照可以带 `adaptive_validation`。旧版可缺，非 Hugin 球面任务可为 null。Python 配置见[全景集成](panorama_integration.md)，HTTP 请求体不新增必填参数。读取方应先判断对象和字段是否存在。
+
+|字段|类型|含义|
+|---|---|---|
+|enabled / status|布尔 / 字符串|开关及这一步的执行状态，completed、disabled、timeout 或 degraded。与任务状态、几何状态无关|
+|termination_reason|字符串|zero_budget、already_redundant、no_candidates、no_remaining_cut、pair_budget、time_budget、disabled 或错误说明|
+|validation_scope|字符串|fixed_hugin_erp，只验证当前 Hugin 球面投影|
+|candidate_count|整数|去除基础候选后有重叠或控制点的无向对数。跳过建池时为 0|
+|attempted_pairs / logged_pairs / passed_pairs|整数|补充尝试、产生双向记录、通过的图对数。中断或匹配失败可能只计尝试|
+|before / after|对象|各含 logged 与 passing 两张图的摘要。未取得图时可缺|
+|elapsed_seconds / cpu_seconds|数值|调度和补充验证墙钟秒数 / 当前 Python 进程 CPU 秒数，不含外部工具 CPU。高清复用时为 0|
+|reused|布尔|是否沿用已核对快照的预览证据。复用时计数表示同一批证据，不应累加|
+
+图摘要包含 nodes、edges、component_count、largest、largest_ratio、isolated（ID 数组）、bridges（ID 对数组）、articulation_points（ID 数组）、cycle_rank（独立环数）。未执行或取证失败时仅保证 enabled、status、termination_reason，已完成的批次可以保留。补充记录只计有双向结果的边。`verified_edges` 与 `validation.passing.edges` 表示合并去重后的通过边总数。基础值见 before。`validation.state` 仍为 unverified 或 not_applicable，不能由连通、无桥或任务完成自动判为合格。

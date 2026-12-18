@@ -56,6 +56,20 @@ def stats(e):
                 outlier_fraction=float(np.mean(e>4)),invalid=int((~np.isfinite(e)).sum()))
 
 
+def filter_hold(pair, hold, trees):
+    """Exclude training neighbourhoods in both native image coordinate systems."""
+    keep = np.ones(len(hold[0]), bool)
+    for idx, xy in zip(pair, hold):
+        if idx in trees:
+            keep &= trees[idx].query(xy)[0] > 12
+    return [u[keep] for u in hold]
+
+
+def passes(directions):
+    return len(directions) == 2 and all(
+        x["sample_count"] >= 9 and x["outlier_fraction"] <= .25 for x in directions)
+
+
 def score(run,pto,matching,mapping,items,remove_controls=True):
     trees=exclusion(pto) if remove_controls else {}
     pairs={}
@@ -64,15 +78,12 @@ def score(run,pto,matching,mapping,items,remove_controls=True):
     for (i,j),(_,hold) in matching.items():
         if i not in mapping or j not in mapping: continue
         a,b=mapping[i],mapping[j]
-        keep=np.ones(len(hold[0]),bool)
-        for idx,xy in zip((a,b),hold):
-            if idx in trees:
-                keep &= trees[idx].query(xy)[0]>12
-        if keep.any(): pairs[a,b]=[u[keep] for u in hold]
+        filtered=filter_hold((a,b),hold,trees)
+        if len(filtered[0]): pairs[a,b]=filtered
     rows=[]
     for (i,j),e in evaluate(run,pto,pairs,widths).items():
         directions=[stats(x) for x in e.T]
         rows.append(dict(pair=[items[reverse[k]]["image_id"] for k in (i,j)],directions=directions,
-                         passed=all(x["sample_count"]>=9 and x["outlier_fraction"]<=.25 for x in directions)))
+                         passed=passes(directions)))
     return rows
 
