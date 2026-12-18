@@ -62,7 +62,7 @@ def run(name,w,h,backup=False,video=False):
             (dest/"acceptance.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
         start=time.perf_counter()
         def snap(label,full=False):
-            p.wait_for_function("()=>Array.from(document.querySelectorAll('img')).filter(i=>i.offsetWidth>0 && i.hasAttribute('src')).every(i=>i.complete && i.naturalWidth>0)")
+            p.evaluate("Promise.all([...document.images].filter(i=>i.offsetWidth>0 && i.hasAttribute('src')).map(i=>i.decode()))")
             p.wait_for_timeout(750 if video else 100)
             p.screenshot(path=dest/(label+".png"),full_page=full)
             print(name,label,round(time.perf_counter()-start,2),flush=True)
@@ -80,19 +80,19 @@ def run(name,w,h,backup=False,video=False):
             p.locator(f'#sphere[data-width="{width}"][data-version="hd"]').wait_for(state="attached")
         def home():
             click("#vbar a")
-            p.locator("#hero").wait_for()
+            p.locator("#enter").wait_for()
         def nav(k):
             click(f'[data-route="{k}"]')
         def live(k):
             nav("create")
             click("#"+k)
             n=2 if k=="clock" else 4
-            p.wait_for_function("n=>document.querySelectorAll('#thumbs img').length===n",arg=n)
+            p.locator("#thumbs img").nth(n-1).wait_for()
             snap("input-"+k)
             t=time.perf_counter()
             with p.expect_response(lambda r:r.url.endswith("/api/stitch"),timeout=130000) as req:
                 click("#start")
-            p.wait_for_function("()=>document.querySelector('#result')?.naturalWidth>0||!!document.querySelector('#output .full')",timeout=130000)
+            p.locator("#result, #output .full").first.wait_for(timeout=130000)
             elapsed=time.perf_counter()-t
             data=[json.loads(line) for line in req.value.text().splitlines() if line]
             res=data[-1]
@@ -114,10 +114,10 @@ def run(name,w,h,backup=False,video=False):
             report["timings"]["home"]=time.perf_counter()-start
             snap("home")
             report["home_images"]=list(network_images)
-            assert p.locator(".card").count()==6 and p.locator('[data-route="three"]').count()==0
+            assert p.locator("#cards .card").count()>=6 and p.locator('[data-route="three"]').count()==1
             assert not p.evaluate("document.documentElement.scrollWidth>innerWidth")
             assert not any(u.endswith(("lab.png","ring.png","factory.png")) for u in network_images)
-            click("#next");click("#prev")
+            click('[data-kind="flat"]');click('[data-kind="all"]')
             t=time.perf_counter()
             click('a[href="/demo#view/lab"]')
             view("lab");hd(4096)
@@ -136,8 +136,8 @@ def run(name,w,h,backup=False,video=False):
             assert rotating!=stopped and s.get_attribute("data-view")==stopped and not p.locator("#spin.active").count()
             click("#spin");p.wait_for_timeout(330);assert s.get_attribute("data-view")!=stopped
             click("#reset");assert s.get_attribute("data-view")==first
-            click("#full");p.wait_for_function("()=>!!document.fullscreenElement");click("#full")
-            p.wait_for_function("()=>!document.fullscreenElement")
+            click("#full");p.locator("#viewer:fullscreen").wait_for();click("#full")
+            p.locator("#viewer:fullscreen").wait_for(state="detached")
             click("#before");p.locator('[data-version="before"]').wait_for();snap("lab-original")
             click("#before");p.locator('[data-version="hd"]').wait_for()
             change("factory");hd(2048);snap("factory")

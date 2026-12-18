@@ -1,4 +1,4 @@
-import {openViewer,closeViewer} from "./viewer.js";
+let openModel,closeModel,overview,collection3,lesson3,drawMap,comparison,openViewer,closeViewer;
 const $=id=>document.getElementById(id), page=$("page");
 const paths={
  home:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -19,7 +19,7 @@ const paths={
 };
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let data,cfg,items,hero=1,files=[],urls=[],running=false,lastJob,labIndex=0,toastTimer;
+let data,cfg,items,files=[],urls=[],running=false,lastJob,labIndex=0,toastTimer;
 const menu={home:["home","空间总览"],create:["add","创建空间"],panos:["panos","全景空间"],three:["cube","三维空间"],labs:["lab","算法实验室"],about:["info","关于项目"]};
 function toast(text){clearTimeout(toastTimer);$("toast").hidden=false;$("toast").textContent=text;toastTimer=setTimeout(()=>$("toast").hidden=true,4200)}
 const heading=(title,sub)=>`<div class="pagehead"><h1>${title}</h1><p>${sub}</p></div>`;
@@ -27,21 +27,8 @@ function card(s){
   return `<a class="card" href="/demo#view/${s.id}" aria-label="进入空间 · ${s.title}"><div class="photo"><img src="${s.thumbnail_path}" alt="${s.title}"><span class="type">${icon(s.projection==="flat"?"photo":"rotate")}${s.category}</span></div>
   <div class="cardfoot"><div><h3>${s.title}<span class="origin ${s.source_type==="实拍"?"real":""}">${s.source_type}${s.before?" · AI 辅助":""}</span></h3><p>${s.input_count} 张照片　·　${s.width} × ${s.height}</p></div><span class="arrow">${icon("go")}</span></div></a>`;
 }
-function banner(){
-  const s=items[hero];
-  $("hero").innerHTML=`<img src="${s.banner}" alt=""><div class="lead"><div class="eyebrow">${icon("compass")} 精选空间　/　${s.category}</div>
-    <h1>${s.title}</h1><p>${s.description}</p><div class="flex"><a class="btn primary" id="enter" href="/demo#view/${s.id}">进入空间 ${icon("arrow")}</a>
-    <a class="btn glass" href="/demo#labs">${icon("lab")} 探索算法</a></div></div>
-    <span class="badge">${s.source_type}${s.before?" · 人工修复 · AI 补全":""}　·　${s.width} × ${s.height}</span>
-    <div class="carousel"><span class="count">0${hero+1} / 0${items.length}</span>
-    <button id="prev" aria-label="上一个案例" class="circle glass">${icon("left")}</button><button id="next" aria-label="下一个案例" class="circle glass">${icon("right")}</button></div>`;
-  $("prev").onclick=()=>{hero=(hero+items.length-1)%items.length;banner()};
-  $("next").onclick=()=>{hero=(hero+1)%items.length;banner()};
-}
-function home(){
-  page.innerHTML=`<div id="hero" class="hero"></div><div class="bar"><h2>精选案例</h2><a class="textlink" href="/demo#panos">全部空间 ${icon("right")}</a></div><div class="cards">${items.map(card).join("")}</div>`;
-  banner();
-}
+function home(){overview(items,cfg,icon,card)}
+function three(){collection3(cfg,icon,heading,esc)}
 function collection(){
   page.innerHTML=heading("全景空间","按投影方式浏览，进入案例后可切换高清原图。")+`<div class="tabs" id="filters"></div><div class="cards" id="cards"></div>`;
   const filters=["全部","球面 360°","水平 360°","普通宽幅"];
@@ -57,7 +44,9 @@ function about(){
     `<div class="unit"><h2>从一组照片开始</h2><p>使用普通相机采集有重叠的照片。系统提取并匹配特征，估计相机方向，将照片重映射到统一画布，再进行接缝选择与融合。全景浏览支持改变观察方向，不提供自由移动的三维视点。</p>
     <div class="stats">${stat("01","相机采集与原件留存")}${stat("02","图像配准与融合")}${stat("03","空间浏览与覆盖分析")}</div></div>
     <div class="grid2"><div class="unit"><h2>数据边界</h2><p>实拍与模拟取景分开标记。人工修复和 AI 补全仅供展示，不计入真实覆盖。案例未通过项目级几何验收，不用于测量或三维训练。</p></div>
-    <div class="unit"><h2>三维协作</h2><p>独立三维模块只读取授权原件。${cfg.three?"已检测到本机服务，可从侧栏打开。":"当前没有已连接的三维服务。配置本机服务后会自动显示入口。"}</p></div></div>
+    <div class="unit"><h2>三维高斯重建</h2><p>多视角照片形成可移动观察位置的高斯场景。本机加载已有模型和参考相机，支持新视角浏览。模型未标定尺度，暂不支持尺寸测量或在线训练。</p></div></div>
+    <div class="unit"><h2>平台与分工</h2><p>为降低空间记录成本，平台共用一个本机服务和场景目录，分别加载平面、柱面、球面或高斯查看器。原件独立存储。后续可在完成标定后探索同场景联动。</p>
+    <p>成员 A　全景拼接、视觉优化、几何验证、全景交互与平台开发。<br>成员 B　三维重建、高斯训练、相机位姿与三维渲染。</p></div>
     <a href="/demo#labs" class="btn primary">打开算法实验室 ${icon("arrow")}</a>`;
 }
 function thumbs(){
@@ -67,7 +56,7 @@ function thumbs(){
   $("fileCount").textContent=files.length?"已选 "+files.length+" 张":"选择或拖入照片";
 }
 function create(){
-  page.innerHTML=heading("创建空间","导入有重叠的原始照片，在本机完成拼接。")+
+  page.innerHTML=heading("创建全景空间",`用重叠的 RGB 照片在本机生成宽幅、水平或球面全景。　<a class="accent" href="/demo#three">浏览已重建的三维空间 →</a>`)+
     `<div class="create"><section class="panel"><h3>01　导入照片</h3><div class="tabs">
     <button id="clock" class="active">载入示例照片 · Clock</button><button id="raw1">raw1 · 4 张</button></div>
     <label class="drop" id="drop">${icon("upload")}<b id="fileCount"></b><small>JPG、PNG、WebP · 至少 2 张</small><input hidden id="pick" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
@@ -88,8 +77,20 @@ function create(){
       files=sample;$("mode").value="normal";$("quality").value="fast";lastJob=null;thumbs();output();
     }catch(e){toast(e.message)}
   };
-  const choose=list=>{if(running)return;files.push(...[...list].filter(f=>/^image\/(jpeg|png|webp)$/.test(f.type)));lastJob=null;thumbs();output()};
-  $("pick").onchange=e=>{choose(e.target.files);e.target.value=""};
+  const choose=async list=>{
+    if(running)return;
+    const store=files;
+    for(const f of [...list]){
+      if(!/^image\/(jpeg|png|webp)$/.test(f.type))continue;
+      const hash=async file=>file.digest??=String(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer())));
+      const id=await hash(f);
+      if((await Promise.all(store.map(hash))).includes(id)){toast("已跳过重复照片");continue}
+      if(running||files!==store||!$("pick"))return;
+      store.push(f);
+    }
+    if($("pick")&&!running&&files===store){lastJob=null;thumbs();output()}
+  };
+  $("pick").onchange=e=>{choose([...e.target.files]);e.target.value=""};
   $("thumbs").onclick=e=>{if(!running&&e.target.dataset.remove!=null){files.splice(+e.target.dataset.remove,1);lastJob=null;thumbs();output()}};
   const drop=$("drop");
   for(const name of ["dragover","dragleave","drop"])drop.addEventListener(name,e=>{e.preventDefault();drop.classList.toggle("over",name==="dragover");if(name==="drop")choose(e.dataTransfer.files)});
@@ -110,7 +111,7 @@ function output(){
   el.innerHTML=`<div class="row"><h2>${j.partial?"已生成部分结果":"拼接完成"}</h2><span class="accent">${j.time.toFixed(2)} 秒</span></div>
     <img alt="实际拼接结果" id="result" class="shot" src="${esc(j.url)}">
     <p class="notice">${j.used} / ${files.length} 张参与　·　${j.dims.join(" × ")}　·　本机计算</p>
-    <div class="tabs"><a class="btn primary" download="VisionSpace.${j.url.endsWith(".png")?"png":"jpg"}" href="${esc(j.url)}">${icon("download")}下载结果</a><button id="again">重新创建</button>${j.pid?`<a class="btn" href="/spaces?project=${j.pid}" target="_blank">项目详情</a>`:""}</div>`;
+    <div class="tabs"><a class="btn primary" download="VisionSpace.${j.url.endsWith(".png")?"png":"jpg"}" href="${esc(j.url)}">${icon("download")}下载结果</a><button id="again">重新创建</button>${j.pid?`<a class="btn" href="/spaces?project=${j.pid}">项目详情</a>`:""}</div>`;
   $("again").onclick=()=>{files=[];lastJob=null;create()};
 }
 async function api(path,body,headers={}){
@@ -166,7 +167,7 @@ function compare(a,b,desc){
   return `<div class="compare"><img src="assets/${a}" alt="处理前"><img src="assets/${b}" alt="处理后"><i></i><input type="range" aria-label="左右拖动比较" min="0" max="100" value="50"></div><p>${desc}</p>`;
 }
 function labs(){
-  const titles=["拼接原理","三种模式","球面覆盖","AI 补全","几何验证","实拍优化","外部评测"];
+  const titles=["拼接原理","三种模式","球面覆盖","AI 补全","几何验证","实拍优化","外部评测","三维高斯","空间表达对比"];
   page.innerHTML=heading("算法实验室","查看原始影像、处理过程与实验记录。点击图片可放大。")+`<div class="tabs" id="modules">${titles.map((t,i)=>`<button data-i="${i}" class="${labIndex===i?"active":""}">${t}</button>`).join("")}</div><section class="unit" id="lesson"></section>`;
   for(const b of $("modules").children)b.onclick=()=>{labIndex=+b.dataset.i;labs()};
   const avg=k=>(100*data.graph[k].reduce((n,r)=>n+r.ratio,0)/data.graph[k].length).toFixed(2)+"%";
@@ -188,26 +189,43 @@ function labs(){
     `<h2>外部评测与失败样例</h2><div class="stats">${stat("21 组","命令行实验 · 含两组指定模式")}${stat(data.browser_runs+" 组","真实浏览器上传 · 模拟照片")}${stat("8 / 9","模拟正例模式识别 · 去乱序")}</div>
     <div class="grid2"><div>${pic("outcomes.png","Stage 7B　自动模式识别与人工复核")}</div><div style="padding-top:22px"><h3>模拟取景 · 13 组</h3><p>${sim["成功"]} 组成功，${sim["部分成功"]} 组部分成功，1 组合理拒绝。S07 缺少两极，S10 照片无有效重叠。</p><br><h3>外部实拍 · 8 组</h3><p>${real["成功"]} 组成功，${real["部分成功"]} 组部分成功，${real["失败"]} 组失败。CMU1 成功，CMU0 部分成功，uav 复核失败。实拍没有模式参考真值。</p><p class="notice">group_results.csv · browser_results.csv · mode_accuracy.csv</p></div></div><div class="grid2">${pic("timing.png","运行时间")}${pic("pose.png","姿态对照")}</div>`
   ];
-  $("lesson").innerHTML=html[labIndex];
+  const g=cfg.scenes[0];
+  $("lesson").innerHTML=labIndex===7?lesson3(g,stat):labIndex===8?comparison(items,g,data):html[labIndex];
+  if(labIndex===7&&g)drawMap(g);
   const slider=document.querySelector(".compare input");
   if(slider)slider.oninput=()=>slider.parentElement.style.setProperty("--cut",slider.value+"%");
 }
 function route(){
   let [key,id]=location.hash.slice(1).split("/");
-  const s=items.find(i=>i.id===id);
-  if(key==="view"&&s){openViewer(s,items,icon);return}
-  closeViewer();
-  if(!Object.hasOwn(menu,key)||key==="three"||(cfg.readonly&&key==="create"))key="home";
+  const s=(key==="three"?cfg.scenes:items).find(i=>i.id===id);
+  closeViewer();closeModel();
+  if(s&&(key==="view"||key==="three")){
+    (key==="view"?openViewer:openModel)(s,[...items,...cfg.scenes],icon);return;
+  }
+  if(!Object.hasOwn(menu,key)||(cfg.readonly&&key==="create"))key="home";
   $("crumb").textContent=menu[key][1];
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("active",a.dataset.route===key));
   window.scrollTo(0,0);
-  ({home,create,panos:collection,labs,about})[key]();
+  ({home,create,panos:collection,three,labs,about})[key]();
 }
 async function boot(){
   [data,cfg]=await Promise.all(["demo_manifest.json","config"].map(p=>fetch(p).then(r=>r.json())));
+  // Servers already running the old launcher only map the original four /demo files.
+  cfg.legacy=!Array.isArray(cfg.scenes);
+  const folder=cfg.legacy?"/static/demo/":"./";
+  const style=document.createElement("link");
+  style.rel="stylesheet";style.href=folder+"integration.css";document.head.append(style);
+  [{openModel,closeModel},{overview,collection3,lesson3,drawMap,comparison},{openViewer,closeViewer}]=
+    await Promise.all(["gaussian","spaces","viewer"].map(name=>import(folder+name+".js")));
   items=data.cases;
-  $("nav").innerHTML=Object.entries(menu).filter(([k])=>!(k==="three"&&!cfg.three||k==="create"&&cfg.readonly)).map(([k,[g,t]])=>
-    (k==="labs"?'<div class="group"></div>':"")+`<a data-route="${k}" href="${k==="three"?esc(cfg.three):"/demo#"+k}" ${k==="three"?'target="_blank" rel="noopener"':""}>${icon(g)}${t}</a>`).join("");
+  if(cfg.labPreview){
+    const lab=items.find(i=>i.id==="lab");
+    if(lab)lab.preview_path=cfg.labPreview;
+  }
+  cfg.scenes??=[];
+  $("capacity").textContent=items.length+" 个全景 · "+cfg.scenes.length+" 个三维";
+  $("nav").innerHTML=Object.entries(menu).filter(([k])=>!(k==="create"&&cfg.readonly)).map(([k,[g,t]])=>
+    (k==="labs"?'<div class="group">技术与系统</div>':k==="home"?'<div class="group">工作空间</div>':"")+`<a data-route="${k}" href="/demo#${k}">${icon(g)}${t}</a>`).join("");
   $("actions").innerHTML=cfg.readonly?'<span class="badge">离线只读</span>':`<a href="/demo#create" class="btn primary">${icon("plus")}创建空间</a>`;
   $("local").textContent=cfg.readonly?"离线备用":"本机运行";
   window.onhashchange=route;route();

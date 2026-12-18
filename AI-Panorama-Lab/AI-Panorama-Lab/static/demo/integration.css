@@ -1,0 +1,73 @@
+.tagline{margin-bottom:22px}
+nav .group{margin:19px 10px 8px;padding-top:18px;color:#8597af;font-size:13px;letter-spacing:1px}
+nav .group:first-child{padding:0;border:0;margin-top:4px}
+nav a[data-route=three].active{background:#1b3053;color:#91baff}
+#sidebar{overflow:auto}
+.portals{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.portal{position:relative;border:1px solid #374b5d;border-radius:19px;height:clamp(276px,34vh,445px);overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(20px,1.85vw,34px);gap:10px}
+.portal img,.portal:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;transition:transform .35s}
+.portal:hover img{transform:scale(1.025)}
+.portal:before{content:"";background:linear-gradient(transparent 30%,#07101b50 55%,#030914fa);z-index:-1}
+.portal .kind{position:absolute;top:20px;left:22px;border-radius:8px;padding:7px 12px;background:#07111eda;border:1px solid #ffffff40;display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.kind svg{color:var(--bright)}
+.portal h1{letter-spacing:.5px;font-size:clamp(30px,2.45vw,49px);line-height:1.2;margin-bottom:8px;text-shadow:0 2px 10px #0008}
+.portal p{color:#e0e8f5;font-size:15px}
+.portal .btn{white-space:nowrap;padding:10px 16px}
+.blue .primary,.blue:hover .arrow{background:#3976ec;color:white}
+.blue .kind svg,.blue .type svg{color:#85b3ff}
+.blue:hover{border-color:#528cff}
+.filterbar{flex-wrap:wrap}
+.filterbar .tabs{margin:0;gap:4px}
+.filterbar button{font-size:14px;padding:7px 14px;background:none;border-color:transparent;color:var(--muted)}
+.filterbar button:hover{color:white}
+.filterbar .active{color:var(--bright);background:#143133;border-color:#29504f}
+#viewer{background-size:cover;background-position:center}
+#model{border:0;position:absolute;inset:0;width:100%;height:100%;background:#0b111c}
+#vbar{gap:10px}#vbar button,#vbar .btn,#vbar select{padding:9px 13px}
+#vbar select{margin-left:0;max-width:180px}
+.switch{display:flex;margin-left:auto;padding:4px;border-radius:12px;background:#06101dde;border:1px solid #ffffff47}
+.switch a{padding:6px 14px;border-radius:8px;color:#ccd6e3;font-weight:600;white-space:nowrap}
+.switch .here{background:#185355;color:#9ffff2}
+[data-kind=gaussian] .switch .here{background:#234a92;color:#eff6ff}
+#tray{display:flex;gap:8px;max-width:94vw;padding:12px;border-radius:16px;background:#091525ed;position:absolute;left:50%;transform:translateX(-50%);bottom:115px;z-index:3;overflow:auto;touch-action:pan-x}
+#tray button{display:grid;min-width:132px;gap:6px;padding:6px;font-size:14px}
+#tray img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+#viewer button:hover{background:#29415c}
+#vinfo{max-height:65vh;overflow:auto;touch-action:pan-y}
+#loading:not(:empty){max-width:90vw;width:max-content;text-align:center}
+#loading details{margin:12px auto;overflow-wrap:anywhere}
+#loading summary{cursor:pointer}
+#loading.static{top:24%}
+#loading button{margin:4px}
+#map{width:100%;border-radius:10px}
+.compareRow{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.5fr;align-items:center;padding:18px 0;border-top:1px solid var(--line);margin-top:12px;gap:10px}
+.compareRow b{color:var(--bright)}.compareRow:hover{background:#1b2a3e}
+@media(max-width:1200px){
+  #vbar .badge:not(#version){display:none}
+  .portal{padding:16px}.portal .btn{padding:8px 12px}.portal p{font-size:13px}
+}
+@media(max-width:980px){
+  .portals{grid-template-columns:1fr}.portal{height:256px}
+  #vbar #version,#vbar button span{display:none}
+  #vbar{padding:14px;flex-wrap:wrap}
+}
+@media(max-width:760px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px}
+  nav a{margin:0;font-size:13px;padding:7px 4px;justify-content:center}
+  nav a svg{width:16px}
+  .portal{height:228px}.portal .kind{top:14px;left:14px;font-size:13px}
+  .portal .btn{font-size:13px;padding:8px}.portal h1{font-size:26px}
+  .filterbar .tabs{gap:0}.filterbar button{padding:6px 7px;font-size:13px}
+  .portals{gap:12px}.compareRow{grid-template-columns:1fr 1fr;font-size:14px}
+  #controls{flex-wrap:wrap;justify-content:center;width:max-content;bottom:14px;gap:2px;padding:5px}
+  #controls button,#controls .btn{padding:8px;font-size:13px;gap:4px}
+  #controls svg{width:16px}
+  #tray{bottom:121px;width:94vw}
+  #vbar{gap:7px}#vbar .switch{order:5;margin-left:0}
+  #vbar select{order:6;margin-left:auto;max-width:43vw}
+  #vbar #detail{margin-left:auto}
+  #vinfo{top:128px;right:4vw;width:92vw;max-height:55vh}
+  #vbar button,#vbar .btn,#vbar select{padding:7px 9px}
+  .stats{flex-wrap:wrap}#sidebar{overflow:visible}nav .group:first-child{display:none}
+  #page .card h3{flex-wrap:wrap}
+}

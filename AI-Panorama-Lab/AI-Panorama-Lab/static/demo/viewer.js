@@ -1,7 +1,8 @@
+import {mount,unmount} from "./shell.js";
 /* One canvas, one reusable texture. Projection follows panorama360.js. */
 const $=id=>document.getElementById(id), canvas=$("sphere"), flat=$("flat"), root=$("viewer");
 const state={yaw:0,pitch:0,fov:70}, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=Math.PI/180;
-let gl,program,texture,scene,token=0,spin=0,last=0,mode="preview",drag,scale,x,y,icons,scenes,ready=false;
+let gl,program,texture,scene,token=0,spin=0,last=0,mode="preview",drag,scale,x,y,ready=false;
 function init(){
   gl=canvas.getContext("webgl",{alpha:false,antialias:false});
   if(!gl) throw Error("WebGL 不可用，请查看平面原图");
@@ -122,36 +123,41 @@ async function load(next){
     if(!ready){flat.hidden=false;canvas.hidden=true;flat.firstElementChild.src=item.preview_path;ready=true;draw()}
   }
 }
+function remember(){
+  if(scene&&ready)sessionStorage.setItem("pano:"+scene.id,JSON.stringify({state,mode,scale,x,y}));
+}
+window.addEventListener("pagehide",remember);
+canvas.addEventListener("webglcontextlost",e=>{
+  e.preventDefault();stop();gl=null;
+  if(scene){ready=false;$("loading").textContent="图形上下文暂时丢失，正在等待恢复…"}
+});
+canvas.addEventListener("webglcontextrestored",()=>{if(scene)load(mode)});
 export function closeViewer(){
   if(!scene)return;
-  stop();token++;scene=null;root.hidden=true;ready=false;
-  document.body.style.overflow="";
-  if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
+  remember();stop();token++;scene=null;ready=false;unmount();
+  canvas.hidden=flat.hidden=true;canvas.width=canvas.height=1;
+  delete canvas.dataset.version;
   if(gl&&!gl.isContextLost())gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
   flat.firstElementChild.removeAttribute("src");
 }
 export function openViewer(item,items,icon){
-  stop();scene=item;scenes=items;icons=icon;ready=false;mode="preview";
-  document.body.style.overflow="hidden";root.hidden=false;root.dataset.scene="";
+  stop();scene=item;ready=false;mode="preview";
+  const button=mount(item,items,icon);
   canvas.hidden=item.projection==="flat";flat.hidden=!canvas.hidden;
-  $("vinfo").hidden=true;reset();
-  const button=(id,g,t)=>`<button id="${id}" title="${t}">${icons(g)}<span>${t}</span></button>`;
-  $("vbar").innerHTML=`<a class="btn" href="/demo#home">${icon("back")} 总览</a><h2>${item.title}</h2><span class="badge">${item.source_type}</span>
-    ${item.before?'<span id="version" class="badge">人工修复 · AI 补全</span>':""}
-    <select id="choose" aria-label="切换案例">${scenes.map(s=>`<option value="${s.id}" ${item.id===s.id?"selected":""}>${s.title}</option>`).join("")}</select>${button("detail","info","详情")}`;
+  reset();
+  const saved=JSON.parse(sessionStorage.getItem("pano:"+item.id)||"null");
+  if(saved){Object.assign(state,saved.state);({scale,x,y}=saved)}
   $("controls").innerHTML=(!canvas.hidden?button("spin","rotate","自动旋转"):"")+button("out","minus","缩小")+button("in","plus","放大")+button("reset","reset","重置")+
-    (item.before?button("before","layers","原始拼接"):"")+button("hd","hd","高清")+button("full","full","全屏")+`<a class="btn" download href="${item.full_path}">${icon("download")}下载</a>`;
+    (item.before?button("before","layers","原始拼接"):"")+button("hd","hd","高清")+`<a class="btn" download href="${item.full_path}">${icon("download")}下载</a>`;
   $("vinfo").innerHTML=`<h3>${item.title}</h3>${item.category} · ${item.width} × ${item.height}<br>${item.input_count} 张输入，${item.registered_count} 张参与<br>${item.real_coverage!=null?"球面有效覆盖 "+(100*item.real_coverage).toFixed(2)+"%<br>":""}
-    ${item.before?"LaMa 补全 8.93% · 人工辅助修复<br>桌面及座椅仍存在局部视差。<br>":""}
+    ${item.before?"人工辅助修复 · LaMa 补全<br>桌面及座椅仍存在局部视差。<br>":""}
     ${item.projection==="cylinder"?"仅覆盖水平方向，已限制俯仰范围。<br>":""}
-    几何未验证 · 仅供浏览<p>拖动环视，滚轮缩放，双击重置</p>`;
-  $("choose").onchange=e=>{location.hash="view/"+e.target.value};
-  $("detail").onclick=()=>{$("vinfo").hidden=!$("vinfo").hidden};
+    ${item.ai_repaired_ratio?"AI 补全比例 "+(item.ai_repaired_ratio*100).toFixed(2)+"%<br>":""}
+    ${item.geometry_status==="rejected"?"几何验证未通过":item.geometry_status==="passed"?"几何验证通过":"几何未验证"} · 仅供浏览<p>拖动环视，滚轮缩放，双击重置</p>`;
   if($("spin"))$("spin").onclick=()=>{if(spin)stop();else{$("spin").classList.add("active");spin=requestAnimationFrame(tick)}};
   $("hd").onclick=()=>load(mode==="hd"?"preview":"hd");
   if($("before"))$("before").onclick=()=>load(mode==="before"?"hd":"before");
   $("out").onclick=()=>zoom(1.15);$("in").onclick=()=>zoom(.85);
   $("reset").onclick=()=>{stop();reset()};
-  $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch{$("loading").textContent="请使用浏览器全屏快捷键 F11"}};
-  load("preview");
+  load(saved?.mode||"preview");
 }

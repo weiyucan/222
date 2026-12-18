@@ -1,5 +1,6 @@
 """Loopback-only VisionSpace entry. A copied standalone directory needs only Python."""
 import argparse
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
@@ -12,6 +13,7 @@ import sys
 from threading import Thread
 from urllib.parse import urlsplit, unquote
 import webbrowser
+import shutil
 
 HERE=Path(__file__).resolve().parent
 STANDALONE=(HERE/"demo_manifest.json").exists()
@@ -20,6 +22,11 @@ WEB=ROOT/"AI-Panorama-Lab/AI-Panorama-Lab"
 DATA=HERE if STANDALONE else ROOT/"outputs/demo_release"
 UI=HERE/"ui" if STANDALONE else WEB/"static/demo"
 HOST="127.0.0.1"
+sys.path.insert(0,str(HERE))
+from scenes import catalogue
+MODELS = HERE/"space3d" if STANDALONE else ROOT/"outputs/visionspace_3d"
+UI_FILES = {"demo.css","demo.js","viewer.js","spaces.js","integration.css",
+            "shell.js","gaussian.js","render.html","render.mjs"}
 
 def local_3d():
     url=os.environ.get("VISIONSPACE_3D","").strip()
@@ -33,6 +40,30 @@ def local_3d():
             return url
     except (OSError,ValueError):
         return None
+
+def recent():
+    """Return only generated display assets. Never expose source paths or manifests."""
+    rows=[]
+    for root,kind in [(DATA/"live/projects","全景项目")]:
+        for folder in root.glob("*"):
+            if not re.fullmatch("[a-f0-9]{32}",folder.name) or folder.resolve()!=folder:
+                continue
+            try:
+                path=folder/"manifest.json"
+                if path.resolve()!=path:
+                    continue
+                url=json.loads(path.read_text(encoding="utf8"))["panorama"]["output_url"]
+                if not re.fullmatch(r"/api/jobs/[a-f0-9]{32}/(2048|4096)/(panorama|presentation|optimized)\.png",url):
+                    continue
+                result=folder/"panorama"/url.split("/")[3]/url.split("/")[4]/url.split("/")[5]
+                if result.resolve()!=result or not result.is_file():
+                    continue
+                if path.is_file() and path.resolve()==path:
+                    date=datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+                    rows.append(dict(date=date,id=folder.name,url=url,type=kind))
+            except (ValueError,KeyError,TypeError,OSError):
+                continue
+    return sorted(rows,key=lambda r:r["date"],reverse=True)[:3]
 
 def main():
     parser=argparse.ArgumentParser()
@@ -52,7 +83,7 @@ def main():
             p=DATA/scene[k]
             if not p.is_file() or p.stat().st_size==0:
                 raise FileNotFoundError(p)
-    for p in [UI/"index.html",UI/"demo.js",UI/"demo.css",UI/"viewer.js"]:
+    for p in [UI/name for name in (UI_FILES | {"index.html"}) - {"render.html","render.mjs"}]:
         if not p.is_file():
             raise FileNotFoundError(p)
     base,server=BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -61,12 +92,24 @@ def main():
         import cv2, numpy, PIL
         os.environ["PANORAMA_PROJECTS"]=str(DATA/"live/projects")
         import app
-        app.OUTPUT_DIR=DATA/"live/jobs"
-        app.UPLOAD_DIR=DATA/"live/uploads"
+        # Keep the stitcher's temporary-job expiry away from historical demo jobs.
+        app.OUTPUT_DIR=DATA/"integrated/jobs"
+        app.UPLOAD_DIR=DATA/"integrated/uploads"
         for d in (app.OUTPUT_DIR,app.UPLOAD_DIR):
             d.mkdir(parents=True,exist_ok=True)
         base,server=app.PanoramaHandler,app.QuietThreadingHTTPServer
-    capability=dict(readonly=readonly,three=None if readonly else local_3d())
+    scenes, resources, warnings=catalogue(MODELS)
+    if not all((UI/name).is_file() for name in ("render.html","render.mjs")):
+        scenes, resources, warnings = [], {}, ["缺少三维渲染页面或模块"]
+    print("三维资源", [s["title"] for s in scenes], *warnings,flush=True)
+    capability=dict(readonly=readonly,three=None if readonly else local_3d(),
+                    scenes=scenes,warnings=warnings)
+    if (MODELS/"lab.jpg").is_file() and (MODELS/"lab.jpg").resolve()==MODELS/"lab.jpg":
+        resources["/demo/lab.jpg"]=MODELS/"lab.jpg"
+        capability["labCover"]="/demo/lab.jpg"
+    if (MODELS/"lab-2k.jpg").is_file():
+        resources["/demo/lab-2k.jpg"]=MODELS/"lab-2k.jpg"
+        capability["labPreview"]="/demo/lab-2k.jpg"
     class Handler(base):
         def log_message(self,fmt,*values):
             logging.info(fmt,*values)
@@ -76,11 +119,15 @@ def main():
             path=unquote(urlsplit(self.path).path)
             if path in ("/demo","/demo/") or (readonly and path=="/"):
                 target=UI/"index.html"
+            elif path=="/demo/recent" and not readonly:
+                return self.emit(json.dumps(recent()).encode(),"application/json")
             elif path=="/demo/config":
                 return self.emit(json.dumps(capability).encode(),"application/json")
             elif path=="/demo/demo_manifest.json":
                 target=DATA/"demo_manifest.json"
-            elif path in ("/demo/demo.css","/demo/demo.js","/demo/viewer.js"):
+            elif path in resources:
+                target=resources[path]
+            elif path.startswith("/demo/") and path[6:] in UI_FILES:
                 target=UI/path.split("/")[-1]
             elif re.fullmatch(r"/demo/assets/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)",path):
                 target=DATA/path[6:]
@@ -88,24 +135,50 @@ def main():
                 self.send_response(204)
                 self.end_headers()
                 return
+            elif path.startswith("/demo/"):
+                return self.send_error(404)
             elif not readonly:
                 return super().do_GET()
             else:
                 return self.send_error(404)
-            if not target.is_file():
+            if not target.is_file() or target.resolve()!=target:
                 return self.send_error(404)
-            self.emit(target.read_bytes(),mimetypes.guess_type(str(target))[0] or "application/octet-stream",
-                      path.startswith("/demo/assets/"))
+            mime={".js":"text/javascript",".mjs":"text/javascript",".ply":"application/octet-stream",
+                  ".json":"application/json",".html":"text/html; charset=utf-8"}.get(target.suffix)
+            self.emit(target,mime or mimetypes.guess_type(str(target))[0] or "application/octet-stream",
+                      path.startswith("/demo/assets/") or path in resources)
         def emit(self,body,mime,cache=False):
+            file=isinstance(body,Path)
+            size=body.stat().st_size if file else len(body)
+            policy="no-store"
+            if cache:
+                etag=f'"{body.stat().st_mtime_ns}-{size}"'
+                if self.headers.get("If-None-Match")==etag:
+                    self.send_response(304)
+                    self.send_header("ETag",etag)
+                    self.end_headers()
+                    return
+                policy="private, no-cache"
+                if body.suffix in (".ply",".json"):
+                    policy="private, max-age=86400, immutable"
             self.send_response(200)
             self.send_header("Content-Type",mime)
-            self.send_header("Content-Length",str(len(body)))
-            self.send_header("Cache-Control","private, max-age=3600" if cache else "no-store")
+            self.send_header("Content-Length",str(size))
+            self.send_header("Cache-Control",policy)
+            if cache:
+                self.send_header("ETag",etag)
             self.send_header("X-Content-Type-Options","nosniff")
-            self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'")
+            csp="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'"
+            if body==UI/"render.html":
+                csp+="; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:"
+            self.send_header("Content-Security-Policy",csp)
             self.end_headers()
             try:
-                self.wfile.write(body)
+                if file:
+                    with body.open("rb") as stream:
+                        shutil.copyfileobj(stream,self.wfile,256*1024)
+                else:
+                    self.wfile.write(body)
             except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):
                 pass
 
@@ -143,7 +216,12 @@ def main():
         (DATA/f"{label}_url.txt").write_text(url,encoding="ascii")
         print(f"VisionSpace  {'只读展示' if readonly else '本机演示'}   {url}\n按 Ctrl+C 停止本次服务。",flush=True)
         if not args.no_browser:
-            Thread(target=webbrowser.open,args=(url,),daemon=True).start()
+            def launch():
+                from urllib.request import build_opener, ProxyHandler
+                with build_opener(ProxyHandler({})).open(url+"/config",timeout=10) as r:
+                    if r.status==200:
+                        webbrowser.open(url)
+            Thread(target=launch,daemon=True).start()
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
